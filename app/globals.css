@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;400;600;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-nunito-sans);
+  --font-mono: var(--font-nunito-sans);
+  --font-dela-gothic-one: var(--font-dela-gothic-one);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.navbar-css {
+  background: linear-gradient(90deg, #2b076e 28%, #844dff 118%);
+}
+
+.bg-wanaloka {
+  background:
+    linear-gradient(
+      270deg,
+      rgba(23, 23, 23, 0) 34.83%,
+      rgba(23, 23, 23, 0.34) 61.13%
+    ),
+    url("../public/images/wanaloka_bg_mobile.png") no-repeat center center;
+  background-size: cover;
+}
+
+.bg-creators {
+  background: url("../public/images/creators_mobile.png") no-repeat center
+    center;
+  background-size: cover;
+}
+
+.bg-talents {
+  background:
+    #17171799,
+    url("../public/images/talent_bg_mobile.png") no-repeat center center;
+  background-size: cover;
+}
+
+.bg-learn-more {
+  background:
+    #17171799,
+    url("../public/images/learn_more_bg_mobile.png") no-repeat center center;
+  background-size: cover;
+}
+
+.bg-footer {
+  background: linear-gradient(90.17deg, #2b076e 28.03%, #844dff 117.77%);
+}
+
+.footer-creator {
+  background: #1717178f;
+}
+
+.bg-footer-about-us {
+  background:
+    #140536,
+    url("../public/images/bg-footer-about-us-mobile.png") no-repeat center
+      center;
+  background-size: cover;
+}
+
+@media (min-width: 768px) {
+  .drawer-container {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, 100%);
+    width: 500px;
+  }
+
+  .drawer-container.open {
+    transform: translate(-50%, 0);
+  }
+
+  .bg-footer-about-us {
+    background:
+      #140536,
+      url("../public/images/bg-footer-about-us.png") no-repeat center center;
+    background-size: cover;
+  }
+
+  .bg-wanaloka {
+    background:
+      linear-gradient(
+        270deg,
+        rgba(23, 23, 23, 0) 34.83%,
+        rgba(23, 23, 23, 0.34) 61.13%
+      ),
+      url("../public/images/wanaloka.png") no-repeat center center;
+    background-size: cover;
+  }
+
+  .bg-creators {
+    background: url("../public/images/creators.svg") no-repeat center center;
+    background-size: cover;
+  }
+
+  .bg-talents {
+    background:
+      #17171799,
+      url("../public/images/talent_bg.png") no-repeat center center;
+    background-size: cover;
+  }
+
+  .bg-learn-more {
+    background:
+      #17171799,
+      url("../public/images/learn_more_bg.png") no-repeat center center;
+    background-size: cover;
+  }
+}
