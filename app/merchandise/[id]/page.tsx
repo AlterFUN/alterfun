@@ -148,9 +148,9 @@ export default function MerchandiseDetail() {
             {/* Creator */}
             <p className="text-sm text-[#5C5C5C] mb-4">
               By{" "}
-              <span className="text-[#844DFF] font-bold cursor-pointer hover:underline">
+              <Link href="/creators/1" className="text-[#844DFF] font-bold hover:underline">
                 Ratu Nagato
-              </span>{" "}
+              </Link>{" "}
               | Chapter Egghead Island
             </p>
 
@@ -268,10 +268,10 @@ export default function MerchandiseDetail() {
 
           {/* Merchandise Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            <MerchandiseCard />
-            <MerchandiseCard />
-            <MerchandiseCard />
-            <MerchandiseCard />
+            <MerchandiseCard id="1" />
+            <MerchandiseCard id="2" />
+            <MerchandiseCard id="3" />
+            <MerchandiseCard id="4" />
           </div>
         </div>
       </section>

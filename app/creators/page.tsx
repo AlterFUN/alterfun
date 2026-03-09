@@ -29,8 +29,8 @@ export default function Creators() {
           backgroundPosition: "center",
         }}
       >
-        {/* Character — positioned center-right */}
-        <div className="absolute right-[10%] bottom-[18%] z-10 pointer-events-none">
+        {/* Character — centered on mobile, right on desktop */}
+        <div className="absolute left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[10%] bottom-[22%] md:bottom-[18%] z-10 pointer-events-none">
           <Image
             src="/images/talent.svg"
             alt="Creator Character"
@@ -40,24 +40,22 @@ export default function Creators() {
           />
         </div>
 
-        {/* Creator Info — centered in the hero area above the carousel */}
-        <div className="flex-1 flex items-center z-10 px-4 sm:px-8 md:px-12 pb-[180px]">
-          <div className="max-w-md flex flex-col gap-3">
+        {/* Creator Info — centered on mobile, left on desktop */}
+        <div className="flex-1 flex items-end md:items-center z-10 px-4 sm:px-8 md:px-12 pb-[180px]">
+          <div className="max-w-md flex flex-col gap-3 items-center md:items-start text-center md:text-left w-full">
             <h1 className="font-dela-gothic-one text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-lg">
-              Ryuumei Nymphaea
+              Wanaloka
             </h1>
             <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed drop-shadow-md">
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry&apos;s standard dummy
-              text ever since the 1500s, when an unknown printer took a galley of
-              type and scrambled it to ma...
+              IP berbasis Role-Playing Game pertama di Indonesia.
+              Ada petualangan, tarung, teka-teki, dan lucu-lucuan!
             </p>
 
             {/* Detail Talent Button using ButtonFrame.svg */}
             <Link
-              
-              href={"/creators/1"}
-              className="relative w-[220px] h-[40px] cursor-pointer group mt-1">
+              href="/creators/1"
+              className="relative w-[220px] h-[40px] cursor-pointer group mt-1"
+            >
               <Image
                 src="/images/creators/ButtonFrame.svg"
                 alt=""
@@ -65,7 +63,7 @@ export default function Creators() {
                 className="object-contain transition-transform duration-200 group-hover:scale-105"
               />
               <span className="absolute inset-0 flex items-center justify-center font-bold text-sm text-[#A080FF] z-10">
-                Detail Talent
+                Lihat Detail
               </span>
             </Link>
           </div>

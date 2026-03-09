@@ -1,8 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export const QuestCard = () => {
+interface QuestCardProps {
+  id?: string | number;
+}
+
+export const QuestCard = ({ id = "1" }: QuestCardProps) => {
   return (
-    <div className="relative">
+    <Link href={`/quests/${id}`} className="relative block hover:opacity-90 transition-opacity">
       <Image
         src="/images/example_quest.svg"
         className="w-full rounded-t-[16px]"
@@ -38,6 +43,6 @@ export const QuestCard = () => {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
