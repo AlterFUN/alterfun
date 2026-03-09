@@ -297,7 +297,7 @@ export default function Merchandise() {
           {/* Product Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 9 }).map((_, i) => (
-              <MerchandiseCard key={i} />
+              <MerchandiseCard key={i} id={i + 1} />
             ))}
           </div>
 

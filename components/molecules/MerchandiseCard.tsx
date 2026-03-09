@@ -1,8 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export const MerchandiseCard = () => {
+interface MerchandiseCardProps {
+  id?: string | number;
+}
+
+export const MerchandiseCard = ({ id = "1" }: MerchandiseCardProps) => {
   return (
-    <div className="relative mx-auto">
+    <Link href={`/merchandise/${id}`} className="relative block mx-auto hover:opacity-90 transition-opacity">
       <Image src="/images/figure.svg" className="absolute top-0 left-0" alt="Figure overlay" width={300} height={40} />
       <Image src="/images/example_product.svg" alt="Product" width={300} height={200} />
       <div className="pt-[24px] px-[16px] pb-[16px] flex flex-col gap-y-[8px] relative">
@@ -37,6 +42,6 @@ export const MerchandiseCard = () => {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };

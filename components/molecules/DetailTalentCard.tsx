@@ -1,8 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export const DetailTalentCard = () => {
+interface DetailTalentCardProps {
+  id?: string | number;
+}
+
+export const DetailTalentCard = ({ id = "1" }: DetailTalentCardProps) => {
   return (
-    <div className="flex flex-col items-center justify-center gap-y-2">
+    <Link href={`/creators/${id}`} className="flex flex-col items-center justify-center gap-y-2 hover:opacity-90 transition-opacity">
       <div className="relative">
         <Image src="/images/detail_figure.svg" alt="Detail figure" width={120} height={120} />
         <Image
@@ -18,6 +23,6 @@ export const DetailTalentCard = () => {
         <br />
         Nymphaea
       </p>
-    </div>
+    </Link>
   );
 };

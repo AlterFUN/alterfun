@@ -150,7 +150,7 @@ export default function Home() {
             Finish Quest, Get WANALOKA Board Game Free!
           </p>
 
-          <button className="mt-4">
+          <Link href="/quests/1" className="mt-4 inline-block">
             <Image
               src="/images/claim-now.svg"
               className="w-36 sm:w-44 lg:w-52"
@@ -158,7 +158,7 @@ export default function Home() {
               width={208}
               height={48}
             />
-          </button>
+          </Link>
         </div>
       </section>
       <section
@@ -325,9 +325,9 @@ export default function Home() {
         w-full
       "
           >
-            <DetailTalentCard />
-            <DetailTalentCard />
-            <DetailTalentCard />
+            <DetailTalentCard id="1" />
+            <DetailTalentCard id="2" />
+            <DetailTalentCard id="3" />
           </div>
         </div>
       </section>
@@ -348,10 +348,10 @@ export default function Home() {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 md:gap-4 w-full max-w-[1200px]">
-          <QuestCard />
-          <QuestCard />
-          <QuestCard />
-          <QuestCard />
+          <QuestCard id="1" />
+          <QuestCard id="2" />
+          <QuestCard id="3" />
+          <QuestCard id="4" />
         </div>
       </section>
       <section className="min-h-[80vh] w-full bg-learn-more flex flex-col items-center md:items-end justify-center p-4 sm:p-8 lg:p-12 gap-6 md:gap-12">
@@ -374,9 +374,9 @@ export default function Home() {
           <p className="font-dela-gothic-one text-lg sm:text-xl md:text-2xl text-black text-center sm:text-left">
             Tukar Sebelum Kehabisan
           </p>
-          <p className="font-bold text-sm sm:text-[14px] text-[#A3A3A3] cursor-pointer">
+          <Link href="/merchandise" className="font-bold text-sm sm:text-[14px] text-[#A3A3A3] hover:text-[#844DFF] transition-colors">
             View All
-          </p>
+          </Link>
         </div>
 
         {/* Divider */}
@@ -390,10 +390,10 @@ export default function Home() {
 
         {/* Merchandise Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-4 gap-10 mt-8">
-          <MerchandiseCard />
-          <MerchandiseCard />
-          <MerchandiseCard />
-          <MerchandiseCard />
+          <MerchandiseCard id="1" />
+          <MerchandiseCard id="2" />
+          <MerchandiseCard id="3" />
+          <MerchandiseCard id="4" />
         </div>
       </section>
       <section className="px-4 sm:px-8 md:px-16 lg:px-20 py-8 sm:py-12 flex flex-col items-center gap-6">

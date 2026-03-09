@@ -12,11 +12,9 @@ import { Spinner } from "@/components/atoms/Spinner";
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { ready, authenticated, login, logout, user, session, status } =
+  const { login, logout, session, status } =
     useAccount();
-  const username = session?.user?.username;
   const walletAddress = session?.user?.wallet_address ?? "";
   const formattedWallet = shortenAddress(walletAddress);
   const pathname = usePathname();
@@ -72,7 +70,7 @@ export const Navbar = () => {
               About Us
             </Link>
             <span className="text-white/50">|</span>
-            <a
+            <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 setOpen(true);
@@ -80,7 +78,7 @@ export const Navbar = () => {
               className="cursor-pointer font-bold text-sm sm:text-base hover:text-purple-200 transition-colors"
             >
               Join as Creator
-            </a>
+            </button>
             <span className="text-white/50">|</span>
             {status === "loading" ? (
               <div className="bg-white w-fit rounded-full px-4 py-2 transition">
@@ -105,70 +103,120 @@ export const Navbar = () => {
           <div className="md:hidden flex items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="focus:outline-none"
+              className="focus:outline-none font-bold text-sm text-white cursor-pointer"
             >
-              {mobileMenuOpen ? <X /> : <Menu />}
+              Menu
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu — Full-screen overlay with decorative border */}
         {mobileMenuOpen && (
-          <div className="absolute top-full left-0 w-full bg-[#1C1C1C] flex flex-col gap-2 mt-2 rounded-xl p-4 md:hidden z-50">
-            <Link
-              onClick={() => setMobileMenuOpen(false)}
-              href="/"
-              className={`cursor-pointer font-bold py-2 px-4 rounded hover:bg-gray-700 ${pathname === "/" ? "text-[#00E68A]" : "text-white"}`}
-            >
-              Home
-            </Link>
-            <Link
-              onClick={() => setMobileMenuOpen(false)}
-              href="/creators"
-              className={`cursor-pointer font-bold py-2 px-4 rounded hover:bg-gray-700 ${pathname.startsWith("/creators") ? "text-[#00E68A]" : "text-white"}`}
-            >
-              Creators
-            </Link>
-            <Link
-              onClick={() => setMobileMenuOpen(false)}
-              href="/merchandise"
-              className={`cursor-pointer font-bold py-2 px-4 rounded hover:bg-gray-700 ${pathname.startsWith("/merchandise") ? "text-[#00E68A]" : "text-white"}`}
-            >
-              Merchandise
-            </Link>
-            <Link
-              onClick={() => setMobileMenuOpen(false)}
-              href="/about-us"
-              className={`cursor-pointer font-bold py-2 px-4 rounded hover:bg-gray-700 ${pathname.startsWith("/about-us") ? "text-[#00E68A]" : "text-white"}`}
-            >
-              About Us
-            </Link>
-            <a
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setOpen(true);
-              }}
-              className="cursor-pointer font-bold text-white py-2 px-4 rounded hover:bg-gray-700"
-            >
-              Join as Creator
-            </a>
-            {status === "loading" ? (
-              <div className="bg-white w-fit rounded-full px-4 py-2 transition">
-                <Spinner />
-              </div>
-            ) : status === "unauthenticated" ? (
-              <button onClick={() => void login()} className="cursor-pointer">
-                <Image src="/images/login-button.svg" alt="Sign In" width={100} height={36} />
-              </button>
-            ) : (
-              <WalletTooltip
-                walletAddress={walletAddress}
-                formattedWallet={formattedWallet}
-                balance={0}
-                onDisconnect={logout}
-                email={session?.user?.email || ""}
+          <div className="fixed inset-0 z-[999999] md:hidden">
+            {/* White background with decorative SVG border */}
+            <div className="absolute inset-0 bg-[#FAFAFA]">
+              <Image
+                src="/images/modal_element.svg"
+                alt=""
+                fill
+                className="object-cover pointer-events-none"
               />
-            )}
+            </div>
+
+            {/* Header — Logo + Close */}
+            <div className="relative z-10 flex items-center justify-between px-6 pt-6">
+              <Image
+                src="/images/logo_purple.svg"
+                alt="AlterFUN"
+                width={120}
+                height={35}
+              />
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-10 h-10 rounded-full bg-[#844DFF] flex items-center justify-center cursor-pointer"
+              >
+                <X size={20} className="text-white" />
+              </button>
+            </div>
+
+            {/* Menu items — centered */}
+            <div className="relative z-10 flex flex-col items-center justify-center flex-1 h-[calc(100vh-160px)] gap-10">
+              <Link
+                onClick={() => setMobileMenuOpen(false)}
+                href="/"
+                className="font-dela-gothic-one text-xl text-black"
+              >
+                Home
+              </Link>
+              <Link
+                onClick={() => setMobileMenuOpen(false)}
+                href="/creators"
+                className="font-dela-gothic-one text-xl text-black"
+              >
+                Creators
+              </Link>
+              <Link
+                onClick={() => setMobileMenuOpen(false)}
+                href="/merchandise"
+                className="font-dela-gothic-one text-xl text-black"
+              >
+                Merchandise
+              </Link>
+              <Link
+                onClick={() => setMobileMenuOpen(false)}
+                href="/about-us"
+                className="font-dela-gothic-one text-xl text-black"
+              >
+                About Us
+              </Link>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setOpen(true);
+                }}
+                className="font-dela-gothic-one text-xl text-black cursor-pointer"
+              >
+                Join as Creator
+              </button>
+            </div>
+
+            {/* Bottom — Sign In button */}
+            <div className="relative z-10 px-6 pb-8">
+              {status === "loading" ? (
+                <div className="flex justify-center">
+                  <Spinner />
+                </div>
+              ) : status === "unauthenticated" ? (
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    void login();
+                  }}
+                  className="w-full cursor-pointer"
+                >
+                  <Image
+                    src="/images/login-button.svg"
+                    alt="Sign In"
+                    width={375}
+                    height={48}
+                    className="w-full"
+                  />
+                </button>
+              ) : (
+                <div className="flex justify-center">
+                  <WalletTooltip
+                    walletAddress={walletAddress}
+                    formattedWallet={formattedWallet}
+                    balance={0}
+                    onDisconnect={() => {
+                      setMobileMenuOpen(false);
+                      logout();
+                    }}
+                    email={session?.user?.email || ""}
+                  />
+                </div>
+              )}
+            </div>
           </div>
         )}
       </nav>
