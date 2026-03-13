@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
 
 interface CheckoutModalProps {
@@ -9,11 +10,21 @@ interface CheckoutModalProps {
 }
 
 export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
+  const router = useRouter();
   const [sufficientBalance] = useState(true); // Toggle to false to see insufficient state
   const [provinsi, setProvinsi] = useState('');
   const [kota, setKota] = useState('');
   const [kodePos, setKodePos] = useState('');
   const [alamatLengkap, setAlamatLengkap] = useState('');
+
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
 
   if (!open) return null;
 
@@ -25,8 +36,8 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
         onClick={onClose}
       />
 
-      {/* Modal */}
-      <div className="relative z-10 w-full max-w-sm bg-white rounded-3xl overflow-hidden animate-zoom-in shadow-2xl mb-0 sm:mb-0">
+      {/* Modal — constrained height, flex column layout */}
+      <div className="relative z-10 w-full max-w-sm max-h-[90vh] sm:max-h-[85vh] bg-white rounded-3xl animate-zoom-in shadow-2xl mb-0 sm:mb-0 flex flex-col overflow-hidden">
         {/* Decorative purple border corners */}
         <div className="absolute inset-0 rounded-3xl pointer-events-none z-20">
           {/* Top-left corner */}
@@ -91,9 +102,8 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
           </svg>
         </div>
 
-        {/* Scrollable content */}
-        <div className="overflow-y-auto max-h-[90vh] sm:max-h-[85vh]">
-          {/* Header */}
+        {/* ── Fixed Header ── */}
+        <div className="flex-shrink-0">
           <div className="relative flex items-center justify-center px-6 pt-6 pb-4">
             <h2 className="font-bold text-lg text-black">Checkout</h2>
             <button
@@ -103,9 +113,11 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
               <X size={16} className="text-white" />
             </button>
           </div>
-
           <div className="h-px bg-gray-200 mx-6" />
+        </div>
 
+        {/* ── Scrollable Content ── */}
+        <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
           {/* Item */}
           <div className="px-6 py-4">
             <p className="text-sm font-bold text-black mb-3">Item</p>
@@ -263,7 +275,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                         setAlamatLengkap(e.target.value.slice(0, 200))
                       }
                       placeholder="Masukkan alamat lengkap"
-                      rows={4}
+                      rows={3}
                       className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition resize-none"
                     />
                     <span className="absolute bottom-2 right-3 text-[#A3A3A3] text-[10px]">
@@ -274,39 +286,42 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
               </div>
             </div>
           )}
+        </div>
 
-          {/* Exchange Now button */}
-          <div className="px-6 pb-6 pt-2">
-            {sufficientBalance ? (
-              <button className="relative w-full h-12 cursor-pointer group overflow-hidden rounded-full">
-                {/* Green diamonds */}
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
-                  ✦
-                </span>
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
-                  ✦
-                </span>
-                {/* Gradient bg */}
-                <div
-                  className="absolute inset-0 rounded-full transition-opacity group-hover:opacity-90 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(90deg, #2b076e 0%, #844dff 100%)',
-                  }}
-                />
-                <span className="relative z-10 text-white font-bold text-sm pointer-events-none">
-                  Exchange Now
-                </span>
-              </button>
-            ) : (
-              <button
-                disabled
-                className="w-full h-12 rounded-full bg-gray-200 text-gray-400 font-bold text-sm cursor-not-allowed"
-              >
+        {/* ── Fixed Bottom Button ── */}
+        <div className="flex-shrink-0 px-6 pb-6 pt-3 bg-white">
+          {sufficientBalance ? (
+            <button
+              onClick={() => { onClose(); router.push('/merchandise/success'); }}
+              className="relative w-full h-12 cursor-pointer group overflow-hidden rounded-full"
+            >
+              {/* Green diamonds */}
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+                ✦
+              </span>
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+                ✦
+              </span>
+              {/* Gradient bg */}
+              <div
+                className="absolute inset-0 rounded-full transition-opacity group-hover:opacity-90 pointer-events-none"
+                style={{
+                  background:
+                    'linear-gradient(90deg, #2b076e 0%, #844dff 100%)',
+                }}
+              />
+              <span className="relative z-10 text-white font-bold text-sm pointer-events-none">
                 Exchange Now
-              </button>
-            )}
-          </div>
+              </span>
+            </button>
+          ) : (
+            <button
+              disabled
+              className="w-full h-12 rounded-full bg-gray-200 text-gray-400 font-bold text-sm cursor-not-allowed"
+            >
+              Exchange Now
+            </button>
+          )}
         </div>
       </div>
     </div>

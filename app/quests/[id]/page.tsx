@@ -1,11 +1,26 @@
 'use client';
 import Image from 'next/image';
-import { Footer } from '@/components';
-import { useState } from 'react';
+import { Footer, ParticipateModal } from '@/components';
+import { useState, useEffect } from 'react';
 import { relatedQuests } from '@/data/dummy';
 
 export default function QuestDetail() {
   const [bookmarked, setBookmarked] = useState(false);
+  const [participateOpen, setParticipateOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+
+  const handleSubmit = () => {
+    setSubmitted(true);
+    setShowToast(true);
+  };
+
+  useEffect(() => {
+    if (showToast) {
+      const timer = setTimeout(() => setShowToast(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [showToast]);
 
   return (
     <div className="bg-white font-sans min-h-screen">
@@ -251,9 +266,21 @@ export default function QuestDetail() {
               </div>
 
               {/* Participate Button */}
-              <button className="w-full bg-[#844DFF] text-white font-bold text-sm py-3 rounded-full hover:bg-[#7040e0] transition-colors cursor-pointer">
-                Participate
-              </button>
+              {submitted ? (
+                <button
+                  disabled
+                  className="w-full bg-gray-200 text-gray-400 font-bold text-sm py-3 rounded-full cursor-not-allowed"
+                >
+                  Submitted
+                </button>
+              ) : (
+                <button
+                  onClick={() => setParticipateOpen(true)}
+                  className="w-full bg-[#844DFF] text-white font-bold text-sm py-3 rounded-full hover:bg-[#7040e0] transition-colors cursor-pointer"
+                >
+                  Participate
+                </button>
+              )}
             </div>
 
             {/* Share Section */}
@@ -317,8 +344,64 @@ export default function QuestDetail() {
         </div>
       </section>
 
+      {/* Mobile Sticky Bottom Bar */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-gray-200 px-4 py-3 flex items-center gap-3">
+        <button
+          onClick={() => setBookmarked(!bookmarked)}
+          className="flex-shrink-0 w-12 h-12 border border-gray-200 rounded-xl flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill={bookmarked ? '#844DFF' : 'none'}
+            stroke={bookmarked ? '#844DFF' : '#5C5C5C'}
+            strokeWidth="2"
+          >
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+        </button>
+        {submitted ? (
+          <button
+            disabled
+            className="flex-1 h-12 bg-gray-200 text-gray-400 font-bold text-sm rounded-full cursor-not-allowed"
+          >
+            Submitted
+          </button>
+        ) : (
+          <button
+            onClick={() => setParticipateOpen(true)}
+            className="flex-1 h-12 bg-[#844DFF] text-white font-bold text-sm rounded-full hover:bg-[#7040e0] transition-colors cursor-pointer"
+          >
+            Participate
+          </button>
+        )}
+      </div>
+
+      {/* Bottom spacer for mobile sticky bar */}
+      <div className="lg:hidden h-20" />
+
       {/* Footer */}
       <Footer />
+
+      {/* Participate Modal */}
+      <ParticipateModal
+        open={participateOpen}
+        onClose={() => setParticipateOpen(false)}
+        onSubmit={handleSubmit}
+      />
+
+      {/* Success Toast */}
+      {showToast && (
+        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[9999999] animate-fade-in">
+          <div className="flex items-center gap-2 bg-[#019455] text-white px-5 py-3 rounded-xl shadow-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span className="text-sm font-bold">Thank you for your submission.</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

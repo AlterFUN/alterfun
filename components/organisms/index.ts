@@ -3,3 +3,4 @@ export * from './Footer';
 export * from './CreatorModal';
 export * from './CreatorInfoModal';
 export * from './CheckoutModal';
+export * from './ParticipateModal';

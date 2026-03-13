@@ -1,6 +1,15 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { FaXTwitter, FaInstagram, FaYoutube, FaTwitch, FaDiscord } from 'react-icons/fa6';
+
+const socialIcons = [
+  { key: 'twitter', icon: FaXTwitter, label: 'X / Twitter' },
+  { key: 'instagram', icon: FaInstagram, label: 'Instagram' },
+  { key: 'youtube', icon: FaYoutube, label: 'YouTube' },
+  { key: 'twitch', icon: FaTwitch, label: 'Twitch' },
+  { key: 'discord', icon: FaDiscord, label: 'Discord' },
+];
 
 interface CreatorInfoModalProps {
   open: boolean;
@@ -125,6 +134,15 @@ const ChartArea = ({
 };
 
 export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
   if (!open) return null;
 
   return (
@@ -174,14 +192,13 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
 
           {/* Social Icons */}
           <div className="flex items-center gap-3 mb-6">
-            {["X", "IG", "YT", "TW", "GM"].map((icon) => (
+            {socialIcons.map(({ key, icon: Icon, label }) => (
               <div
-                key={icon}
+                key={key}
+                title={label}
                 className="w-8 h-8 rounded-full bg-black flex items-center justify-center cursor-pointer hover:bg-gray-800 transition-colors"
               >
-                <span className="text-white text-[10px] font-bold">
-                  {icon}
-                </span>
+                <Icon className="text-white text-sm" />
               </div>
             ))}
           </div>

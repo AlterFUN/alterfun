@@ -118,22 +118,7 @@ export default function Merchandise() {
           </div>
         </aside>
 
-        {/* Mobile Filter Toggle */}
-        <button
-          onClick={() => setFilterOpen(!filterOpen)}
-          className="lg:hidden fixed bottom-6 right-6 z-50 bg-[#844DFF] text-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg cursor-pointer"
-        >
-          <svg
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            <path d="M3 4h18M3 12h12M3 20h6" />
-          </svg>
-        </button>
+        {/* Mobile Filter Toggle — hidden, replaced by inline pills */}
 
         {/* Mobile Filter Drawer */}
         {filterOpen && (
@@ -211,33 +196,72 @@ export default function Merchandise() {
 
         {/* Main Content Area */}
         <div className="flex-1 min-w-0">
-          {/* Search + Sort Row */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-6">
-            {/* Search */}
-            <div className="flex-1 relative">
-              <svg
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A3A3]"
-                width="16"
-                height="16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
-              <input
-                type="text"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm text-black outline-none focus:border-[#844DFF] transition-colors"
-              />
-            </div>
+          {/* Search */}
+          <div className="relative mb-4">
+            <svg
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A3A3]"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Search..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm text-black outline-none focus:border-[#844DFF] transition-colors"
+            />
+          </div>
 
-            {/* Sort Dropdown */}
-            <div className="relative w-full sm:w-[180px]">
+          {/* Mobile: Inline filter pills + sort icon */}
+          <div className="flex items-center gap-2 mb-4 lg:hidden overflow-x-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+            {['Creator', 'Chapter', 'Type'].map((label) => (
+              <button
+                key={label}
+                onClick={() => setFilterOpen(true)}
+                className="flex-shrink-0 flex items-center gap-1 px-3 py-2 border border-gray-200 rounded-lg text-sm text-black cursor-pointer hover:border-[#844DFF] transition-colors"
+              >
+                {label}
+                <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            ))}
+            {/* Sort icon */}
+            <button
+              onClick={() => setSortOpen(!sortOpen)}
+              className="flex-shrink-0 w-9 h-9 flex items-center justify-center border border-gray-200 rounded-lg cursor-pointer hover:border-[#844DFF] transition-colors relative"
+            >
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
+              </svg>
+              {sortOpen && (
+                <div className="absolute top-full right-0 mt-1 w-[150px] bg-white border border-gray-200 rounded-lg shadow-lg z-20 overflow-hidden">
+                  {sortOptions.map((option) => (
+                    <button
+                      key={option}
+                      onClick={(e) => { e.stopPropagation(); setSortBy(option); setSortOpen(false); }}
+                      className={`w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-[#F7F7F7] transition-colors ${
+                        sortBy === option ? 'text-[#844DFF] font-bold' : 'text-black'
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </button>
+          </div>
+
+          {/* Desktop: Sort dropdown */}
+          <div className="hidden lg:flex justify-end mb-4">
+            <div className="relative w-[180px]">
               <button
                 onClick={() => setSortOpen(!sortOpen)}
                 className="w-full flex items-center justify-between px-4 py-2.5 border border-gray-200 rounded-lg text-sm text-black cursor-pointer hover:border-[#844DFF] transition-colors"
@@ -255,20 +279,14 @@ export default function Merchandise() {
                   <path d="m6 9 6 6 6-6" />
                 </svg>
               </button>
-
               {sortOpen && (
                 <div className="absolute top-full right-0 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-20 overflow-hidden">
                   {sortOptions.map((option) => (
                     <button
                       key={option}
-                      onClick={() => {
-                        setSortBy(option);
-                        setSortOpen(false);
-                      }}
+                      onClick={() => { setSortBy(option); setSortOpen(false); }}
                       className={`w-full text-left px-4 py-2.5 text-sm cursor-pointer hover:bg-[#F7F7F7] transition-colors ${
-                        sortBy === option
-                          ? 'text-[#844DFF] font-bold'
-                          : 'text-black'
+                        sortBy === option ? 'text-[#844DFF] font-bold' : 'text-black'
                       }`}
                     >
                       {option}
@@ -280,7 +298,7 @@ export default function Merchandise() {
           </div>
 
           {/* Product Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {Array.from({ length: 9 }).map((_, i) => (
               <MerchandiseCard key={i} id={i + 1} />
             ))}

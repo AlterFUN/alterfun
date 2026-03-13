@@ -2,16 +2,31 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Footer, MerchandiseCard } from '@/components';
+import { QuestCard } from '@/components/molecules';
 import { CreatorInfoModal } from '@/components/organisms/CreatorInfoModal';
 import { useState } from 'react';
-import { creatorChapters, creatorMissions, creatorVideos } from '@/data/dummy';
+import { creatorChapters, creatorVideos } from '@/data/dummy';
+import {
+  FaXTwitter,
+  FaInstagram,
+  FaYoutube,
+  FaTwitch,
+  FaDiscord,
+} from 'react-icons/fa6';
+
+const socialIcons = [
+  { key: 'twitter', icon: FaXTwitter, label: 'X / Twitter' },
+  { key: 'instagram', icon: FaInstagram, label: 'Instagram' },
+  { key: 'youtube', icon: FaYoutube, label: 'YouTube' },
+  { key: 'twitch', icon: FaTwitch, label: 'Twitch' },
+  { key: 'discord', icon: FaDiscord, label: 'Discord' },
+];
 
 export default function CreatorProfile() {
   const [selectedChapter, setSelectedChapter] = useState(0);
   const [infoModalOpen, setInfoModalOpen] = useState(false);
 
   const chapters = creatorChapters;
-  const missions = creatorMissions;
   const videos = creatorVideos;
 
   return (
@@ -58,26 +73,36 @@ export default function CreatorProfile() {
           />
         </div>
 
-        {/* Live badge */}
+        {/* Live badge — with stream thumbnail */}
         <div className="absolute top-20 right-4 md:top-24 md:right-8 z-20">
-          <div className="bg-white rounded-xl p-2 md:p-3 shadow-lg w-auto md:w-[160px]">
-            <div className="flex items-center gap-2">
+          <div className="bg-white rounded-xl overflow-hidden shadow-lg w-[120px] md:w-[160px]">
+            {/* Stream thumbnail */}
+            <div className="relative w-full h-[68px] md:h-[80px]">
               <Image
-                src="/images/example_talent.svg"
-                alt="Creator"
-                width={32}
-                height={32}
-                className="rounded-full hidden md:block"
+                src="/images/example_quest.svg"
+                alt="Live stream"
+                fill
+                className="object-cover"
               />
-              <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                LIVE
-              </span>
+              {/* LIVE badge overlay */}
+              <div className="absolute top-2 right-2 flex items-center gap-1">
+                <Image
+                  src="/images/example_talent.svg"
+                  alt="Creator"
+                  width={20}
+                  height={20}
+                  className="rounded-full border border-white"
+                />
+                <span className="bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+                  LIVE
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Stats — right side (mobile: below LIVE badge, desktop: same position) */}
-        <div className="absolute top-32 right-4 md:top-28 md:right-8 z-20 flex flex-col gap-2 md:mt-16">
+        {/* Stats — right side */}
+        <div className="absolute top-[155px] md:top-[160px] right-4 md:right-8 z-20 flex flex-col gap-2">
           {[
             { value: '5.7k', label: 'Subscriber' },
             { value: '214k', label: 'Views' },
@@ -98,14 +123,21 @@ export default function CreatorProfile() {
           ))}
         </div>
 
-        {/* Social icons — left side (desktop only) */}
-        <div className="absolute left-6 top-1/3 z-20 hidden md:flex flex-col gap-3">
-          {['X', 'IG', 'YT', 'TW', 'GM'].map((icon) => (
-            <div
-              key={icon}
-              className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center cursor-pointer hover:bg-black transition-colors"
-            >
-              <span className="text-white text-[10px] font-bold">{icon}</span>
+        {/* Character avatars — left side with connecting line */}
+        <div className="absolute left-4 md:left-6 top-1/3 z-20 flex flex-col items-center">
+          {/* Vertical connecting line */}
+          <div className="absolute top-0 bottom-0 w-px bg-white/30" />
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="relative mb-4 last:mb-0">
+              <div className="w-10 h-10 md:w-11 md:h-11 rounded-full border-2 border-white/40 overflow-hidden bg-[#2D0A6E] cursor-pointer hover:border-white transition-colors shadow-lg">
+                <Image
+                  src="/images/example_quest_character.svg"
+                  alt={`Character ${i}`}
+                  width={44}
+                  height={44}
+                  className="object-cover w-full h-full"
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -120,19 +152,20 @@ export default function CreatorProfile() {
           <h1 className="font-dela-gothic-one text-xl sm:text-2xl md:text-3xl text-white mb-2">
             Wanaloka
           </h1>
-          <p className="text-white/60 text-sm max-w-lg mx-auto mb-4">
-            IP berbasis Role-Playing Game pertama di Indonesia. Ada petualangan
-            tarung, teka-teki, dan lucu-lucuan!
+          <p className="text-white/60 text-sm max-w-lg mx-auto mb-4 leading-relaxed">
+            IP berbasis Role-Playing Game pertama di Indonesia. Ada petualangan,
+            Serung, teka-teki, dan lucu-lucuan!
           </p>
 
-          {/* Social icons — mobile */}
-          <div className="flex items-center justify-center gap-3 mb-4 md:hidden">
-            {['X', 'IG', 'YT', 'TW', 'GM'].map((icon) => (
+          {/* Social icons */}
+          <div className="flex items-center justify-center gap-3 mb-4">
+            {socialIcons.map(({ key, icon: Icon, label }) => (
               <div
-                key={icon}
+                key={key}
+                title={label}
                 className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center cursor-pointer hover:bg-white/10 transition-colors"
               >
-                <span className="text-white text-[10px] font-bold">{icon}</span>
+                <Icon className="text-white text-sm" />
               </div>
             ))}
           </div>
@@ -140,31 +173,10 @@ export default function CreatorProfile() {
           {/* "Selanjutnya" link */}
           <button
             onClick={() => setInfoModalOpen(true)}
-            className="text-white/60 text-sm mb-4 cursor-pointer hover:text-white transition-colors underline"
+            className="text-white/60 text-sm mb-4 cursor-pointer hover:text-white transition-colors underline block mx-auto"
           >
             Selanjutnya
           </button>
-
-          {/* Subscribe + Detail Talent buttons */}
-          <div className="flex items-center justify-center gap-3">
-            <button className="bg-[#844DFF] text-white font-bold text-sm px-6 py-2 rounded-full hover:bg-[#7040e0] transition-colors cursor-pointer">
-              Subscribe
-            </button>
-            <button
-              onClick={() => setInfoModalOpen(true)}
-              className="relative w-[220px] h-[40px] cursor-pointer group"
-            >
-              <Image
-                src="/images/creators/ButtonFrame.svg"
-                alt=""
-                fill
-                className="object-contain transition-transform duration-200 group-hover:scale-105"
-              />
-              <span className="absolute inset-0 flex items-center justify-center font-bold text-sm text-[#A080FF] z-10">
-                Detail Talent
-              </span>
-            </button>
-          </div>
         </div>
       </section>
 
@@ -176,7 +188,7 @@ export default function CreatorProfile() {
           </h2>
 
           {/* Chapter Tabs */}
-          <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+          <div className="flex gap-2 mb-6 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
             {chapters.map((chapter, i) => (
               <button
                 key={i}
@@ -196,20 +208,30 @@ export default function CreatorProfile() {
           <div className="bg-gradient-to-r from-[#2D0A6E] to-[#4A1D96] rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row gap-6">
             {/* Chapter Info */}
             <div className="md:w-1/2">
-              <span className="bg-[#844DFF] text-white text-[10px] font-bold px-2 py-1 rounded">
-                New Chapter
-              </span>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="bg-[#844DFF] text-white text-[10px] font-bold px-2 py-1 rounded">
+                  New Chapter
+                </span>
+                {/* Timer */}
+                <div className="flex items-center gap-1 bg-white/10 rounded px-2 py-1">
+                  <span className="text-[10px] text-[#FF3B30]">⏱</span>
+                  <span className="text-[10px] font-bold text-white">
+                    6D : 23H : 30M
+                  </span>
+                </div>
+              </div>
               <h3 className="font-bold text-white text-lg mt-2">
                 Chapter 0: Kargo Misterius
               </h3>
               <p className="text-white/70 text-sm mt-2 leading-relaxed">
-                Mulai melayari, tersesat di misterius dunia antara dunia kita
-                dan dunia yang lain&apos;melalui serangkaian cerita mast.
+                Kargo misterius mendarat! Wanaloka, hanya sedikit barang
+                berharga dari dunia lain. Cepat, rebut dan tukarkan koinmu
+                sebelum kehabisan!
               </p>
             </div>
 
-            {/* Featured Merchandise */}
-            <div className="md:w-1/2 flex justify-center">
+            {/* Featured Merchandise — desktop */}
+            <div className="md:w-1/2 hidden md:flex justify-center">
               <Link
                 href="/merchandise/1"
                 className="bg-white rounded-xl p-3 max-w-[240px] block hover:shadow-lg transition-shadow"
@@ -265,94 +287,34 @@ export default function CreatorProfile() {
         </div>
       </section>
 
-      {/* Featured Merch Section — Mobile only (separate from chapter card) */}
-      <section className="bg-white px-4 py-6 md:hidden">
-        <h3 className="font-bold text-black text-base mb-4">
-          Dapatkan merch spesial chapter ini!
-        </h3>
-        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-          {[1, 2, 3].map((id) => (
-            <Link
-              key={id}
-              href={`/merchandise/${id}`}
-              className="flex-shrink-0 w-[200px] bg-white rounded-xl border border-gray-100 shadow-sm p-3 hover:shadow-md transition-shadow"
-            >
-              <div className="flex gap-2">
-                <Image
-                  src="/images/example_product.svg"
-                  alt="Product"
-                  width={60}
-                  height={60}
-                  className="rounded"
-                />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1 mb-1 flex-wrap">
-                    <span className="bg-[#FFEBEC] text-[#FB3748] text-[8px] font-bold px-1 py-0.5 rounded">
-                      20%
-                    </span>
-                    <span className="bg-[#EBF1FF] text-[#335CFF] text-[8px] font-bold px-1 py-0.5 rounded">
-                      Physical
-                    </span>
-                    <span className="bg-[#FFEBEC] text-[#FB3748] text-[8px] font-bold px-1 py-0.5 rounded">
-                      Hot
-                    </span>
-                    <span className="bg-[#FFF3EB] text-[#FA7319] text-[8px] font-bold px-1 py-0.5 rounded">
-                      12 Left
-                    </span>
-                  </div>
-                  <p className="text-[#019455] font-bold text-xs">
-                    550k COIN{' '}
-                    <span className="text-[#A3A3A3] line-through text-[10px]">
-                      700k
-                    </span>
-                  </p>
-                  <p className="text-black font-bold text-[11px] truncate">
-                    Merchandise Name
-                  </p>
-                  <p className="text-[#5C5C5C] text-[9px] mt-0.5">
-                    By Ryuumei Nymphaea
-                  </p>
-                  <p className="text-[#5C5C5C] text-[9px]">
-                    Chapter Egghead Isla...
-                  </p>
-                </div>
+      {/* Dapatkan merch spesial — uses MerchandiseCard with horizontal scroll */}
+      <section className="bg-white px-4 sm:px-8 md:px-12 pb-8">
+        <div className="max-w-5xl mx-auto">
+          <h3 className="font-dela-gothic-one text-base text-black mb-4">
+            Dapatkan merch spesial chapter ini!
+          </h3>
+          <div className="flex gap-4 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+            {[1, 2, 3].map((id) => (
+              <div key={id} className="flex-shrink-0 w-[160px] sm:w-[200px]">
+                <MerchandiseCard id={String(id)} />
               </div>
-            </Link>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Misi (Missions) */}
+      {/* Misi (Missions) — uses QuestCard with purple frame */}
       <section className="bg-white px-4 sm:px-8 md:px-12 py-8">
         <div className="max-w-5xl mx-auto">
           <h2 className="font-dela-gothic-one text-lg sm:text-xl text-black mb-4">
             Misi
           </h2>
 
-          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
-            {missions.map((mission, i) => (
-              <Link
-                href={`/quests/${i + 1}`}
-                key={i}
-                className="flex-shrink-0 w-[160px] bg-gradient-to-b from-[#2D0A6E] to-[#4A1D96] rounded-xl overflow-hidden hover:opacity-90 transition-opacity"
-              >
-                <div className="relative h-[100px]">
-                  <Image
-                    src="/images/example_quest.svg"
-                    alt={mission.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-3">
-                  <span className="bg-[#844DFF] text-white text-[9px] font-bold px-2 py-0.5 rounded">
-                    {mission.reward}
-                  </span>
-                  <p className="text-white font-bold text-[11px] mt-2 line-clamp-2">
-                    {mission.title}
-                  </p>
-                </div>
-              </Link>
+          <div className="flex gap-4 overflow-x-auto pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+            {[1, 2, 3, 4].map((id) => (
+              <div key={id} className="flex-shrink-0 w-[160px] sm:w-[200px]">
+                <QuestCard id={String(id)} />
+              </div>
             ))}
           </div>
         </div>
@@ -361,7 +323,7 @@ export default function CreatorProfile() {
       {/* Creator Video */}
       <section className="bg-white px-4 sm:px-8 md:px-12 py-8">
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-dela-gothic-one text-lg sm:text-xl text-black mb-4">
+          <h2 className="font-dela-gothic-one text-lg sm:text-xl text-black mb-6">
             Creator Video
           </h2>
 
@@ -369,9 +331,11 @@ export default function CreatorProfile() {
           <p className="text-[#5C5C5C] text-sm font-bold mb-3">
             Special Content
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-6">
+
+          {/* Mobile: vertical list / Desktop: grid */}
+          <div className="hidden md:grid grid-cols-4 gap-4 mb-8">
             {videos.slice(0, 4).map((video, i) => (
-              <div key={`special-${i}`} className="cursor-pointer group">
+              <div key={`special-desk-${i}`} className="cursor-pointer group">
                 <div className="relative aspect-video rounded-lg overflow-hidden bg-gray-100 mb-2">
                   <Image
                     src="/images/example_quest.svg"
@@ -380,21 +344,50 @@ export default function CreatorProfile() {
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <p className="text-black font-bold text-[11px] sm:text-xs line-clamp-2">
+                <p className="text-black font-bold text-xs line-clamp-2">
                   {video.title}
                 </p>
-                <p className="text-[#A3A3A3] text-[10px] sm:text-[11px]">
+                <p className="text-[#A3A3A3] text-[11px]">
                   {video.views} · {video.age}
                 </p>
               </div>
             ))}
           </div>
 
+          {/* Mobile: horizontal video list */}
+          <div className="md:hidden space-y-3 mb-8">
+            {videos.slice(0, 3).map((video, i) => (
+              <div
+                key={`special-mob-${i}`}
+                className="flex gap-3 cursor-pointer group"
+              >
+                <div className="relative w-[140px] aspect-video rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                  <Image
+                    src="/images/example_quest.svg"
+                    alt={video.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="flex-1 min-w-0 py-0.5">
+                  <p className="text-black font-bold text-xs line-clamp-2 mb-1">
+                    {video.title}
+                  </p>
+                  <p className="text-[#A3A3A3] text-[11px]">
+                    {video.views} · {video.age}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
           {/* Recent Videos */}
           <p className="text-[#5C5C5C] text-sm font-bold mb-3">Recent Videos</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+
+          {/* Desktop: grid */}
+          <div className="hidden md:grid grid-cols-4 gap-4">
             {videos.slice(4).map((video, i) => (
-              <div key={`recent-${i}`} className="cursor-pointer group">
+              <div key={`recent-desk-${i}`} className="cursor-pointer group">
                 <div className="relative aspect-video rounded-lg overflow-hidden bg-gray-100 mb-2">
                   <Image
                     src="/images/example_quest.svg"
@@ -403,12 +396,39 @@ export default function CreatorProfile() {
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <p className="text-black font-bold text-[11px] sm:text-xs line-clamp-2">
+                <p className="text-black font-bold text-xs line-clamp-2">
                   {video.title}
                 </p>
-                <p className="text-[#A3A3A3] text-[10px] sm:text-[11px]">
+                <p className="text-[#A3A3A3] text-[11px]">
                   {video.views} · {video.age}
                 </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Mobile: vertical list */}
+          <div className="md:hidden space-y-3">
+            {videos.slice(4).map((video, i) => (
+              <div
+                key={`recent-mob-${i}`}
+                className="flex gap-3 cursor-pointer group"
+              >
+                <div className="relative w-[140px] aspect-video rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                  <Image
+                    src="/images/example_quest.svg"
+                    alt={video.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="flex-1 min-w-0 py-0.5">
+                  <p className="text-black font-bold text-xs line-clamp-2 mb-1">
+                    {video.title}
+                  </p>
+                  <p className="text-[#A3A3A3] text-[11px]">
+                    {video.views} · {video.age}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

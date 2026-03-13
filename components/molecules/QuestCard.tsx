@@ -19,12 +19,12 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
   return (
     <Link
       href={`/quests/${id}`}
-      className="relative block w-75 h-105 hover:opacity-90 transition-opacity"
+      className="relative block w-full hover:opacity-90 transition-opacity"
     >
       {/* Purple frame */}
-      <CardFrame width={300} height={420} />
+      <CardFrame className="!w-full !h-full" />
 
-      <div className="relative z-10 w-full h-full overflow-hidden rounded-2xl bg-white">
+      <div className="relative z-10 w-full overflow-hidden rounded-2xl bg-white">
         {/* Quest image */}
         <div className="relative">
           <Image
@@ -54,7 +54,7 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
         </div>
 
         {/* Badges */}
-        <div className="absolute top-37 flex-col gap-y-1 left-3.5 flex items-center gap-x-2">
+        <div className="flex-col gap-y-1 left-3.5 flex items-start gap-x-2 -mt-5 relative z-10 px-3.5">
           <div className="flex w-fit items-center gap-x-1 rounded-md bg-[#EEFFF6] py-1 pr-2 pl-1">
             <Image src="/images/check.svg" alt="Check" width={16} height={16} />
             <p className="text-[12px] font-bold text-[#00361F]">50 WLM</p>
@@ -70,7 +70,7 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
           </div>
         </div>
 
-        <div className="relative flex flex-col px-3.5 py-2 ml-1">
+        <div className="relative flex flex-col px-3.5 py-2">
           {/* Quest Title */}
           <p className="text-black text-sm font-semibold">
             Watch 2 Recent Videos

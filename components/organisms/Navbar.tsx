@@ -117,13 +117,18 @@ export const Navbar = () => {
                 />
               </button>
             ) : (
-              <WalletTooltip
-                walletAddress={walletAddress}
-                formattedWallet={formattedWallet}
-                balance={0}
-                onDisconnect={logout}
-                email={session?.user?.email || ''}
-              />
+              <>
+                <Link href="/profile" className={navLinkClass('/profile')}>
+                  Profile
+                </Link>
+                <WalletTooltip
+                  walletAddress={walletAddress}
+                  formattedWallet={formattedWallet}
+                  balance={0}
+                  onDisconnect={logout}
+                  email={session?.user?.email || ''}
+                />
+              </>
             )}
           </div>
 
@@ -211,6 +216,15 @@ export const Navbar = () => {
               >
                 Join as Creator
               </button>
+              {status === 'authenticated' && (
+                <Link
+                  onClick={closeMobileMenu}
+                  href="/profile"
+                  className="font-dela-gothic-one text-xl text-[#844DFF]"
+                >
+                  Profile
+                </Link>
+              )}
             </div>
 
             {/* Bottom — Sign In button */}
