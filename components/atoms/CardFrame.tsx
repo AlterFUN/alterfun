@@ -6,7 +6,11 @@ interface CardFrameProps {
   className?: string;
 }
 
-export function CardFrame({ width = 300, height = 400, className = '' }: CardFrameProps) {
+export function CardFrame({
+  width = 300,
+  height = 400,
+  className = '',
+}: CardFrameProps) {
   return (
     <Image
       src="/images/figure.svg"

@@ -2,11 +2,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CardFrame } from '@/components/atoms';
 
+type QuestStatus = 'approved' | 'on-going' | 'rejected';
+
 interface QuestCardProps {
   id?: string | number;
+  status?: QuestStatus;
 }
 
-export const QuestCard = ({ id = '1' }: QuestCardProps) => {
+const statusConfig: Record<QuestStatus, { label: string; bg: string; text: string }> = {
+  approved: { label: '● Approved', bg: 'bg-[#EEFFF6]', text: 'text-[#019455]' },
+  'on-going': { label: '● On Going', bg: 'bg-[#EBF1FF]', text: 'text-[#335CFF]' },
+  rejected: { label: '● Rejected', bg: 'bg-[#FFEBEC]', text: 'text-[#FB3748]' },
+};
+
+export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
   return (
     <Link
       href={`/quests/${id}`}
@@ -26,11 +35,22 @@ export const QuestCard = ({ id = '1' }: QuestCardProps) => {
             height={200}
           />
 
-          {/* Timer badge — top-left on image */}
-          <div className="absolute left-3 top-3 flex items-center gap-x-1 rounded-md bg-white py-1 pr-2 pl-1 shadow-sm">
-            <span className="text-[12px] text-[#FF3B30]">⏱</span>
-            <p className="text-[12px] font-bold text-[#FF3B30]">6D : 23H</p>
-          </div>
+          {/* Status badge — top-left on image (when status is provided) */}
+          {status ? (
+            <div
+              className={`absolute left-3 top-3 flex items-center gap-x-1 rounded-md py-1 px-2 shadow-sm ${statusConfig[status].bg}`}
+            >
+              <p className={`text-[11px] font-bold ${statusConfig[status].text}`}>
+                {statusConfig[status].label}
+              </p>
+            </div>
+          ) : (
+            /* Timer badge — top-left on image */
+            <div className="absolute left-3 top-3 flex items-center gap-x-1 rounded-md bg-white py-1 pr-2 pl-1 shadow-sm">
+              <span className="text-[12px] text-[#FF3B30]">⏱</span>
+              <p className="text-[12px] font-bold text-[#FF3B30]">6D : 23H</p>
+            </div>
+          )}
         </div>
 
         {/* Badges */}
