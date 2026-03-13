@@ -1,70 +1,18 @@
-"use client";
-import Image from "next/image";
-import Link from "next/link";
-import { Footer, MerchandiseCard } from "@/components";
-import { CreatorInfoModal } from "@/components/organisms/CreatorInfoModal";
-import { useState } from "react";
-
-const chapters = [
-  "Chapter 0: Kargo Misterius",
-  "Chapter 1: Kargo Misterius",
-  "Chapter 2: Kargo Misterius",
-];
-
-const missions = [
-  { title: "Quest 1: Escape Quest...", reward: "50 W.CN" },
-  { title: "Quest 2: Answer Quest...", reward: "50 W.CN" },
-  { title: "Quest 3: Social Quest...", reward: "50 W.CN" },
-  { title: "Quest 2: Answer Quest...", reward: "50 W.CN" },
-  { title: "Quest 2: Social Quest...", reward: "50 W.CN" },
-];
-
-const videos = [
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-  {
-    title: "RE BRANDING | RE DEBUT Come and Soci...",
-    views: "1.2K views",
-    age: "1 year ago",
-  },
-];
+'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Footer, MerchandiseCard } from '@/components';
+import { CreatorInfoModal } from '@/components/organisms/CreatorInfoModal';
+import { useState } from 'react';
+import { creatorChapters, creatorMissions, creatorVideos } from '@/data/dummy';
 
 export default function CreatorProfile() {
   const [selectedChapter, setSelectedChapter] = useState(0);
   const [infoModalOpen, setInfoModalOpen] = useState(false);
+
+  const chapters = creatorChapters;
+  const missions = creatorMissions;
+  const videos = creatorVideos;
 
   return (
     <div className="bg-zinc-50 font-sans min-h-screen">
@@ -72,15 +20,27 @@ export default function CreatorProfile() {
       <section
         className="relative w-full h-[50vh] sm:h-[55vh] md:h-[60vh] overflow-hidden"
         style={{
-          backgroundImage: "url(/images/creators/background.png)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundImage: 'url(/images/creators/background.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
         }}
       >
         {/* Back button — mobile */}
         <div className="absolute top-20 left-4 z-20 md:hidden">
-          <Link href="/creators" className="flex items-center gap-1 text-white text-sm font-bold drop-shadow-md">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <Link
+            href="/creators"
+            className="flex items-center gap-1 text-white text-sm font-bold drop-shadow-md"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="m15 18-6-6 6-6" />
             </svg>
             Back to Creator List
@@ -119,24 +79,28 @@ export default function CreatorProfile() {
         {/* Stats — right side (mobile: below LIVE badge, desktop: same position) */}
         <div className="absolute top-32 right-4 md:top-28 md:right-8 z-20 flex flex-col gap-2 md:mt-16">
           {[
-            { value: "5.7k", label: "Subscriber" },
-            { value: "214k", label: "Views" },
-            { value: "374", label: "Contents" },
-            { value: "Morning", label: "Active Time" },
+            { value: '5.7k', label: 'Subscriber' },
+            { value: '214k', label: 'Views' },
+            { value: '374', label: 'Contents' },
+            { value: 'Morning', label: 'Active Time' },
           ].map((stat) => (
             <div
               key={stat.label}
               className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-center min-w-[80px] md:min-w-[100px]"
             >
-              <p className="font-bold text-white text-xs md:text-sm">{stat.value}</p>
-              <p className="text-white/70 text-[9px] md:text-[10px]">{stat.label}</p>
+              <p className="font-bold text-white text-xs md:text-sm">
+                {stat.value}
+              </p>
+              <p className="text-white/70 text-[9px] md:text-[10px]">
+                {stat.label}
+              </p>
             </div>
           ))}
         </div>
 
         {/* Social icons — left side (desktop only) */}
         <div className="absolute left-6 top-1/3 z-20 hidden md:flex flex-col gap-3">
-          {["X", "IG", "YT", "TW", "GM"].map((icon) => (
+          {['X', 'IG', 'YT', 'TW', 'GM'].map((icon) => (
             <div
               key={icon}
               className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center cursor-pointer hover:bg-black transition-colors"
@@ -163,14 +127,12 @@ export default function CreatorProfile() {
 
           {/* Social icons — mobile */}
           <div className="flex items-center justify-center gap-3 mb-4 md:hidden">
-            {["X", "IG", "YT", "TW", "GM"].map((icon) => (
+            {['X', 'IG', 'YT', 'TW', 'GM'].map((icon) => (
               <div
                 key={icon}
                 className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center cursor-pointer hover:bg-white/10 transition-colors"
               >
-                <span className="text-white text-[10px] font-bold">
-                  {icon}
-                </span>
+                <span className="text-white text-[10px] font-bold">{icon}</span>
               </div>
             ))}
           </div>
@@ -221,8 +183,8 @@ export default function CreatorProfile() {
                 onClick={() => setSelectedChapter(i)}
                 className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold cursor-pointer transition-all ${
                   selectedChapter === i
-                    ? "bg-[#844DFF] text-white"
-                    : "bg-gray-100 text-[#5C5C5C] hover:bg-gray-200"
+                    ? 'bg-[#844DFF] text-white'
+                    : 'bg-gray-100 text-[#5C5C5C] hover:bg-gray-200'
                 }`}
               >
                 {chapter}
@@ -241,14 +203,17 @@ export default function CreatorProfile() {
                 Chapter 0: Kargo Misterius
               </h3>
               <p className="text-white/70 text-sm mt-2 leading-relaxed">
-                Mulai melayari, tersesat di misterius dunia antara dunia kita dan
-                dunia yang lain&apos;melalui serangkaian cerita mast.
+                Mulai melayari, tersesat di misterius dunia antara dunia kita
+                dan dunia yang lain&apos;melalui serangkaian cerita mast.
               </p>
             </div>
 
             {/* Featured Merchandise */}
             <div className="md:w-1/2 flex justify-center">
-              <Link href="/merchandise/1" className="bg-white rounded-xl p-3 max-w-[240px] block hover:shadow-lg transition-shadow">
+              <Link
+                href="/merchandise/1"
+                className="bg-white rounded-xl p-3 max-w-[240px] block hover:shadow-lg transition-shadow"
+              >
                 <p className="text-[#5C5C5C] text-xs mb-2 font-bold">
                   Dapatkan merch spesial chapter ini!
                 </p>
@@ -273,7 +238,7 @@ export default function CreatorProfile() {
                       </span>
                     </div>
                     <p className="text-[#019455] font-bold text-xs">
-                      550k COIN{" "}
+                      550k COIN{' '}
                       <span className="text-[#A3A3A3] line-through text-[10px]">
                         700k
                       </span>
@@ -322,15 +287,28 @@ export default function CreatorProfile() {
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1 mb-1 flex-wrap">
-                    <span className="bg-[#FFEBEC] text-[#FB3748] text-[8px] font-bold px-1 py-0.5 rounded">20%</span>
-                    <span className="bg-[#EBF1FF] text-[#335CFF] text-[8px] font-bold px-1 py-0.5 rounded">Physical</span>
-                    <span className="bg-[#FFEBEC] text-[#FB3748] text-[8px] font-bold px-1 py-0.5 rounded">Hot</span>
-                    <span className="bg-[#FFF3EB] text-[#FA7319] text-[8px] font-bold px-1 py-0.5 rounded">12 Left</span>
+                    <span className="bg-[#FFEBEC] text-[#FB3748] text-[8px] font-bold px-1 py-0.5 rounded">
+                      20%
+                    </span>
+                    <span className="bg-[#EBF1FF] text-[#335CFF] text-[8px] font-bold px-1 py-0.5 rounded">
+                      Physical
+                    </span>
+                    <span className="bg-[#FFEBEC] text-[#FB3748] text-[8px] font-bold px-1 py-0.5 rounded">
+                      Hot
+                    </span>
+                    <span className="bg-[#FFF3EB] text-[#FA7319] text-[8px] font-bold px-1 py-0.5 rounded">
+                      12 Left
+                    </span>
                   </div>
                   <p className="text-[#019455] font-bold text-xs">
-                    550k COIN <span className="text-[#A3A3A3] line-through text-[10px]">700k</span>
+                    550k COIN{' '}
+                    <span className="text-[#A3A3A3] line-through text-[10px]">
+                      700k
+                    </span>
                   </p>
-                  <p className="text-black font-bold text-[11px] truncate">Merchandise Name</p>
+                  <p className="text-black font-bold text-[11px] truncate">
+                    Merchandise Name
+                  </p>
                   <p className="text-[#5C5C5C] text-[9px] mt-0.5">
                     By Ryuumei Nymphaea
                   </p>
@@ -388,7 +366,9 @@ export default function CreatorProfile() {
           </h2>
 
           {/* Special Content */}
-          <p className="text-[#5C5C5C] text-sm font-bold mb-3">Special Content</p>
+          <p className="text-[#5C5C5C] text-sm font-bold mb-3">
+            Special Content
+          </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-6">
             {videos.slice(0, 4).map((video, i) => (
               <div key={`special-${i}`} className="cursor-pointer group">

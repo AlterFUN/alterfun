@@ -1,41 +1,26 @@
-"use client";
-import Image from "next/image";
-import { Footer, MerchandiseCard } from "@/components";
-import { useState } from "react";
-
-const creators = [
-  "Ryuumei Nymphaea",
-  "Ryuumei Nymphaea 2",
-  "Ryuumei Nymphaea 3",
-];
-
-const chapters = [
-  "Egghead Island",
-  "Egghead Island",
-  "Egghead Island",
-  "Egghead Island",
-  "Egghead Island",
-  "Egghead Island",
-];
-
-const types = ["Physical", "Digital"];
-
-const sortOptions = [
-  "Availability",
-  "High to Low",
-  "Low to High",
-  "Latest",
-  "Oldest",
-];
+'use client';
+import Image from 'next/image';
+import { Footer, MerchandiseCard } from '@/components';
+import { useState } from 'react';
+import {
+  merchandiseCreators,
+  merchandiseChapters,
+  merchandiseTypes,
+  sortOptions,
+} from '@/data/dummy';
 
 export default function Merchandise() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState("Availability");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState('Availability');
   const [sortOpen, setSortOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [filterOpen, setFilterOpen] = useState(false);
   const totalPages = 16;
   const itemsPerPage = 7;
+
+  const creators = merchandiseCreators;
+  const chapters = merchandiseChapters;
+  const types = merchandiseTypes;
 
   const getPageNumbers = () => {
     const pages: (number | string)[] = [];
@@ -43,7 +28,7 @@ export default function Merchandise() {
       for (let i = 1; i <= totalPages; i++) pages.push(i);
     } else {
       pages.push(1, 2, 3, 4, 5);
-      pages.push("...");
+      pages.push('...');
       pages.push(totalPages);
     }
     return pages;
@@ -259,7 +244,7 @@ export default function Merchandise() {
               >
                 <span>{sortBy}</span>
                 <svg
-                  className={`transition-transform duration-200 ${sortOpen ? "rotate-180" : ""}`}
+                  className={`transition-transform duration-200 ${sortOpen ? 'rotate-180' : ''}`}
                   width="16"
                   height="16"
                   fill="none"
@@ -282,8 +267,8 @@ export default function Merchandise() {
                       }}
                       className={`w-full text-left px-4 py-2.5 text-sm cursor-pointer hover:bg-[#F7F7F7] transition-colors ${
                         sortBy === option
-                          ? "text-[#844DFF] font-bold"
-                          : "text-black"
+                          ? 'text-[#844DFF] font-bold'
+                          : 'text-black'
                       }`}
                     >
                       {option}
@@ -319,9 +304,7 @@ export default function Merchandise() {
                 «
               </button>
               <button
-                onClick={() =>
-                  setCurrentPage((p) => Math.max(1, p - 1))
-                }
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
                 className="w-8 h-8 flex items-center justify-center rounded text-sm text-[#5C5C5C] hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
               >
@@ -330,7 +313,7 @@ export default function Merchandise() {
 
               {/* Numbers */}
               {getPageNumbers().map((page, i) =>
-                typeof page === "string" ? (
+                typeof page === 'string' ? (
                   <span
                     key={i}
                     className="w-8 h-8 flex items-center justify-center text-sm text-[#A3A3A3]"
@@ -343,8 +326,8 @@ export default function Merchandise() {
                     onClick={() => setCurrentPage(page)}
                     className={`w-8 h-8 flex items-center justify-center rounded text-sm font-bold cursor-pointer transition-colors ${
                       currentPage === page
-                        ? "bg-[#844DFF] text-white"
-                        : "text-[#5C5C5C] hover:bg-gray-100"
+                        ? 'bg-[#844DFF] text-white'
+                        : 'text-[#5C5C5C] hover:bg-gray-100'
                     }`}
                   >
                     {page}
@@ -373,7 +356,9 @@ export default function Merchandise() {
 
             {/* Items per page */}
             <div className="flex items-center gap-2">
-              <span className="text-sm text-[#5C5C5C]">{itemsPerPage} / page</span>
+              <span className="text-sm text-[#5C5C5C]">
+                {itemsPerPage} / page
+              </span>
             </div>
           </div>
         </div>

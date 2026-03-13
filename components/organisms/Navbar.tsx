@@ -1,33 +1,54 @@
-"use client";
-import Image from "next/image";
-import { useAccount } from "@/hooks";
-import { shortenAddress } from "@/utils/utils";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { WalletTooltip } from "@/components/molecules/WalletTooltip";
-import { CreatorModal } from "@/components/organisms/CreatorModal";
-import { Menu, X } from "lucide-react";
-import { Spinner } from "@/components/atoms/Spinner";
+'use client';
+import { LoginButton } from '@/components/atoms/LoginButton';
+import { Spinner } from '@/components/atoms/Spinner';
+import { WalletTooltip } from '@/components/molecules/WalletTooltip';
+import { CreatorModal } from '@/components/organisms/CreatorModal';
+import { useAccount } from '@/hooks';
+import { shortenAddress } from '@/utils/utils';
+import { X } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { login, logout, session, status } =
-    useAccount();
-  const walletAddress = session?.user?.wallet_address ?? "";
+  const [mobileMenuVisible, setMobileMenuVisible] = useState(false);
+
+  const openMobileMenu = () => {
+    setMobileMenuOpen(true);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeMobileMenu = () => {
+    setMobileMenuVisible(false);
+    document.body.style.overflow = '';
+    setTimeout(() => setMobileMenuOpen(false), 300);
+  };
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => setMobileMenuVisible(true)),
+      );
+    }
+  }, [mobileMenuOpen]);
+  const { login, logout, session, status } = useAccount();
+  const walletAddress = session?.user?.wallet_address ?? '';
   const formattedWallet = shortenAddress(walletAddress);
   const pathname = usePathname();
 
   const navLinkClass = (href: string) => {
-    const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+    const isActive =
+      href === '/' ? pathname === '/' : pathname.startsWith(href);
     return `cursor-pointer font-bold text-sm sm:text-base transition-colors ${
-      isActive ? "text-[#00E68A]" : "hover:text-purple-200"
+      isActive ? 'text-[#00E68A]' : 'hover:text-purple-200'
     }`;
   };
   return (
-    <div className="fixed z-[99999] w-full flex justify-center top-5 px-2 sm:px-4">
-      <nav className="navbar-css z-[999999] relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-6xl">
+    <div className="fixed z-99999 w-full flex justify-center top-5 px-2 sm:px-4">
+      <nav className="navbar-css z-999999 relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-6xl">
         {/* Decorative Stars */}
         <Image
           src="/images/left-star.svg"
@@ -45,28 +66,30 @@ export const Navbar = () => {
         />
 
         {/* Main Content */}
-        <div className="flex justify-between items-center w-full z-[999999]">
+        <div className="flex justify-between items-center w-full z-999999 navbar-css">
           {/* Logo */}
-          <Image
-            src="/images/logo.svg"
-            alt="Logo"
-            className="w-24 sm:w-32 md:w-36"
-            width={144}
-            height={40}
-          />
+          <Link href="/">
+            <Image
+              src="/images/logo.svg"
+              alt="Logo alterfun"
+              className="w-24 sm:w-32 md:w-36"
+              width={144}
+              height={40}
+            />
+          </Link>
 
           {/* Nav Links */}
-          <div className="hidden md:flex items-center gap-5 z-1000">
-            <Link href="/" className={navLinkClass("/")}>
+          <div className="hidden md:flex items-center gap-5 z-1000 text-white">
+            <Link href="/" className={navLinkClass('/')}>
               Home
             </Link>
-            <Link href="/creators" className={navLinkClass("/creators")}>
+            <Link href="/creators" className={navLinkClass('/creators')}>
               Creators
             </Link>
-            <Link href="/merchandise" className={navLinkClass("/merchandise")}>
+            <Link href="/merchandise" className={navLinkClass('/merchandise')}>
               Merchandise
             </Link>
-            <Link href="/about-us" className={navLinkClass("/about-us")}>
+            <Link href="/about-us" className={navLinkClass('/about-us')}>
               About Us
             </Link>
             <span className="text-white/50">|</span>
@@ -80,13 +103,18 @@ export const Navbar = () => {
               Join as Creator
             </button>
             <span className="text-white/50">|</span>
-            {status === "loading" ? (
+            {status === 'loading' ? (
               <div className="bg-white w-fit rounded-full px-4 py-2 transition">
                 <Spinner />
               </div>
-            ) : status === "unauthenticated" ? (
+            ) : status === 'unauthenticated' ? (
               <button onClick={() => void login()} className="cursor-pointer">
-                <Image src="/images/login-button.svg" alt="Sign In" width={100} height={36} />
+                <Image
+                  src="/images/login-button.svg"
+                  alt="Sign In"
+                  width={100}
+                  height={36}
+                />
               </button>
             ) : (
               <WalletTooltip
@@ -94,7 +122,7 @@ export const Navbar = () => {
                 formattedWallet={formattedWallet}
                 balance={0}
                 onDisconnect={logout}
-                email={session?.user?.email || ""}
+                email={session?.user?.email || ''}
               />
             )}
           </div>
@@ -102,7 +130,9 @@ export const Navbar = () => {
           {/* Mobile Hamburger */}
           <div className="md:hidden flex items-center gap-2">
             <button
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              onClick={() =>
+                mobileMenuOpen ? closeMobileMenu() : openMobileMenu()
+              }
               className="focus:outline-none font-bold text-sm text-white cursor-pointer"
             >
               Menu
@@ -112,16 +142,19 @@ export const Navbar = () => {
 
         {/* Mobile Menu — Full-screen overlay with decorative border */}
         {mobileMenuOpen && (
-          <div className="fixed inset-0 z-[999999] md:hidden">
-            {/* White background with decorative SVG border */}
-            <div className="absolute inset-0 bg-[#FAFAFA]">
-              <Image
-                src="/images/modal_element.svg"
-                alt=""
-                fill
-                className="object-cover pointer-events-none"
-              />
-            </div>
+          <div
+            className={`fixed inset-0 z-999999 md:hidden bg-white/10  transition-all duration-300 ease-in-out ${
+              mobileMenuVisible
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 -translate-y-4'
+            }`}
+          >
+            <Image
+              src="/assets/global/element.svg"
+              alt=""
+              fill
+              className="object-cover pointer-events-none border-y-6 border-x-5 border-[#A080FF] rounded-4xl bg-white"
+            />
 
             {/* Header — Logo + Close */}
             <div className="relative z-10 flex items-center justify-between px-6 pt-6">
@@ -132,7 +165,7 @@ export const Navbar = () => {
                 height={35}
               />
               <button
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 className="w-10 h-10 rounded-full bg-[#844DFF] flex items-center justify-center cursor-pointer"
               >
                 <X size={20} className="text-white" />
@@ -142,28 +175,28 @@ export const Navbar = () => {
             {/* Menu items — centered */}
             <div className="relative z-10 flex flex-col items-center justify-center flex-1 h-[calc(100vh-160px)] gap-10">
               <Link
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 href="/"
                 className="font-dela-gothic-one text-xl text-black"
               >
                 Home
               </Link>
               <Link
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 href="/creators"
                 className="font-dela-gothic-one text-xl text-black"
               >
                 Creators
               </Link>
               <Link
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 href="/merchandise"
                 className="font-dela-gothic-one text-xl text-black"
               >
                 Merchandise
               </Link>
               <Link
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
                 href="/about-us"
                 className="font-dela-gothic-one text-xl text-black"
               >
@@ -171,7 +204,7 @@ export const Navbar = () => {
               </Link>
               <button
                 onClick={() => {
-                  setMobileMenuOpen(false);
+                  closeMobileMenu();
                   setOpen(true);
                 }}
                 className="font-dela-gothic-one text-xl text-black cursor-pointer"
@@ -182,26 +215,19 @@ export const Navbar = () => {
 
             {/* Bottom — Sign In button */}
             <div className="relative z-10 px-6 pb-8">
-              {status === "loading" ? (
+              {status === 'loading' ? (
                 <div className="flex justify-center">
                   <Spinner />
                 </div>
-              ) : status === "unauthenticated" ? (
-                <button
+              ) : status === 'unauthenticated' ? (
+                <LoginButton
                   onClick={() => {
-                    setMobileMenuOpen(false);
+                    closeMobileMenu();
                     void login();
                   }}
-                  className="w-full cursor-pointer"
-                >
-                  <Image
-                    src="/images/login-button.svg"
-                    alt="Sign In"
-                    width={375}
-                    height={48}
-                    className="w-full"
-                  />
-                </button>
+                  className="w-full h-12"
+                  label="Login"
+                />
               ) : (
                 <div className="flex justify-center">
                   <WalletTooltip
@@ -209,10 +235,10 @@ export const Navbar = () => {
                     formattedWallet={formattedWallet}
                     balance={0}
                     onDisconnect={() => {
-                      setMobileMenuOpen(false);
+                      closeMobileMenu();
                       logout();
                     }}
-                    email={session?.user?.email || ""}
+                    email={session?.user?.email || ''}
                   />
                 </div>
               )}

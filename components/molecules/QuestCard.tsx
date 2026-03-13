@@ -1,45 +1,65 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
+import { CardFrame } from '@/components/atoms';
 
 interface QuestCardProps {
   id?: string | number;
 }
 
-export const QuestCard = ({ id = "1" }: QuestCardProps) => {
+export const QuestCard = ({ id = '1' }: QuestCardProps) => {
   return (
-    <Link href={`/quests/${id}`} className="relative block hover:opacity-90 transition-opacity">
-      <Image
-        src="/images/example_quest.svg"
-        className="w-full rounded-t-[16px]"
-        alt="Quest"
-        width={300}
-        height={200}
-      />
-      <Image src="/images/figure.svg" className="absolute top-0 left-0 w-full" alt="Figure overlay" width={300} height={40} />
-      <div className="pt-[24px] px-[24px] pb-[16px] flex flex-col gap-[8px] relative">
-        {/* Badges */}
-        <div className="absolute -top-3 flex items-center gap-x-2">
-          <div className="bg-[#EEFFF6] py-[4px] pr-[8px] pl-[4px] w-fit rounded-[6px] flex items-center gap-x-1">
-            <Image src="/images/check.svg" alt="Check" width={16} height={16} />
-            <p className="text-[#00361F] text-[12px] font-bold">50 WLK</p>
-          </div>
-          <div className="bg-[#EBF1FF] py-[4px] pr-[8px] pl-[4px] w-fit rounded-[6px] flex items-center gap-x-1">
-            <Image src="/images/information.svg" alt="Info" width={16} height={16} />
-            <p className="text-[#335CFF] text-[12px] font-bold">Continue</p>
+    <Link
+      href={`/quests/${id}`}
+      className="relative block w-75 h-105 hover:opacity-90 transition-opacity"
+    >
+      {/* Purple frame */}
+      <CardFrame width={300} height={420} />
+
+      <div className="relative z-10 w-full h-full overflow-hidden rounded-2xl bg-white">
+        {/* Quest image */}
+        <div className="relative">
+          <Image
+            src="/images/example_quest.svg"
+            className="w-full"
+            alt="Quest"
+            width={300}
+            height={200}
+          />
+
+          {/* Timer badge — top-left on image */}
+          <div className="absolute left-3 top-3 flex items-center gap-x-1 rounded-md bg-white py-1 pr-2 pl-1 shadow-sm">
+            <span className="text-[12px] text-[#FF3B30]">⏱</span>
+            <p className="text-[12px] font-bold text-[#FF3B30]">6D : 23H</p>
           </div>
         </div>
 
-        {/* Quest Title */}
-        <p className="text-black font-bold text-[14px] sm:text-[15px] md:text-[16px]">
-          Watch 2 Recent Videos
-        </p>
+        {/* Badges */}
+        <div className="absolute top-37 flex-col gap-y-1 left-3.5 flex items-center gap-x-2">
+          <div className="flex w-fit items-center gap-x-1 rounded-md bg-[#EEFFF6] py-1 pr-2 pl-1">
+            <Image src="/images/check.svg" alt="Check" width={16} height={16} />
+            <p className="text-[12px] font-bold text-[#00361F]">50 WLM</p>
+          </div>
+          <div className="flex w-fit items-center gap-x-1 rounded-md bg-[#EBF1FF] py-1 pr-2 pl-1">
+            <Image
+              src="/images/information.svg"
+              alt="Info"
+              width={16}
+              height={16}
+            />
+            <p className="text-[12px] font-bold text-[#335CFF]">Continue</p>
+          </div>
+        </div>
 
-        {/* Creator Info */}
-        <div className="flex gap-x-2 items-center">
-          <Image src="/images/example_quest_character.svg" alt="Creator" width={32} height={32} />
-          <div>
-            <p className="text-[#5C5C5C] text-[12px]">By Ryuumei Nymphaea</p>
-            <p className="text-[#5C5C5C] text-[12px]">Chapter Egghead Island</p>
+        <div className="relative flex flex-col px-3.5 py-2 ml-1">
+          {/* Quest Title */}
+          <p className="text-black text-sm font-semibold">
+            Watch 2 Recent Videos
+          </p>
+
+          {/* Creator Info */}
+          <div className="text-[9px] text-[#5c5c5c]">
+            <p>Ryuumei Nymphaea</p>
+            <p>Egghead Island</p>
           </div>
         </div>
       </div>

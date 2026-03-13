@@ -1,23 +1,24 @@
-import type { Metadata } from "next";
-import { Nunito_Sans, Dela_Gothic_One } from "next/font/google";
-import "./globals.css";
-import { MainLayout } from "@/components/templates/MainLayout";
-import { AccountProvider } from "@/providers/account-provider";
+import type { Metadata } from 'next';
+import { Nunito_Sans, Dela_Gothic_One } from 'next/font/google';
+import './globals.css';
+import { MainLayout } from '@/components/templates/MainLayout';
+import { AccountProvider } from '@/providers/account-provider';
 
 const nunitoSans = Nunito_Sans({
-  variable: "--font-nunito-sans",
-  subsets: ["latin"],
+  variable: '--font-nunito-sans',
+  subsets: ['latin'],
 });
 
 const delaGothicOne = Dela_Gothic_One({
-  variable: "--font-dela-gothic-one",
-  subsets: ["latin"],
-  weight: "400",
+  variable: '--font-dela-gothic-one',
+  subsets: ['latin'],
+  weight: '400',
 });
 
 export const metadata: Metadata = {
-  title: "AlterFUN",
-  description: "Quest-based platform where fans support their favorite creators",
+  title: 'AlterFUN',
+  description:
+    'Quest-based platform where fans support their favorite creators',
 };
 
 export default function RootLayout({

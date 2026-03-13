@@ -1,21 +1,17 @@
-"use client";
-import Image from "next/image";
-import { Footer, MerchandiseCard } from "@/components";
-import { useState } from "react";
-import Link from "next/link";
-
-const thumbnails = [
-  "/images/example_product.svg",
-  "/images/example_product.svg",
-  "/images/example_product.svg",
-];
-
-const sizes = ["S", "M", "L"];
+'use client';
+import Image from 'next/image';
+import { Footer, MerchandiseCard } from '@/components';
+import { useState } from 'react';
+import Link from 'next/link';
+import { productThumbnails, productSizes } from '@/data/dummy';
 
 export default function MerchandiseDetail() {
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedSize, setSelectedSize] = useState("M");
+  const [selectedSize, setSelectedSize] = useState('M');
   const [quantity, setQuantity] = useState(1);
+
+  const thumbnails = productThumbnails;
+  const sizes = productSizes;
 
   return (
     <div className="bg-white font-sans min-h-screen">
@@ -71,8 +67,8 @@ export default function MerchandiseDetail() {
                   onClick={() => setSelectedImage(i)}
                   className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                     selectedImage === i
-                      ? "border-[#844DFF] shadow-lg shadow-[#844DFF]/20"
-                      : "border-gray-200 hover:border-gray-400"
+                      ? 'border-[#844DFF] shadow-lg shadow-[#844DFF]/20'
+                      : 'border-gray-200 hover:border-gray-400'
                   }`}
                 >
                   <Image
@@ -147,10 +143,13 @@ export default function MerchandiseDetail() {
 
             {/* Creator */}
             <p className="text-sm text-[#5C5C5C] mb-4">
-              By{" "}
-              <Link href="/creators/1" className="text-[#844DFF] font-bold hover:underline">
+              By{' '}
+              <Link
+                href="/creators/1"
+                className="text-[#844DFF] font-bold hover:underline"
+              >
                 Ratu Nagato
-              </Link>{" "}
+              </Link>{' '}
               | Chapter Egghead Island
             </p>
 
@@ -158,11 +157,11 @@ export default function MerchandiseDetail() {
             <p className="text-sm text-[#5C5C5C] leading-relaxed mb-6">
               Lorem Ipsum is simply dummy text of the printing and typesetting
               industry. Lorem Ipsum has been the industry&apos;s standard dummy
-              text ever since the 1500s, when an unknown printer took a galley of
-              type and scrambled it to make a type specimen book. It has survived
-              not only five centuries, but also the leap into electronic
-              typesetting, remaining essentially unchanged. It was popularised in
-              the 1960s with the release of L...
+              text ever since the 1500s, when an unknown printer took a galley
+              of type and scrambled it to make a type specimen book. It has
+              survived not only five centuries, but also the leap into
+              electronic typesetting, remaining essentially unchanged. It was
+              popularised in the 1960s with the release of L...
             </p>
 
             {/* Size Selector */}
@@ -174,8 +173,8 @@ export default function MerchandiseDetail() {
                     onClick={() => setSelectedSize(size)}
                     className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-all cursor-pointer ${
                       selectedSize === size
-                        ? "bg-[#844DFF] text-white shadow-lg shadow-[#844DFF]/30"
-                        : "border-2 border-gray-300 text-[#5C5C5C] hover:border-[#844DFF] hover:text-[#844DFF]"
+                        ? 'bg-[#844DFF] text-white shadow-lg shadow-[#844DFF]/30'
+                        : 'border-2 border-gray-300 text-[#5C5C5C] hover:border-[#844DFF] hover:text-[#844DFF]'
                     }`}
                   >
                     {size}
@@ -220,12 +219,7 @@ export default function MerchandiseDetail() {
                 </button>
                 {/* Instagram */}
                 <button className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="white"
-                  >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
                   </svg>
                 </button>

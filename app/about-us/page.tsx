@@ -1,7 +1,8 @@
-"use client";
-import Image from "next/image";
-import { CreatorModal, EmpowerCreatorsCard, Footer } from "@/components";
-import { useState } from "react";
+'use client';
+import Image from 'next/image';
+import { CreatorModal, EmpowerCreatorsCard, Footer } from '@/components';
+import { empowerCreatorsData } from '@/data/dummy';
+import { useState } from 'react';
 
 export default function AboutUs() {
   const [currentStep, setCurrentStep] = useState(1);
@@ -34,7 +35,12 @@ export default function AboutUs() {
 
           {/* Join Button */}
           <button onClick={() => setOpen(true)} className="mt-4 cursor-pointer">
-            <Image src="/images/join_button.svg" alt="Join Button" width={160} height={48} />
+            <Image
+              src="/images/join_button.svg"
+              alt="Join Button"
+              width={160}
+              height={48}
+            />
           </button>
         </div>
       </section>
@@ -64,14 +70,14 @@ export default function AboutUs() {
           {/* Description */}
           <p className="text-[#5C5C5C] text-sm sm:text-base md:text-lg text-center leading-relaxed">
             Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has been the industry&apos;s standard dummy text
-            ever since the 1500s, when an unknown printer took a galley of type
-            and scrambled it to make a type specimen book.
+            industry. Lorem Ipsum has been the industry&apos;s standard dummy
+            text ever since the 1500s, when an unknown printer took a galley of
+            type and scrambled it to make a type specimen book.
           </p>
         </div>
       </section>
       <section
-        style={{ backgroundColor: "#140536" }}
+        style={{ backgroundColor: '#140536' }}
         className="w-full bg-footer-about-us px-4 sm:px-8 md:px-16 py-10 sm:py-16 relative"
       >
         {/* Title & Empower Cards */}
@@ -81,24 +87,9 @@ export default function AboutUs() {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <EmpowerCreatorsCard
-              number="1"
-              textWhite
-              title="Jadi Bagian Dari Pertumbuhan Creator"
-              description="Bantu Creator favoritmu tumbuh dengan menyelesaikan daftar Misi yang tersedia."
-            />
-            <EmpowerCreatorsCard
-              number="2"
-              textWhite
-              title="Nilai Koin = Kualitas Creator"
-              description="Didukung teknologi Web3, AlterFUN menjamin pertumbuhan kualitas Creator secara transparan melalui koin Creator. Semakin banyak Koin terkumpul, semakin tumbuh nilai Creator."
-            />
-            <EmpowerCreatorsCard
-              number="3"
-              textWhite
-              title="Tukar Koin dengan Koleksi Merch"
-              description="AlterFUN berkolaborasi dengan Creator akan menyediakan beragam merch dan kegunaan lainnya yang dapat ditukarkan dengan koin Creator."
-            />
+            {empowerCreatorsData.map((card) => (
+              <EmpowerCreatorsCard key={card.number} textWhite {...card} />
+            ))}
           </div>
         </div>
 
@@ -138,17 +129,22 @@ export default function AboutUs() {
                   className="flex sm:flex-row items-center gap-2 cursor-pointer"
                 >
                   {currentStep > step ? (
-                    <Image src="/images/check_box.svg" alt="Completed" width={20} height={20} />
+                    <Image
+                      src="/images/check_box.svg"
+                      alt="Completed"
+                      width={20}
+                      height={20}
+                    />
                   ) : (
                     <div
                       className={`rounded-full h-5 w-5 flex justify-center items-center ${
-                        currentStep === step ? "bg-[#844DFF]" : "bg-white"
+                        currentStep === step ? 'bg-[#844DFF]' : 'bg-white'
                       }`}
                       onClick={() => setCurrentStep(step)}
                     >
                       <p
                         className={`text-[12px] font-bold ${
-                          currentStep === step ? "text-white" : "text-[#5C5C5C]"
+                          currentStep === step ? 'text-white' : 'text-[#5C5C5C]'
                         }`}
                       >
                         {step}
@@ -157,13 +153,18 @@ export default function AboutUs() {
                   )}
                   <p className="md:block hidden text-[14px] sm:text-sm md:text-base text-white text-center sm:text-left">
                     {step === 1
-                      ? "Contact Info"
+                      ? 'Contact Info'
                       : step === 2
-                        ? "Channel"
-                        : "Profile"}
+                        ? 'Channel'
+                        : 'Profile'}
                   </p>
                   {step !== 3 && (
-                    <Image src="/images/arrow_right.svg" alt="Arrow" width={16} height={16} />
+                    <Image
+                      src="/images/arrow_right.svg"
+                      alt="Arrow"
+                      width={16}
+                      height={16}
+                    />
                   )}
                 </div>
               ))}
@@ -173,7 +174,7 @@ export default function AboutUs() {
             <form className="w-full mt-4 flex flex-col gap-4">
               {currentStep === 1 && (
                 <div className="flex flex-col gap-3">
-                  {["Name", "Username", "Email"].map((label) => (
+                  {['Name', 'Username', 'Email'].map((label) => (
                     <div key={label} className="flex flex-col gap-1">
                       <label className="text-white text-sm md:text-base">
                         {label}
@@ -191,9 +192,9 @@ export default function AboutUs() {
               {currentStep === 2 && (
                 <div className="flex flex-col gap-3">
                   {[
-                    "YouTube (Optional)",
-                    "Twitch (Optional)",
-                    "Twitter/X (Optional)",
+                    'YouTube (Optional)',
+                    'Twitch (Optional)',
+                    'Twitter/X (Optional)',
                   ].map((label) => (
                     <div key={label} className="flex flex-col gap-1">
                       <label className="text-white text-sm md:text-base">
@@ -234,7 +235,7 @@ export default function AboutUs() {
                   </div>
 
                   {/* Bio & Category */}
-                  {["Short Bio", "Category"].map((label) => (
+                  {['Short Bio', 'Category'].map((label) => (
                     <div key={label} className="flex flex-col gap-1">
                       <label className="text-white text-sm md:text-base">
                         {label}
@@ -273,7 +274,12 @@ export default function AboutUs() {
                     if (currentStep <= 2) setCurrentStep((prev) => prev + 1);
                   }}
                 >
-                  <Image src="/images/next_button.svg" alt="Next" width={200} height={48} />
+                  <Image
+                    src="/images/next_button.svg"
+                    alt="Next"
+                    width={200}
+                    height={48}
+                  />
                 </button>
               </div>
             </form>

@@ -1,19 +1,9 @@
-"use client";
-import Image from "next/image";
-import { Footer } from "@/components";
-import { useState } from "react";
-import Link from "next/link";
-
-const talents = [
-  { name: "Ryuumei\nNymphaea" },
-  { name: "Talent 1" },
-  { name: "Talent 2" },
-  { name: "Talent 3" },
-  { name: "Talent 4" },
-  { name: "Talent 5" },
-  { name: "Talent 6" },
-  { name: "Talent 7" },
-];
+'use client';
+import Image from 'next/image';
+import { Footer } from '@/components';
+import { useState } from 'react';
+import Link from 'next/link';
+import { talents } from '@/data/dummy';
 
 export default function Creators() {
   const [selectedTalent, setSelectedTalent] = useState(0);
@@ -24,11 +14,13 @@ export default function Creators() {
       <section
         className="relative w-full h-screen overflow-hidden flex flex-col"
         style={{
-          backgroundImage: "url(/images/creators/background.png)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundImage: 'url(/images/creators/background.png)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
         }}
       >
+        <div className="bg-black h-screen w-full absolute" />
+
         {/* Character — centered on mobile, right on desktop */}
         <div className="absolute left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-[10%] bottom-[22%] md:bottom-[18%] z-10 pointer-events-none">
           <Image
@@ -47,8 +39,8 @@ export default function Creators() {
               Wanaloka
             </h1>
             <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed drop-shadow-md">
-              IP berbasis Role-Playing Game pertama di Indonesia.
-              Ada petualangan, tarung, teka-teki, dan lucu-lucuan!
+              IP berbasis Role-Playing Game pertama di Indonesia. Ada
+              petualangan, tarung, teka-teki, dan lucu-lucuan!
             </p>
 
             {/* Detail Talent Button using ButtonFrame.svg */}
@@ -79,16 +71,16 @@ export default function Creators() {
                   onClick={() => setSelectedTalent(index)}
                   className={`flex flex-col items-center gap-1.5 cursor-pointer flex-shrink-0 transition-all duration-300 ease-out ${
                     selectedTalent === index
-                      ? "scale-105 opacity-100 -translate-y-3"
-                      : "opacity-70 hover:opacity-100 hover:-translate-y-3 hover:scale-105"
+                      ? 'scale-105 opacity-100 -translate-y-3'
+                      : 'opacity-70 hover:opacity-100 hover:-translate-y-3 hover:scale-105'
                   }`}
                 >
                   {/* Talent Card using Element.svg as frame */}
                   <div
                     className={`relative w-[60px] h-[82px] sm:w-[70px] sm:h-[96px] md:w-[81px] md:h-[111px] transition-all duration-300 ease-out ${
                       selectedTalent === index
-                        ? "drop-shadow-[0_0_12px_rgba(132,77,255,0.5)]"
-                        : "hover:drop-shadow-[0_0_10px_rgba(132,77,255,0.4)]"
+                        ? 'drop-shadow-[0_0_12px_rgba(132,77,255,0.5)]'
+                        : 'hover:drop-shadow-[0_0_10px_rgba(132,77,255,0.4)]'
                     }`}
                   >
                     <Image
@@ -111,8 +103,8 @@ export default function Creators() {
                   <p
                     className={`text-[10px] sm:text-[11px] md:text-[12px] text-center whitespace-pre-line leading-tight transition-colors duration-300 ${
                       selectedTalent === index
-                        ? "text-white font-bold"
-                        : "text-white/60"
+                        ? 'text-white font-bold'
+                        : 'text-white/60'
                     }`}
                   >
                     {talent.name}

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --background: #ffffff;
@@ -16,7 +16,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Nunito Sans", sans-serif;
+  font-family: 'Nunito Sans', sans-serif;
 }
 
 .navbar-css {
@@ -30,12 +30,12 @@ body {
       rgba(23, 23, 23, 0) 34.83%,
       rgba(23, 23, 23, 0.34) 61.13%
     ),
-    url("../public/images/wanaloka_bg_mobile.png") no-repeat center center;
+    url('../public/images/wanaloka_bg_mobile.png') no-repeat center center;
   background-size: cover;
 }
 
 .bg-creators {
-  background: url("../public/images/creators_mobile.png") no-repeat center
+  background: url('../public/images/creators_mobile.png') no-repeat center
     center;
   background-size: cover;
 }
@@ -43,14 +43,14 @@ body {
 .bg-talents {
   background:
     #17171799,
-    url("../public/images/talent_bg_mobile.png") no-repeat center center;
+    url('../public/images/talent_bg_mobile.png') no-repeat center center;
   background-size: cover;
 }
 
 .bg-learn-more {
   background:
     #17171799,
-    url("../public/images/learn_more_bg_mobile.png") no-repeat center center;
+    url('../public/images/learn_more_bg_mobile.png') no-repeat center center;
   background-size: cover;
 }
 
@@ -65,7 +65,7 @@ body {
 .bg-footer-about-us {
   background:
     #140536,
-    url("../public/images/bg-footer-about-us-mobile.png") no-repeat center
+    url('../public/images/bg-footer-about-us-mobile.png') no-repeat center
       center;
   background-size: cover;
 }
@@ -74,7 +74,7 @@ body {
   .bg-footer-about-us {
     background:
       #140536,
-      url("../public/images/bg-footer-about-us.png") no-repeat center center;
+      url('../public/images/bg-footer-about-us.png') no-repeat center center;
     background-size: cover;
   }
 
@@ -85,26 +85,26 @@ body {
         rgba(23, 23, 23, 0) 34.83%,
         rgba(23, 23, 23, 0.34) 61.13%
       ),
-      url("../public/images/wanaloka.png") no-repeat center center;
+      url('../public/images/wanaloka.png') no-repeat center center;
     background-size: cover;
   }
 
   .bg-creators {
-    background: url("../public/images/creators.svg") no-repeat center center;
+    background: url('../public/images/creators.svg') no-repeat center center;
     background-size: cover;
   }
 
   .bg-talents {
     background:
       #17171799,
-      url("../public/images/talent_bg.png") no-repeat center center;
+      url('../public/images/talent_bg.png') no-repeat center center;
     background-size: cover;
   }
 
   .bg-learn-more {
     background:
       #17171799,
-      url("../public/images/learn_more_bg.png") no-repeat center center;
+      url('../public/images/learn_more_bg.png') no-repeat center center;
     background-size: cover;
   }
 }

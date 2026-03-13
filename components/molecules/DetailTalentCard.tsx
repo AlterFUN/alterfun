@@ -1,28 +1,49 @@
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
 
 interface DetailTalentCardProps {
   id?: string | number;
+  isActive?: boolean;
+  onClick?: () => void;
+  name?: string;
 }
 
-export const DetailTalentCard = ({ id = "1" }: DetailTalentCardProps) => {
+export const DetailTalentCard = ({
+  isActive = false,
+  onClick,
+  name,
+}: DetailTalentCardProps) => {
   return (
-    <Link href={`/creators/${id}`} className="flex flex-col items-center justify-center gap-y-2 hover:opacity-90 transition-opacity">
-      <div className="relative">
-        <Image src="/images/detail_figure.svg" alt="Detail figure" width={120} height={120} />
+    <div
+      className="flex flex-col items-center justify-between gap-y-2  mt-12"
+      onClick={onClick}
+    >
+      {/* Fixed wrapper — avatar never shifts, figure animates around it */}
+      <div className="relative w-25 h-25 left-2 -top-3 cursor-pointer">
+        {/* Figure overlay — always in DOM, animates in/out */}
         <Image
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          src="/images/detail_figure.svg"
+          alt="Detail figure"
+          width={100}
+          height={100}
+          className={`absolute -left-2.5 -top-3  transition-all duration-300 ease-out pointer-events-none ${
+            isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
+          }`}
+        />
+        {/* Avatar — static, always centered */}
+        <Image
           src="/images/example_talent.svg"
           alt="Example talent"
           width={80}
           height={80}
+          className="relative z-10"
         />
       </div>
-      <p className="font-bold text-center text-[12px]">
-        Ryuumei
-        <br />
-        Nymphaea
-      </p>
-    </Link>
+
+      <div className="w-">
+        <p className="font-bold text-center text-white mt-4 text-[12px] leading-tight ">
+          {name}
+        </p>
+      </div>
+    </div>
   );
 };

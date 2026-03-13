@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { PrivyProvider as PrivyBaseProvider } from "@privy-io/react-auth";
-import { toSolanaWalletConnectors } from "@privy-io/react-auth/solana";
-import { createSolanaRpc, createSolanaRpcSubscriptions } from "@solana/kit";
-import { SessionProvider } from "next-auth/react";
+import { PrivyProvider as PrivyBaseProvider } from '@privy-io/react-auth';
+import { toSolanaWalletConnectors } from '@privy-io/react-auth/solana';
+import { createSolanaRpc, createSolanaRpcSubscriptions } from '@solana/kit';
+import { SessionProvider } from 'next-auth/react';
 
 const solanaConnectors = toSolanaWalletConnectors({
   // By default, shouldAutoConnect is enabled
@@ -14,33 +14,33 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
   return (
     <SessionProvider>
       <PrivyBaseProvider
-        appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID || ""}
-        clientId={process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID || ""}
+        appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID || ''}
+        clientId={process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID || ''}
         config={{
           appearance: {
-            logo: "/images/logo_purple.svg",
-            theme: "light",
-            walletChainType: "solana-only",
+            logo: '/images/logo_purple.svg',
+            theme: 'light',
+            walletChainType: 'solana-only',
             // walletList: ["solflare", "phantom", "backpack"],
           },
-          loginMethods: ["email", "google"],
+          loginMethods: ['email', 'google'],
           embeddedWallets: {
             solana: {
-              createOnLogin: "all-users",
+              createOnLogin: 'all-users',
             },
           },
           solana: {
             rpcs: {
-              "solana:mainnet": {
-                rpc: createSolanaRpc("https://api.mainnet-beta.solana.com"),
+              'solana:mainnet': {
+                rpc: createSolanaRpc('https://api.mainnet-beta.solana.com'),
                 rpcSubscriptions: createSolanaRpcSubscriptions(
-                  "wss://api.mainnet-beta.solana.com",
+                  'wss://api.mainnet-beta.solana.com',
                 ),
               },
-              "solana:devnet": {
-                rpc: createSolanaRpc("https://api.devnet.solana.com"),
+              'solana:devnet': {
+                rpc: createSolanaRpc('https://api.devnet.solana.com'),
                 rpcSubscriptions: createSolanaRpcSubscriptions(
-                  "wss://api.devnet.solana.com",
+                  'wss://api.devnet.solana.com',
                 ),
               },
             },

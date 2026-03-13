@@ -1,5 +1,6 @@
 // Atomic Design barrel exports
-export * from "./atoms";
-export * from "./molecules";
-export * from "./organisms";
-export * from "./templates";
+export * from './atoms';
+export * from './molecules';
+export * from './organisms';
+export * from './templates';
+export * from './home';

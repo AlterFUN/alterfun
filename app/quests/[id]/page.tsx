@@ -1,25 +1,8 @@
-"use client";
-import Image from "next/image";
-import { Footer } from "@/components";
-import { useState } from "react";
-
-const relatedQuests = [
-  {
-    title: "Watch 2 Recent Videos",
-    reward: "550K WLM",
-    image: "/images/example_quest.svg",
-  },
-  {
-    title: "Watch 2 Recent Videos",
-    reward: "550K WLM",
-    image: "/images/example_quest.svg",
-  },
-  {
-    title: "Watch 2 Recent Videos",
-    reward: "550K WLM",
-    image: "/images/example_quest.svg",
-  },
-];
+'use client';
+import Image from 'next/image';
+import { Footer } from '@/components';
+import { useState } from 'react';
+import { relatedQuests } from '@/data/dummy';
 
 export default function QuestDetail() {
   const [bookmarked, setBookmarked] = useState(false);
@@ -55,7 +38,7 @@ export default function QuestDetail() {
                 </h1>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-sm">
                   <span className="text-[#5C5C5C]">
-                    By:{" "}
+                    By:{' '}
                     <span className="text-[#844DFF] font-bold cursor-pointer hover:underline">
                       Ryuumei Nymphaea
                     </span>
@@ -93,8 +76,8 @@ export default function QuestDetail() {
                   width="18"
                   height="18"
                   viewBox="0 0 24 24"
-                  fill={bookmarked ? "#844DFF" : "none"}
-                  stroke={bookmarked ? "#844DFF" : "#5C5C5C"}
+                  fill={bookmarked ? '#844DFF' : 'none'}
+                  stroke={bookmarked ? '#844DFF' : '#5C5C5C'}
                   strokeWidth="2"
                 >
                   <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
@@ -126,12 +109,8 @@ export default function QuestDetail() {
                       Submission Requirements
                     </p>
                     <ol className="list-decimal ml-5 space-y-1">
-                      <li>
-                        Like and repost the announcement tweet
-                      </li>
-                      <li>
-                        Remix the Liza Minnelli track using Eleven Music
-                      </li>
+                      <li>Like and repost the announcement tweet</li>
+                      <li>Remix the Liza Minnelli track using Eleven Music</li>
                       <li>Submit your entry on Superteam Earn</li>
                       <li>
                         Post your remix on X using the hashtag #ElevenContest
@@ -171,9 +150,7 @@ export default function QuestDetail() {
 
                   {/* Evaluation Criteria */}
                   <div>
-                    <p className="mb-2">
-                      Entries will be evaluated based on:
-                    </p>
+                    <p className="mb-2">Entries will be evaluated based on:</p>
                     <p>
                       Creativity & Originality (20 pts) - Does the remix feel
                       fresh, imaginative, and distinctive?
@@ -225,9 +202,9 @@ export default function QuestDetail() {
                     <p className="font-bold text-black mb-1">Important Note</p>
                     <p>
                       This is a separate contest from the main Album Remix
-                      Contest announced on X. The prizes and winner selection are
-                      different, and this contest is exclusive to the Superteam
-                      Earn community.
+                      Contest announced on X. The prizes and winner selection
+                      are different, and this contest is exclusive to the
+                      Superteam Earn community.
                     </p>
                   </div>
                 </div>
@@ -252,16 +229,14 @@ export default function QuestDetail() {
               {/* Prize Tiers */}
               <div className="flex flex-col gap-3 mb-6">
                 {[
-                  { amount: "500K WLM", active: false },
-                  { amount: "200K WLM", active: false },
-                  { amount: "100K WLM", active: false },
+                  { amount: '500K WLM', active: false },
+                  { amount: '200K WLM', active: false },
+                  { amount: '100K WLM', active: false },
                 ].map((tier, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <div
                       className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                        tier.active
-                          ? "border-[#844DFF]"
-                          : "border-gray-300"
+                        tier.active ? 'border-[#844DFF]' : 'border-gray-300'
                       }`}
                     >
                       {tier.active && (
@@ -295,12 +270,7 @@ export default function QuestDetail() {
                 </button>
                 {/* Instagram */}
                 <button className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="white"
-                  >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
                   </svg>
                 </button>
