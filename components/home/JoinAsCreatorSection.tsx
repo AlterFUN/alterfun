@@ -149,7 +149,7 @@ export function JoinAsCreatorSection() {
           <h2 className="font-dela-gothic-one text-[18px] sm:text-xl md:text-2xl text-white">
             Join as Creator
           </h2>
-          <p className="text-[14px] sm:text-sm text-muted-lighter">
+          <p className="text-[14px] sm:text-sm text-muted-lighter text-white">
             Launch quests, engage your community, and reward your fans.
           </p>
           <Image
@@ -200,7 +200,7 @@ export function JoinAsCreatorSection() {
                     </p>
                   </div>
                 )}
-                <p className="text-[14px] sm:text-sm text-white hidden md:inline-block">
+                <p className="text-ellipsis w-24 sm:text-sm text-white hidden md:inline-block">
                   {step === 1
                     ? 'Contact Info'
                     : step === 2

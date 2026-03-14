@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { shimmerBlur, darkBlur } from '@/utils/image';
+import { shimmerBlur } from '@/utils/image';
 import { Footer, MerchandiseCard } from '@/components';
 import { QuestCard } from '@/components/molecules';
 import { CreatorInfoModal } from '@/components/organisms/CreatorInfoModal';
@@ -74,15 +74,15 @@ export default function CreatorProfile() {
             quality={80}
             placeholder="blur"
             blurDataURL={shimmerBlur}
-            className="w-[180px] sm:w-[220px] md:w-[280px] h-auto"
+            className="w-45 sm:w-55 md:w-70 h-auto"
           />
         </div>
 
         {/* Live badge — with stream thumbnail */}
         <div className="absolute top-20 right-4 md:top-24 md:right-8 z-20">
-          <div className="bg-white rounded-xl overflow-hidden shadow-lg w-[120px] md:w-[160px]">
+          <div className="bg-white rounded-xl overflow-hidden shadow-lg w-30 md:w-40">
             {/* Stream thumbnail */}
-            <div className="relative w-full h-[68px] md:h-[80px]">
+            <div className="relative w-full h-17 md:h-20">
               <Image
                 src="/images/example_quest.svg"
                 alt="Live stream"
@@ -115,7 +115,7 @@ export default function CreatorProfile() {
         </div>
 
         {/* Stats — right side */}
-        <div className="absolute top-[155px] md:top-[160px] right-4 md:right-8 z-20 flex flex-col gap-2">
+        <div className="absolute top-38.75 md:top-40 right-4 md:right-8 z-20 flex flex-col gap-2">
           {[
             { value: '5.7k', label: 'Subscriber' },
             { value: '214k', label: 'Views' },
@@ -124,7 +124,7 @@ export default function CreatorProfile() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-center min-w-[80px] md:min-w-[100px]"
+              className="bg-white/20 backdrop-blur-sm rounded-lg px-3 py-1.5 md:px-4 md:py-2 text-center min-w-20 md:min-w-25"
             >
               <p className="font-bold text-white text-xs md:text-sm">
                 {stat.value}
@@ -160,7 +160,7 @@ export default function CreatorProfile() {
         </div>
 
         {/* Bottom gradient */}
-        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-brand-darker to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-32 bg-linear-to-t from-brand-darker to-transparent" />
       </section>
 
       {/* Creator Name & Info */}
@@ -251,7 +251,7 @@ export default function CreatorProfile() {
             <div className="md:w-1/2 hidden md:flex justify-center">
               <Link
                 href="/merchandise/1"
-                className="bg-white rounded-xl p-3 max-w-[240px] block hover:shadow-lg transition-shadow"
+                className="bg-white rounded-xl p-3 max-w-60 block hover:shadow-lg transition-shadow"
               >
                 <p className="text-muted text-xs mb-2 font-bold">
                   Dapatkan merch spesial chapter ini!
@@ -320,7 +320,7 @@ export default function CreatorProfile() {
           </h3>
           <div className="flex gap-4 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
             {[1, 2, 3].map((id) => (
-              <div key={id} className="flex-shrink-0 w-[160px] sm:w-[200px]">
+              <div key={id} className="shrink-0 w-40 sm:w-50">
                 <MerchandiseCard id={String(id)} />
               </div>
             ))}
@@ -337,7 +337,7 @@ export default function CreatorProfile() {
 
           <div className="flex gap-4 overflow-x-auto pb-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
             {[1, 2, 3, 4].map((id) => (
-              <div key={id} className="flex-shrink-0 w-[160px] sm:w-[200px]">
+              <div key={id} className="shrink-0 w-40 sm:w-50">
                 <QuestCard id={String(id)} />
               </div>
             ))}
@@ -353,9 +353,7 @@ export default function CreatorProfile() {
           </h2>
 
           {/* Special Content */}
-          <p className="text-muted text-sm font-bold mb-3">
-            Special Content
-          </p>
+          <p className="text-muted text-sm font-bold mb-3">Special Content</p>
 
           {/* Mobile: vertical list / Desktop: grid */}
           <div className="hidden md:grid grid-cols-4 gap-4 mb-8">
@@ -390,7 +388,7 @@ export default function CreatorProfile() {
                 key={`special-mob-${i}`}
                 className="flex gap-3 cursor-pointer group"
               >
-                <div className="relative w-[140px] aspect-video rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                <div className="relative w-35 aspect-video rounded-lg overflow-hidden bg-gray-100 shrink-0">
                   <Image
                     src="/images/example_quest.svg"
                     alt={video.title}
@@ -450,7 +448,7 @@ export default function CreatorProfile() {
                 key={`recent-mob-${i}`}
                 className="flex gap-3 cursor-pointer group"
               >
-                <div className="relative w-[140px] aspect-video rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                <div className="relative w-35 aspect-video rounded-lg overflow-hidden bg-gray-100 shrink-0">
                   <Image
                     src="/images/example_quest.svg"
                     alt={video.title}

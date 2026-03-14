@@ -1,10 +1,10 @@
 'use client';
-import Image from 'next/image';
 import { Footer } from '@/components';
-import { useState } from 'react';
-import Link from 'next/link';
 import { talents } from '@/data/dummy';
-import { shimmerBlur, darkBlur } from '@/utils/image';
+import { shimmerBlur } from '@/utils/image';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
 
 export default function Creators() {
   const [selectedTalent, setSelectedTalent] = useState(0);

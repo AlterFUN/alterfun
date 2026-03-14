@@ -19,7 +19,7 @@ export function FAQSection() {
         </p>
         <Image
           src="/images/medium_divider.svg"
-          className="my-2 w-full max-w-[200px]"
+          className="my-2 w-full max-w-50"
           alt="Divider"
           width={200}
           height={2}
@@ -31,15 +31,18 @@ export function FAQSection() {
       </div>
 
       {/* FAQ List */}
-      <div className="w-full max-w-[846px] flex flex-col gap-4">
+      <div className="w-full max-w-211.5 flex flex-col gap-4">
         {faqItems.map((faq, index) => {
           const isOpen = openFaq === index;
           return (
-            <div key={index} className="w-full">
+            <div
+              key={index}
+              className={`w-full transition-all duration-300 rounded-lg ${isOpen ? ' bg-zinc-100' : ' bg-zinc-50/5'}`}
+            >
               {/* Question */}
               <div
                 onClick={() => setOpenFaq(isOpen ? null : index)}
-                className={`${isOpen ? 'bg-muted-bg rounded-t-[10px]' : 'rounded-[10px] border'} cursor-pointer w-full py-4 px-4 flex items-center gap-3 select-none transition-all duration-300`}
+                className={`${isOpen ? 'bg-muted-bg rounded-t-[10px] border-zinc-200' : 'rounded-[10px] border border-zinc-200'} cursor-pointer w-full py-4 px-4 flex items-center gap-3 select-none transition-all duration-300`}
               >
                 <Image
                   src={isOpen ? '/images/subtract.svg' : '/images/add.svg'}
