@@ -5,7 +5,7 @@ import { MerchandiseCard } from '@/components/molecules';
 
 export function MerchandiseSection() {
   return (
-    <section className="px-4 sm:px-8 md:px-16 lg:px-20 py-8 sm:py-12">
+    <section className="px-4 sm:px-8 md:px-16 lg:px-20 py-8 sm:py-12 max-w-7xl mx-auto">
       {/* Header */}
       <div className="flex flex-row items-end justify-between w-full mb-2 gap-2 sm:gap-0">
         <h1 className="font-dela-gothic-one text-2xl text-black text-center sm:text-left">

@@ -8,7 +8,7 @@ export function FAQSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <section className="px-4 sm:px-8 md:px-16 lg:px-20 py-8 sm:py-12 flex flex-col items-center gap-6">
+    <section className="px-4 sm:px-8 md:px-16 lg:px-20 py-8 sm:py-12 flex flex-col items-center gap-6 max-w-7xl mx-auto">
       {/* Header */}
       <div className="flex flex-col items-center gap-2 sm:gap-4 text-center">
         <p className="font-dela-gothic-one text-black text-lg sm:text-xl md:text-2xl lg:text-3xl">

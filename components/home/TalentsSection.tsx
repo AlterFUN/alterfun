@@ -3,9 +3,10 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { DetailTalentCard } from '@/components/molecules';
 import { shimmerBlur } from '@/utils/image';
+import Link from 'next/link';
 
 export function TalentsSection() {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>('1');
 
   const talents = [
     { id: '1', name: 'Ryuumei Nymphaea' },
@@ -18,65 +19,63 @@ export function TalentsSection() {
   };
 
   return (
-    <section className=" relative w-full min-h-screen bg-talents sm:px-6 sm:py-10 md:px-10 md:py-12 lg:px-12 lg:py-16 flex justify-center items-end overflow-hidden">
-      {/* Center character image */}
-      <Image
-        src="/images/talent.svg"
-        alt="talent"
-        className="h-250 w-dvh absolute bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
-        width={420}
-        height={500}
-        loading="lazy"
-        quality={80}
-        placeholder="blur"
-        blurDataURL={shimmerBlur}
-      />
-
-      {/* Shadow image */}
-      <Image
-        src="/images/shadow.svg"
-        alt="shadow"
-        className=" absolute bottom-0 left-0 w-full pointer-events-none select-none"
-        width={1440}
-        height={200}
-        loading="lazy"
-        quality={80}
-        placeholder="blur"
-        blurDataURL={shimmerBlur}
-      />
-
-      {/* Content */}
-      <div className=" relative z-10 flex flex-col items-center gap-y-4 w-full max-w-6xl mb-12">
-        {/* Name */}
-        <p className=" font-dela-gothic-one text-lg sm:text-xl md:text-2xl lg:text-3xl text-center text-white">
-          Ryuumei Nymphaea
-        </p>
-
-        {/* Detail image */}
+    <div className="bg-talents min-h-200 relative overflow-hidden flex flex-col">
+      <div className=" max-w-7xl mx-auto">
+        {/* Center character image */}
         <Image
-          src="/images/detail_talent.svg"
-          alt="details"
-          className="  h-auto"
-          width={340}
-          height={60}
+          src="/images/talent.svg"
+          alt="talent"
+          className="h-200 w-dvh absolute bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
+          width={420}
+          height={500}
           loading="lazy"
           quality={80}
           placeholder="blur"
           blurDataURL={shimmerBlur}
         />
+      </div>
 
-        {/* Cards grid */}
-        <div className=" w-full flex justify-center items-center gap-4 bg-black/20 -mb-12 pb-20">
-          {talents.map((talent) => (
-            <DetailTalentCard
-              key={talent.id}
-              isActive={activeId === talent.id}
-              onClick={() => handleCardClick(talent.id)}
-              name={talent.name}
+      {/* Content */}
+      <div className=" z-10 flex flex-col items-center gap-y-4 w-full absolute bottom-0">
+        <div className="max-w-7xl mx-auto">
+          {/* Name */}
+          <h1 className=" font-dela-gothic-one text-lg sm:text-xl md:text-2xl lg:text-3xl text-center text-white mb-4">
+            {talents.find((t) => t.id === activeId)?.name || 'Pilih talentmu'}
+          </h1>
+
+          {/* Link to detail image */}
+          <Link
+            href="/talent/1"
+            className="cursor-pointer hover:scale-105 transition-transform duration-300 my-4"
+          >
+            <Image
+              src="/images/detail_talent.svg"
+              alt="details"
+              className="  h-auto"
+              width={340}
+              height={60}
+              loading="lazy"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
             />
-          ))}
+          </Link>
+        </div>
+
+        <div className="bg-black/20 w-full">
+          {/* Cards grid */}
+          <div className=" w-full flex justify-center items-center gap-4 -mb-12 pb-20">
+            {talents.map((talent) => (
+              <DetailTalentCard
+                key={talent.id}
+                isActive={activeId === talent.id}
+                onClick={() => handleCardClick(talent.id)}
+                name={talent.name}
+              />
+            ))}
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

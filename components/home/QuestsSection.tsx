@@ -4,7 +4,7 @@ import { QuestCard } from '@/components/molecules';
 
 export function QuestsSection() {
   return (
-    <section className="min-h-screen w-full flex flex-col items-center justify-center gap-4 px-4 py-8 md:py-12 lg:py-16">
+    <section className="max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 px-4 py-8 md:py-12 lg:py-16">
       <h1 className="font-dela-gothic-one text-2xl sm:text-[18px] md:text-[20px] text-black text-center">
         Misi Terbaru
       </h1>
