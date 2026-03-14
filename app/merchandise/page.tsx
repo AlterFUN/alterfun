@@ -54,7 +54,7 @@ export default function Merchandise() {
             {/* Filter Header */}
             <div className="flex items-center justify-between mb-4">
               <p className="font-bold text-black text-sm">Filter</p>
-              <button className="text-[#844DFF] text-sm font-bold cursor-pointer hover:underline">
+              <button className="text-brand text-sm font-bold cursor-pointer hover:underline">
                 Reset
               </button>
             </div>
@@ -66,11 +66,11 @@ export default function Merchandise() {
                 {creators.map((creator, i) => (
                   <label
                     key={i}
-                    className="flex items-center gap-2 text-[#5C5C5C] text-sm cursor-pointer"
+                    className="flex items-center gap-2 text-muted text-sm cursor-pointer"
                   >
                     <input
                       type="checkbox"
-                      className="w-4 h-4 rounded accent-[#844DFF]"
+                      className="w-4 h-4 rounded accent-brand"
                     />
                     {creator}
                   </label>
@@ -85,11 +85,11 @@ export default function Merchandise() {
                 {chapters.map((chapter, i) => (
                   <label
                     key={i}
-                    className="flex items-center gap-2 text-[#5C5C5C] text-sm cursor-pointer"
+                    className="flex items-center gap-2 text-muted text-sm cursor-pointer"
                   >
                     <input
                       type="checkbox"
-                      className="w-4 h-4 rounded accent-[#844DFF]"
+                      className="w-4 h-4 rounded accent-brand"
                     />
                     {chapter}
                   </label>
@@ -104,11 +104,11 @@ export default function Merchandise() {
                 {types.map((type, i) => (
                   <label
                     key={i}
-                    className="flex items-center gap-2 text-[#5C5C5C] text-sm cursor-pointer"
+                    className="flex items-center gap-2 text-muted text-sm cursor-pointer"
                   >
                     <input
                       type="checkbox"
-                      className="w-4 h-4 rounded accent-[#844DFF]"
+                      className="w-4 h-4 rounded accent-brand"
                     />
                     {type}
                   </label>
@@ -133,7 +133,7 @@ export default function Merchandise() {
                   ✕
                 </button>
               </div>
-              <button className="text-[#844DFF] text-sm font-bold cursor-pointer hover:underline mb-4">
+              <button className="text-brand text-sm font-bold cursor-pointer hover:underline mb-4">
                 Reset
               </button>
 
@@ -143,11 +143,11 @@ export default function Merchandise() {
                   {creators.map((creator, i) => (
                     <label
                       key={i}
-                      className="flex items-center gap-2 text-[#5C5C5C] text-sm cursor-pointer"
+                      className="flex items-center gap-2 text-muted text-sm cursor-pointer"
                     >
                       <input
                         type="checkbox"
-                        className="w-4 h-4 rounded accent-[#844DFF]"
+                        className="w-4 h-4 rounded accent-brand"
                       />
                       {creator}
                     </label>
@@ -161,11 +161,11 @@ export default function Merchandise() {
                   {chapters.map((chapter, i) => (
                     <label
                       key={i}
-                      className="flex items-center gap-2 text-[#5C5C5C] text-sm cursor-pointer"
+                      className="flex items-center gap-2 text-muted text-sm cursor-pointer"
                     >
                       <input
                         type="checkbox"
-                        className="w-4 h-4 rounded accent-[#844DFF]"
+                        className="w-4 h-4 rounded accent-brand"
                       />
                       {chapter}
                     </label>
@@ -179,11 +179,11 @@ export default function Merchandise() {
                   {types.map((type, i) => (
                     <label
                       key={i}
-                      className="flex items-center gap-2 text-[#5C5C5C] text-sm cursor-pointer"
+                      className="flex items-center gap-2 text-muted text-sm cursor-pointer"
                     >
                       <input
                         type="checkbox"
-                        className="w-4 h-4 rounded accent-[#844DFF]"
+                        className="w-4 h-4 rounded accent-brand"
                       />
                       {type}
                     </label>
@@ -199,7 +199,7 @@ export default function Merchandise() {
           {/* Search */}
           <div className="relative mb-4">
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A3A3]"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-light"
               width="16"
               height="16"
               fill="none"
@@ -215,7 +215,7 @@ export default function Merchandise() {
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm text-black outline-none focus:border-[#844DFF] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm text-black outline-none focus:border-brand transition-colors"
             />
           </div>
 
@@ -225,7 +225,7 @@ export default function Merchandise() {
               <button
                 key={label}
                 onClick={() => setFilterOpen(true)}
-                className="flex-shrink-0 flex items-center gap-1 px-3 py-2 border border-gray-200 rounded-lg text-sm text-black cursor-pointer hover:border-[#844DFF] transition-colors"
+                className="flex-shrink-0 flex items-center gap-1 px-3 py-2 border border-gray-200 rounded-lg text-sm text-black cursor-pointer hover:border-brand transition-colors"
               >
                 {label}
                 <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -236,7 +236,7 @@ export default function Merchandise() {
             {/* Sort icon */}
             <button
               onClick={() => setSortOpen(!sortOpen)}
-              className="flex-shrink-0 w-9 h-9 flex items-center justify-center border border-gray-200 rounded-lg cursor-pointer hover:border-[#844DFF] transition-colors relative"
+              className="flex-shrink-0 w-9 h-9 flex items-center justify-center border border-gray-200 rounded-lg cursor-pointer hover:border-brand transition-colors relative"
             >
               <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
@@ -247,8 +247,8 @@ export default function Merchandise() {
                     <button
                       key={option}
                       onClick={(e) => { e.stopPropagation(); setSortBy(option); setSortOpen(false); }}
-                      className={`w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-[#F7F7F7] transition-colors ${
-                        sortBy === option ? 'text-[#844DFF] font-bold' : 'text-black'
+                      className={`w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-muted-bg transition-colors ${
+                        sortBy === option ? 'text-brand font-bold' : 'text-black'
                       }`}
                     >
                       {option}
@@ -264,7 +264,7 @@ export default function Merchandise() {
             <div className="relative w-[180px]">
               <button
                 onClick={() => setSortOpen(!sortOpen)}
-                className="w-full flex items-center justify-between px-4 py-2.5 border border-gray-200 rounded-lg text-sm text-black cursor-pointer hover:border-[#844DFF] transition-colors"
+                className="w-full flex items-center justify-between px-4 py-2.5 border border-gray-200 rounded-lg text-sm text-black cursor-pointer hover:border-brand transition-colors"
               >
                 <span>{sortBy}</span>
                 <svg
@@ -285,8 +285,8 @@ export default function Merchandise() {
                     <button
                       key={option}
                       onClick={() => { setSortBy(option); setSortOpen(false); }}
-                      className={`w-full text-left px-4 py-2.5 text-sm cursor-pointer hover:bg-[#F7F7F7] transition-colors ${
-                        sortBy === option ? 'text-[#844DFF] font-bold' : 'text-black'
+                      className={`w-full text-left px-4 py-2.5 text-sm cursor-pointer hover:bg-muted-bg transition-colors ${
+                        sortBy === option ? 'text-brand font-bold' : 'text-black'
                       }`}
                     >
                       {option}
@@ -307,7 +307,7 @@ export default function Merchandise() {
           {/* Pagination */}
           <div className="flex flex-col sm:flex-row items-center justify-between mt-8 gap-4">
             {/* Page Info */}
-            <p className="text-sm text-[#5C5C5C]">
+            <p className="text-sm text-muted">
               Page {currentPage} of {totalPages}
             </p>
 
@@ -317,14 +317,14 @@ export default function Merchandise() {
               <button
                 onClick={() => setCurrentPage(1)}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center rounded text-sm text-[#5C5C5C] hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded text-sm text-muted hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
               >
                 «
               </button>
               <button
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="w-8 h-8 flex items-center justify-center rounded text-sm text-[#5C5C5C] hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded text-sm text-muted hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
               >
                 ‹
               </button>
@@ -334,7 +334,7 @@ export default function Merchandise() {
                 typeof page === 'string' ? (
                   <span
                     key={i}
-                    className="w-8 h-8 flex items-center justify-center text-sm text-[#A3A3A3]"
+                    className="w-8 h-8 flex items-center justify-center text-sm text-muted-light"
                   >
                     {page}
                   </span>
@@ -344,8 +344,8 @@ export default function Merchandise() {
                     onClick={() => setCurrentPage(page)}
                     className={`w-8 h-8 flex items-center justify-center rounded text-sm font-bold cursor-pointer transition-colors ${
                       currentPage === page
-                        ? 'bg-[#844DFF] text-white'
-                        : 'text-[#5C5C5C] hover:bg-gray-100'
+                        ? 'bg-brand text-white'
+                        : 'text-muted hover:bg-gray-100'
                     }`}
                   >
                     {page}
@@ -359,14 +359,14 @@ export default function Merchandise() {
                   setCurrentPage((p) => Math.min(totalPages, p + 1))
                 }
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center rounded text-sm text-[#5C5C5C] hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded text-sm text-muted hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
               >
                 ›
               </button>
               <button
                 onClick={() => setCurrentPage(totalPages)}
                 disabled={currentPage === totalPages}
-                className="w-8 h-8 flex items-center justify-center rounded text-sm text-[#5C5C5C] hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
+                className="w-8 h-8 flex items-center justify-center rounded text-sm text-muted hover:bg-gray-100 disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
               >
                 »
               </button>
@@ -374,7 +374,7 @@ export default function Merchandise() {
 
             {/* Items per page */}
             <div className="flex items-center gap-2">
-              <span className="text-sm text-[#5C5C5C]">
+              <span className="text-sm text-muted">
                 {itemsPerPage} / page
               </span>
             </div>

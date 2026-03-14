@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { shimmerBlur } from '@/utils/image';
 
 interface DetailTalentCardProps {
   id?: string | number;
@@ -25,6 +26,10 @@ export const DetailTalentCard = ({
           alt="Detail figure"
           width={100}
           height={100}
+          loading="lazy"
+          quality={80}
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
           className={`absolute -left-2.5 -top-3  transition-all duration-300 ease-out pointer-events-none ${
             isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
           }`}
@@ -35,6 +40,10 @@ export const DetailTalentCard = ({
           alt="Example talent"
           width={80}
           height={80}
+          loading="lazy"
+          quality={80}
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
           className="relative z-10"
         />
       </div>

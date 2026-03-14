@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CardFrame } from '@/components/atoms';
+import { shimmerBlur } from '@/utils/image';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
@@ -10,9 +11,9 @@ interface QuestCardProps {
 }
 
 const statusConfig: Record<QuestStatus, { label: string; bg: string; text: string }> = {
-  approved: { label: '● Approved', bg: 'bg-[#EEFFF6]', text: 'text-[#019455]' },
-  'on-going': { label: '● On Going', bg: 'bg-[#EBF1FF]', text: 'text-[#335CFF]' },
-  rejected: { label: '● Rejected', bg: 'bg-[#FFEBEC]', text: 'text-[#FB3748]' },
+  approved: { label: '● Approved', bg: 'bg-success-bg', text: 'text-success' },
+  'on-going': { label: '● On Going', bg: 'bg-info-bg', text: 'text-info' },
+  rejected: { label: '● Rejected', bg: 'bg-danger-bg', text: 'text-danger' },
 };
 
 export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
@@ -33,6 +34,10 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
             alt="Quest"
             width={300}
             height={200}
+            loading="lazy"
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
           />
 
           {/* Status badge — top-left on image (when status is provided) */}
@@ -47,26 +52,30 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
           ) : (
             /* Timer badge — top-left on image */
             <div className="absolute left-3 top-3 flex items-center gap-x-1 rounded-md bg-white py-1 pr-2 pl-1 shadow-sm">
-              <span className="text-[12px] text-[#FF3B30]">⏱</span>
-              <p className="text-[12px] font-bold text-[#FF3B30]">6D : 23H</p>
+              <span className="text-[12px] text-timer">⏱</span>
+              <p className="text-[12px] font-bold text-timer">6D : 23H</p>
             </div>
           )}
         </div>
 
         {/* Badges */}
         <div className="flex-col gap-y-1 left-3.5 flex items-start gap-x-2 -mt-5 relative z-10 px-3.5">
-          <div className="flex w-fit items-center gap-x-1 rounded-md bg-[#EEFFF6] py-1 pr-2 pl-1">
-            <Image src="/images/check.svg" alt="Check" width={16} height={16} />
-            <p className="text-[12px] font-bold text-[#00361F]">50 WLM</p>
+          <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-1 pr-2 pl-1">
+            <Image src="/images/check.svg" alt="Check" width={16} height={16} loading="lazy" quality={80} placeholder="blur" blurDataURL={shimmerBlur} />
+            <p className="text-[12px] font-bold text-success-dark">50 WLM</p>
           </div>
-          <div className="flex w-fit items-center gap-x-1 rounded-md bg-[#EBF1FF] py-1 pr-2 pl-1">
+          <div className="flex w-fit items-center gap-x-1 rounded-md bg-info-bg py-1 pr-2 pl-1">
             <Image
               src="/images/information.svg"
               alt="Info"
               width={16}
               height={16}
+              loading="lazy"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
             />
-            <p className="text-[12px] font-bold text-[#335CFF]">Continue</p>
+            <p className="text-[12px] font-bold text-info">Continue</p>
           </div>
         </div>
 
@@ -77,7 +86,7 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
           </p>
 
           {/* Creator Info */}
-          <div className="text-[9px] text-[#5c5c5c]">
+          <div className="text-[9px] text-muted">
             <p>Ryuumei Nymphaea</p>
             <p>Egghead Island</p>
           </div>

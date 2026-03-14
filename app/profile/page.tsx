@@ -21,9 +21,9 @@ import {
 type Tab = 'koleksi' | 'misi';
 
 const coinBalances = [
-  { label: '550k COIN', color: 'text-[#019455]' },
-  { label: '550k ABC', color: 'text-[#844DFF]' },
-  { label: '550k DEF', color: 'text-[#335CFF]' },
+  { label: '550k COIN', color: 'text-success' },
+  { label: '550k ABC', color: 'text-brand' },
+  { label: '550k DEF', color: 'text-info' },
 ];
 
 const missionStatuses = [
@@ -66,13 +66,13 @@ export default function ProfilePage() {
           </div>
           <h1 className="font-dela-gothic-one text-xl text-black mb-2">John Doe</h1>
           <div className="flex items-center gap-1.5 mb-1">
-            <Mail size={13} className="text-[#5C5C5C]" />
-            <span className="text-[#5C5C5C] text-sm">johndoe@gmail.com</span>
+            <Mail size={13} className="text-muted" />
+            <span className="text-muted text-sm">johndoe@gmail.com</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <MapPin size={13} className="text-[#5C5C5C]" />
-            <span className="text-[#5C5C5C] text-sm">Jl. Raya Jakarta Besar, Jakarta</span>
-            <button className="text-[#844DFF] text-sm font-bold hover:underline cursor-pointer">
+            <MapPin size={13} className="text-muted" />
+            <span className="text-muted text-sm">Jl. Raya Jakarta Besar, Jakarta</span>
+            <button className="text-brand text-sm font-bold hover:underline cursor-pointer">
               Edit Address
             </button>
           </div>
@@ -90,13 +90,13 @@ export default function ProfilePage() {
             <h1 className="font-dela-gothic-one text-xl text-black mb-1">John Doe</h1>
             <div className="flex items-center gap-4 flex-wrap">
               <div className="flex items-center gap-1.5">
-                <Mail size={13} className="text-[#5C5C5C]" />
-                <span className="text-[#5C5C5C] text-sm">johndoe@gmail.com</span>
+                <Mail size={13} className="text-muted" />
+                <span className="text-muted text-sm">johndoe@gmail.com</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <MapPin size={13} className="text-[#5C5C5C]" />
-                <span className="text-[#5C5C5C] text-sm">Jl. Raya Jakarta Besar, Jakarta</span>
-                <button className="text-[#844DFF] text-sm font-bold hover:underline cursor-pointer">
+                <MapPin size={13} className="text-muted" />
+                <span className="text-muted text-sm">Jl. Raya Jakarta Besar, Jakarta</span>
+                <button className="text-brand text-sm font-bold hover:underline cursor-pointer">
                   Edit Address
                 </button>
               </div>
@@ -127,8 +127,8 @@ export default function ProfilePage() {
             onClick={() => setActiveTab('koleksi')}
             className={`flex items-center gap-2 px-6 py-3 text-sm font-bold transition-all cursor-pointer border-b-2 ${
               activeTab === 'koleksi'
-                ? 'border-[#844DFF] text-[#844DFF]'
-                : 'border-transparent text-[#A3A3A3] hover:text-[#5C5C5C]'
+                ? 'border-brand text-brand'
+                : 'border-transparent text-muted-light hover:text-muted'
             }`}
           >
             <LayoutGrid size={16} />
@@ -138,8 +138,8 @@ export default function ProfilePage() {
             onClick={() => setActiveTab('misi')}
             className={`flex items-center gap-2 px-6 py-3 text-sm font-bold transition-all cursor-pointer border-b-2 ${
               activeTab === 'misi'
-                ? 'border-[#844DFF] text-[#844DFF]'
-                : 'border-transparent text-[#A3A3A3] hover:text-[#5C5C5C]'
+                ? 'border-brand text-brand'
+                : 'border-transparent text-muted-light hover:text-muted'
             }`}
           >
             <Monitor size={16} />
@@ -156,19 +156,19 @@ export default function ProfilePage() {
             {/* Search + Sort row */}
             <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
               <div className="relative flex-1 w-full">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A3A3]" />
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-light" />
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition"
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition"
                 />
               </div>
               {/* Sort dropdown */}
               <div className="relative">
                 <button
                   onClick={() => setSortOpen(!sortOpen)}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-[#5C5C5C] hover:border-[#844DFF] transition cursor-pointer"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-muted hover:border-brand transition cursor-pointer"
                 >
                   {sortBy}
                   <ChevronDown size={14} />
@@ -179,7 +179,7 @@ export default function ProfilePage() {
                       <button
                         key={opt}
                         onClick={() => { setSortBy(opt); setSortOpen(false); }}
-                        className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-50 cursor-pointer ${sortBy === opt ? 'text-[#844DFF] font-bold' : 'text-[#5C5C5C]'}`}
+                        className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-50 cursor-pointer ${sortBy === opt ? 'text-brand font-bold' : 'text-muted'}`}
                       >
                         {opt}
                       </button>
@@ -216,7 +216,7 @@ export default function ProfilePage() {
 
             {/* Pagination */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-              <span className="text-sm text-[#A3A3A3]">
+              <span className="text-sm text-muted-light">
                 Page {currentPage} of {totalPages}
               </span>
               <div className="flex items-center gap-1">
@@ -241,15 +241,15 @@ export default function ProfilePage() {
                     onClick={() => setCurrentPage(page)}
                     className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                       currentPage === page
-                        ? 'bg-[#844DFF] text-white'
-                        : 'hover:bg-gray-100 text-[#5C5C5C]'
+                        ? 'bg-brand text-white'
+                        : 'hover:bg-gray-100 text-muted'
                     }`}
                   >
                     {page}
                   </button>
                 ))}
 
-                <span className="w-8 h-8 flex items-center justify-center text-[#A3A3A3] text-sm">
+                <span className="w-8 h-8 flex items-center justify-center text-muted-light text-sm">
                   ...
                 </span>
 
@@ -257,8 +257,8 @@ export default function ProfilePage() {
                   onClick={() => setCurrentPage(totalPages)}
                   className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     currentPage === totalPages
-                      ? 'bg-[#844DFF] text-white'
-                      : 'hover:bg-gray-100 text-[#5C5C5C]'
+                      ? 'bg-brand text-white'
+                      : 'hover:bg-gray-100 text-muted'
                   }`}
                 >
                   {totalPages}
@@ -289,12 +289,12 @@ export default function ProfilePage() {
             {/* Search + Sort + Filter row */}
             <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
               <div className="relative flex-1 w-full">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A3A3]" />
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-light" />
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search..."
-                  className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition"
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl border border-gray-200 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition"
                 />
               </div>
 
@@ -303,7 +303,7 @@ export default function ProfilePage() {
                 <div className="relative">
                   <button
                     onClick={() => { setSortOpen(!sortOpen); setFilterOpen(false); }}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-[#5C5C5C] hover:border-[#844DFF] transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-muted hover:border-brand transition cursor-pointer"
                   >
                     <ArrowUpDown size={14} />
                     {sortBy}
@@ -315,7 +315,7 @@ export default function ProfilePage() {
                         <button
                           key={opt}
                           onClick={() => { setSortBy(opt); setSortOpen(false); }}
-                          className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-50 cursor-pointer ${sortBy === opt ? 'text-[#844DFF] font-bold' : 'text-[#5C5C5C]'}`}
+                          className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-50 cursor-pointer ${sortBy === opt ? 'text-brand font-bold' : 'text-muted'}`}
                         >
                           {opt}
                         </button>
@@ -328,10 +328,10 @@ export default function ProfilePage() {
                 <div className="relative">
                   <button
                     onClick={() => { setFilterOpen(!filterOpen); setSortOpen(false); }}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-[#5C5C5C] hover:border-[#844DFF] transition cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-muted hover:border-brand transition cursor-pointer"
                   >
                     Filter
-                    <span className="text-[#844DFF] font-bold">{filterBy}</span>
+                    <span className="text-brand font-bold">{filterBy}</span>
                     <ChevronDown size={14} />
                   </button>
                   {filterOpen && (
@@ -340,7 +340,7 @@ export default function ProfilePage() {
                         <button
                           key={opt}
                           onClick={() => { setFilterBy(opt); setFilterOpen(false); }}
-                          className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-50 cursor-pointer ${filterBy === opt ? 'text-[#844DFF] font-bold' : 'text-[#5C5C5C]'}`}
+                          className={`block w-full text-left px-4 py-2 text-sm hover:bg-gray-50 cursor-pointer ${filterBy === opt ? 'text-brand font-bold' : 'text-muted'}`}
                         >
                           {opt}
                         </button>
@@ -361,9 +361,9 @@ export default function ProfilePage() {
                   Bookmarked Quest
                 </h2>
                 {bookmarkExpanded ? (
-                  <ChevronUp size={18} className="text-[#5C5C5C] group-hover:text-black transition-colors" />
+                  <ChevronUp size={18} className="text-muted group-hover:text-black transition-colors" />
                 ) : (
-                  <ChevronDown size={18} className="text-[#5C5C5C] group-hover:text-black transition-colors" />
+                  <ChevronDown size={18} className="text-muted group-hover:text-black transition-colors" />
                 )}
               </button>
 
@@ -391,7 +391,7 @@ export default function ProfilePage() {
 
             {/* Pagination */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-              <span className="text-sm text-[#A3A3A3]">
+              <span className="text-sm text-muted-light">
                 Page {currentPage} of {totalPages}
               </span>
               <div className="flex items-center gap-1">
@@ -416,15 +416,15 @@ export default function ProfilePage() {
                     onClick={() => setCurrentPage(page)}
                     className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                       currentPage === page
-                        ? 'bg-[#844DFF] text-white'
-                        : 'hover:bg-gray-100 text-[#5C5C5C]'
+                        ? 'bg-brand text-white'
+                        : 'hover:bg-gray-100 text-muted'
                     }`}
                   >
                     {page}
                   </button>
                 ))}
 
-                <span className="w-8 h-8 flex items-center justify-center text-[#A3A3A3] text-sm">
+                <span className="w-8 h-8 flex items-center justify-center text-muted-light text-sm">
                   ...
                 </span>
 
@@ -432,8 +432,8 @@ export default function ProfilePage() {
                   onClick={() => setCurrentPage(totalPages)}
                   className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     currentPage === totalPages
-                      ? 'bg-[#844DFF] text-white'
-                      : 'hover:bg-gray-100 text-[#5C5C5C]'
+                      ? 'bg-brand text-white'
+                      : 'hover:bg-gray-100 text-muted'
                   }`}
                 >
                   {totalPages}

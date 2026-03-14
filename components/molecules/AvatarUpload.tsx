@@ -64,7 +64,7 @@ export const AvatarUpload = () => {
 
           <button
             onClick={handleButtonClick}
-            className="mt-2 cursor-pointer sm:mt-4 bg-white text-[#5C5C5C] rounded-md px-3 py-1 font-bold text-sm"
+            className="mt-2 cursor-pointer sm:mt-4 bg-white text-muted rounded-md px-3 py-1 font-bold text-sm"
           >
             Upload
           </button>

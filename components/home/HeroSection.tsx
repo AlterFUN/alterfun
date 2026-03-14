@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { shimmerBlur } from '@/utils/image';
 
 export function HeroSection() {
   return (
@@ -34,6 +35,10 @@ export function HeroSection() {
             alt="Claim Now"
             width={240}
             height={100}
+            priority
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
           />
         </Link>
       </div>

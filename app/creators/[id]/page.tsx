@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
+import { shimmerBlur, darkBlur } from '@/utils/image';
 import { Footer, MerchandiseCard } from '@/components';
 import { QuestCard } from '@/components/molecules';
 import { CreatorInfoModal } from '@/components/organisms/CreatorInfoModal';
@@ -69,6 +70,10 @@ export default function CreatorProfile() {
             alt="Creator Character"
             width={300}
             height={375}
+            priority
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
             className="w-[180px] sm:w-[220px] md:w-[280px] h-auto"
           />
         </div>
@@ -82,6 +87,10 @@ export default function CreatorProfile() {
                 src="/images/example_quest.svg"
                 alt="Live stream"
                 fill
+                loading="lazy"
+                quality={80}
+                placeholder="blur"
+                blurDataURL={shimmerBlur}
                 className="object-cover"
               />
               {/* LIVE badge overlay */}
@@ -91,6 +100,10 @@ export default function CreatorProfile() {
                   alt="Creator"
                   width={20}
                   height={20}
+                  loading="lazy"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                   className="rounded-full border border-white"
                 />
                 <span className="bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
@@ -129,12 +142,16 @@ export default function CreatorProfile() {
           <div className="absolute top-0 bottom-0 w-px bg-white/30" />
           {[1, 2, 3].map((i) => (
             <div key={i} className="relative mb-4 last:mb-0">
-              <div className="w-10 h-10 md:w-11 md:h-11 rounded-full border-2 border-white/40 overflow-hidden bg-[#2D0A6E] cursor-pointer hover:border-white transition-colors shadow-lg">
+              <div className="w-10 h-10 md:w-11 md:h-11 rounded-full border-2 border-white/40 overflow-hidden bg-brand-dark cursor-pointer hover:border-white transition-colors shadow-lg">
                 <Image
                   src="/images/example_quest_character.svg"
                   alt={`Character ${i}`}
                   width={44}
                   height={44}
+                  loading="lazy"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -143,11 +160,11 @@ export default function CreatorProfile() {
         </div>
 
         {/* Bottom gradient */}
-        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#1a0a3e] to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-brand-darker to-transparent" />
       </section>
 
       {/* Creator Name & Info */}
-      <section className="w-full bg-[#1a0a3e] px-4 sm:px-8 md:px-12 pb-8 pt-4">
+      <section className="w-full bg-brand-darker px-4 sm:px-8 md:px-12 pb-8 pt-4">
         <div className="max-w-5xl mx-auto text-center">
           <h1 className="font-dela-gothic-one text-xl sm:text-2xl md:text-3xl text-white mb-2">
             Wanaloka
@@ -195,8 +212,8 @@ export default function CreatorProfile() {
                 onClick={() => setSelectedChapter(i)}
                 className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold cursor-pointer transition-all ${
                   selectedChapter === i
-                    ? 'bg-[#844DFF] text-white'
-                    : 'bg-gray-100 text-[#5C5C5C] hover:bg-gray-200'
+                    ? 'bg-brand text-white'
+                    : 'bg-gray-100 text-muted hover:bg-gray-200'
                 }`}
               >
                 {chapter}
@@ -205,16 +222,16 @@ export default function CreatorProfile() {
           </div>
 
           {/* Chapter Content */}
-          <div className="bg-gradient-to-r from-[#2D0A6E] to-[#4A1D96] rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row gap-6">
+          <div className="bg-linear-to-r from-brand-dark to-[#4A1D96] rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row gap-6">
             {/* Chapter Info */}
             <div className="md:w-1/2">
               <div className="flex items-center gap-2 mb-2">
-                <span className="bg-[#844DFF] text-white text-[10px] font-bold px-2 py-1 rounded">
+                <span className="bg-brand text-white text-[10px] font-bold px-2 py-1 rounded">
                   New Chapter
                 </span>
                 {/* Timer */}
                 <div className="flex items-center gap-1 bg-white/10 rounded px-2 py-1">
-                  <span className="text-[10px] text-[#FF3B30]">⏱</span>
+                  <span className="text-[10px] text-timer">⏱</span>
                   <span className="text-[10px] font-bold text-white">
                     6D : 23H : 30M
                   </span>
@@ -236,7 +253,7 @@ export default function CreatorProfile() {
                 href="/merchandise/1"
                 className="bg-white rounded-xl p-3 max-w-[240px] block hover:shadow-lg transition-shadow"
               >
-                <p className="text-[#5C5C5C] text-xs mb-2 font-bold">
+                <p className="text-muted text-xs mb-2 font-bold">
                   Dapatkan merch spesial chapter ini!
                 </p>
                 <div className="flex gap-2">
@@ -245,23 +262,27 @@ export default function CreatorProfile() {
                     alt="Product"
                     width={60}
                     height={60}
+                    loading="lazy"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                     className="rounded"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1 mb-1">
-                      <span className="bg-[#EBF1FF] text-[#335CFF] text-[9px] font-bold px-1 py-0.5 rounded">
+                      <span className="bg-info-bg text-info text-[9px] font-bold px-1 py-0.5 rounded">
                         Physical
                       </span>
-                      <span className="bg-[#FFEBEC] text-[#FB3748] text-[9px] font-bold px-1 py-0.5 rounded">
+                      <span className="bg-danger-bg text-danger text-[9px] font-bold px-1 py-0.5 rounded">
                         Hot
                       </span>
-                      <span className="bg-[#FFF3EB] text-[#FA7319] text-[9px] font-bold px-1 py-0.5 rounded">
+                      <span className="bg-warning-bg text-warning text-[9px] font-bold px-1 py-0.5 rounded">
                         11 Left
                       </span>
                     </div>
-                    <p className="text-[#019455] font-bold text-xs">
+                    <p className="text-success font-bold text-xs">
                       550k COIN{' '}
-                      <span className="text-[#A3A3A3] line-through text-[10px]">
+                      <span className="text-muted-light line-through text-[10px]">
                         700k
                       </span>
                     </p>
@@ -274,8 +295,12 @@ export default function CreatorProfile() {
                         alt="Creator"
                         width={16}
                         height={16}
+                        loading="lazy"
+                        quality={80}
+                        placeholder="blur"
+                        blurDataURL={shimmerBlur}
                       />
-                      <p className="text-[#5C5C5C] text-[9px]">
+                      <p className="text-muted text-[9px]">
                         By Ryuumei Nymphaea
                       </p>
                     </div>
@@ -328,7 +353,7 @@ export default function CreatorProfile() {
           </h2>
 
           {/* Special Content */}
-          <p className="text-[#5C5C5C] text-sm font-bold mb-3">
+          <p className="text-muted text-sm font-bold mb-3">
             Special Content
           </p>
 
@@ -341,13 +366,17 @@ export default function CreatorProfile() {
                     src="/images/example_quest.svg"
                     alt={video.title}
                     fill
+                    loading="lazy"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <p className="text-black font-bold text-xs line-clamp-2">
                   {video.title}
                 </p>
-                <p className="text-[#A3A3A3] text-[11px]">
+                <p className="text-muted-light text-[11px]">
                   {video.views} · {video.age}
                 </p>
               </div>
@@ -366,6 +395,10 @@ export default function CreatorProfile() {
                     src="/images/example_quest.svg"
                     alt={video.title}
                     fill
+                    loading="lazy"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -373,7 +406,7 @@ export default function CreatorProfile() {
                   <p className="text-black font-bold text-xs line-clamp-2 mb-1">
                     {video.title}
                   </p>
-                  <p className="text-[#A3A3A3] text-[11px]">
+                  <p className="text-muted-light text-[11px]">
                     {video.views} · {video.age}
                   </p>
                 </div>
@@ -382,7 +415,7 @@ export default function CreatorProfile() {
           </div>
 
           {/* Recent Videos */}
-          <p className="text-[#5C5C5C] text-sm font-bold mb-3">Recent Videos</p>
+          <p className="text-muted text-sm font-bold mb-3">Recent Videos</p>
 
           {/* Desktop: grid */}
           <div className="hidden md:grid grid-cols-4 gap-4">
@@ -393,13 +426,17 @@ export default function CreatorProfile() {
                     src="/images/example_quest.svg"
                     alt={video.title}
                     fill
+                    loading="lazy"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <p className="text-black font-bold text-xs line-clamp-2">
                   {video.title}
                 </p>
-                <p className="text-[#A3A3A3] text-[11px]">
+                <p className="text-muted-light text-[11px]">
                   {video.views} · {video.age}
                 </p>
               </div>
@@ -418,6 +455,10 @@ export default function CreatorProfile() {
                     src="/images/example_quest.svg"
                     alt={video.title}
                     fill
+                    loading="lazy"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
@@ -425,7 +466,7 @@ export default function CreatorProfile() {
                   <p className="text-black font-bold text-xs line-clamp-2 mb-1">
                     {video.title}
                   </p>
-                  <p className="text-[#A3A3A3] text-[11px]">
+                  <p className="text-muted-light text-[11px]">
                     {video.views} · {video.age}
                   </p>
                 </div>

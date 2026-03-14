@@ -17,7 +17,7 @@ export default function ExchangeSuccessPage() {
         <h1 className="font-dela-gothic-one text-xl sm:text-2xl text-black mb-3">
           Exchange Successful!
         </h1>
-        <p className="text-sm sm:text-base text-[#5C5C5C] leading-relaxed mb-8 max-w-md">
+        <p className="text-sm sm:text-base text-muted leading-relaxed mb-8 max-w-md">
           Thank you for your exchange. Your merchandise has been successfully processed and will be
           prepared for shipment shortly. The details have been sent to your email.
         </p>
@@ -25,10 +25,10 @@ export default function ExchangeSuccessPage() {
         {/* Go to Dashboard button */}
         <Link href="/profile">
           <button className="relative h-12 px-10 cursor-pointer group overflow-hidden rounded-full">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
               ✦
             </span>
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
               ✦
             </span>
             <div
@@ -64,7 +64,7 @@ export default function ExchangeSuccessPage() {
             <h2 className="font-dela-gothic-one text-lg sm:text-xl md:text-2xl text-black mb-2">
               New Quests Available
             </h2>
-            <p className="text-sm text-[#5C5C5C]">
+            <p className="text-sm text-muted">
               Complete quests to earn more rewards and unlock bigger exchange merchandise opportunities.
             </p>
           </div>

@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { CreatorModal, EmpowerCreatorsCard, Footer } from '@/components';
 import { empowerCreatorsData } from '@/data/dummy';
+import { shimmerBlur } from '@/utils/image';
 import { useState } from 'react';
 
 export default function AboutUs() {
@@ -18,6 +19,10 @@ export default function AboutUs() {
             alt="AlterFUN Logo"
             width={192}
             height={56}
+            priority
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
           />
 
           {/* Title */}
@@ -26,7 +31,7 @@ export default function AboutUs() {
           </p>
 
           {/* Description */}
-          <p className="text-[#5C5C5C] text-sm sm:text-base md:text-lg text-center leading-relaxed">
+          <p className="text-muted text-sm sm:text-base md:text-lg text-center leading-relaxed">
             AlterFUN is a quest-based platform where fans support their favorite
             creators by completing real missions. No speculation. No confusing
             tech. Just meaningful contributions, real rewards, and stronger
@@ -40,6 +45,10 @@ export default function AboutUs() {
               alt="Join Button"
               width={160}
               height={48}
+              loading="lazy"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
             />
           </button>
         </div>
@@ -53,6 +62,10 @@ export default function AboutUs() {
             alt="Mission Icon"
             width={600}
             height={200}
+            loading="lazy"
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
           />
           <Image
             className="md:hidden block"
@@ -60,6 +73,10 @@ export default function AboutUs() {
             alt="Mission Icon"
             width={300}
             height={150}
+            loading="lazy"
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
           />
 
           {/* Title */}
@@ -68,7 +85,7 @@ export default function AboutUs() {
           </p>
 
           {/* Description */}
-          <p className="text-[#5C5C5C] text-sm sm:text-base md:text-lg text-center leading-relaxed">
+          <p className="text-muted text-sm sm:text-base md:text-lg text-center leading-relaxed">
             Lorem Ipsum is simply dummy text of the printing and typesetting
             industry. Lorem Ipsum has been the industry&apos;s standard dummy
             text ever since the 1500s, when an unknown printer took a galley of
@@ -101,15 +118,19 @@ export default function AboutUs() {
             alt="Footer Background"
             width={500}
             height={500}
+            loading="lazy"
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
           />
 
           {/* Creator Card */}
-          <div className="footer-creator border border-[#844DFF] p-4 sm:p-6 md:p-8 rounded-[20px] z-10 flex flex-col gap-4 mx-4">
+          <div className="footer-creator border border-brand p-4 sm:p-6 md:p-8 rounded-[20px] z-10 flex flex-col gap-4 mx-4">
             {/* Header */}
             <p className="font-dela-gothic-one text-[18px] sm:text-xl md:text-2xl text-white">
               Gabung Sebagai Creator
             </p>
-            <p className="text-[14px] sm:text-sm text-[#D1D1D1]">
+            <p className="text-[14px] sm:text-sm text-muted-lighter">
               Dapatkan dukungan modal, produksi merchandise, dan <br /> jaringan
               industri.
             </p>
@@ -119,6 +140,10 @@ export default function AboutUs() {
               alt="Divider"
               width={500}
               height={2}
+              loading="lazy"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
             />
 
             {/* Steps */}
@@ -134,17 +159,21 @@ export default function AboutUs() {
                       alt="Completed"
                       width={20}
                       height={20}
+                      loading="lazy"
+                      quality={80}
+                      placeholder="blur"
+                      blurDataURL={shimmerBlur}
                     />
                   ) : (
                     <div
                       className={`rounded-full h-5 w-5 flex justify-center items-center ${
-                        currentStep === step ? 'bg-[#844DFF]' : 'bg-white'
+                        currentStep === step ? 'bg-brand' : 'bg-white'
                       }`}
                       onClick={() => setCurrentStep(step)}
                     >
                       <p
                         className={`text-[12px] font-bold ${
-                          currentStep === step ? 'text-white' : 'text-[#5C5C5C]'
+                          currentStep === step ? 'text-white' : 'text-muted'
                         }`}
                       >
                         {step}
@@ -164,6 +193,10 @@ export default function AboutUs() {
                       alt="Arrow"
                       width={16}
                       height={16}
+                      loading="lazy"
+                      quality={80}
+                      placeholder="blur"
+                      blurDataURL={shimmerBlur}
                     />
                   )}
                 </div>
@@ -220,6 +253,10 @@ export default function AboutUs() {
                       alt="Avatar"
                       width={80}
                       height={80}
+                      loading="lazy"
+                      quality={80}
+                      placeholder="blur"
+                      blurDataURL={shimmerBlur}
                     />
                     <div className="flex flex-col gap-1">
                       <p className="font-bold text-white text-sm md:text-base">
@@ -228,7 +265,7 @@ export default function AboutUs() {
                       <p className="text-white text-xs sm:text-sm">
                         Min 400x400px, PNG or JPEG
                       </p>
-                      <button className="mt-2 sm:mt-4 bg-white text-[#5C5C5C] rounded-md px-3 py-1 font-bold text-sm">
+                      <button className="mt-2 sm:mt-4 bg-white text-muted rounded-md px-3 py-1 font-bold text-sm">
                         Upload
                       </button>
                     </div>
@@ -252,7 +289,7 @@ export default function AboutUs() {
                   <div className="flex items-start gap-2">
                     <input
                       type="checkbox"
-                      className="w-5 h-5 rounded-md accent-[#844DFF]"
+                      className="w-5 h-5 rounded-md accent-brand"
                     />
                     <p className="text-white text-xs sm:text-sm">
                       I have read and agree to the Alterfun Creator
@@ -279,6 +316,10 @@ export default function AboutUs() {
                     alt="Next"
                     width={200}
                     height={48}
+                    loading="lazy"
+                    quality={80}
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                   />
                 </button>
               </div>

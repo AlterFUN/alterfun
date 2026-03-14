@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { shimmerBlur } from '@/utils/image';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
@@ -108,7 +109,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
             <h2 className="font-bold text-lg text-black">Checkout</h2>
             <button
               onClick={onClose}
-              className="absolute right-4 w-8 h-8 bg-[#844DFF] rounded-lg flex items-center justify-center cursor-pointer hover:bg-[#7040e0] transition-colors"
+              className="absolute right-4 w-8 h-8 bg-brand rounded-lg flex items-center justify-center cursor-pointer hover:bg-brand-hover transition-colors"
             >
               <X size={16} className="text-white" />
             </button>
@@ -123,40 +124,48 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
             <p className="text-sm font-bold text-black mb-3">Item</p>
             <div className="flex gap-3 items-start">
               {/* Product image */}
-              <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#1a0a3e] flex-shrink-0 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-xl overflow-hidden bg-brand-darker flex-shrink-0 flex items-center justify-center">
                 <Image
                   src="/images/example_product.svg"
                   alt="Product"
                   width={56}
                   height={56}
                   className="object-contain"
+                  loading="lazy"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                 />
               </div>
 
               {/* Product info */}
               <div className="flex-1 min-w-0">
-                <p className="text-[#5C5C5C] text-[10px] mb-1 truncate">
+                <p className="text-muted text-[10px] mb-1 truncate">
                   From: Ryuu Nagato | Chapter: Egghead...
                 </p>
                 <div className="flex items-center gap-1 mb-1">
                   <p className="text-black font-bold text-sm">
                     Merchandise Name
                   </p>
-                  <span className="text-[#A3A3A3] text-xs">x1</span>
+                  <span className="text-muted-light text-xs">x1</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-black font-bold text-sm">20 COIN</span>
-                  <span className="text-[#A3A3A3] text-xs line-through">
+                  <span className="text-muted-light text-xs line-through">
                     26 Coin
                   </span>
-                  <span className="bg-[#FFEBEC] rounded-full py-0.5 px-2 flex items-center gap-0.5">
+                  <span className="bg-danger-bg rounded-full py-0.5 px-2 flex items-center gap-0.5">
                     <Image
                       src="/images/discount.svg"
                       alt="Discount"
                       width={10}
                       height={10}
+                      loading="lazy"
+                      quality={80}
+                      placeholder="blur"
+                      blurDataURL={shimmerBlur}
                     />
-                    <span className="text-[#FB3748] text-[10px] font-bold">
+                    <span className="text-danger text-[10px] font-bold">
                       20%
                     </span>
                   </span>
@@ -172,12 +181,12 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
             <p className="text-sm font-bold text-black mb-3">Detail Exchange</p>
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-[#5C5C5C]">Your Coin</span>
+                <span className="text-sm text-muted">Your Coin</span>
                 <span className="text-sm font-bold text-black">100 COIN</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-[#5C5C5C]">Item Price</span>
-                <span className="text-sm font-bold text-[#FB3748]">
+                <span className="text-sm text-muted">Item Price</span>
+                <span className="text-sm font-bold text-danger">
                   - 20 COIN
                 </span>
               </div>
@@ -187,13 +196,13 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
             <div
               className={`mt-4 rounded-xl p-3 flex items-start gap-2 ${
                 sufficientBalance
-                  ? 'bg-[#EBF1FF]'
-                  : 'bg-[#FFEBEC]'
+                  ? 'bg-info-bg'
+                  : 'bg-danger-bg'
               }`}
             >
               <div
                 className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                  sufficientBalance ? 'bg-[#335CFF]' : 'bg-[#FB3748]'
+                  sufficientBalance ? 'bg-info' : 'bg-danger'
                 }`}
               >
                 <span className="text-white text-[9px] font-bold">
@@ -202,7 +211,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
               </div>
               <p
                 className={`text-xs leading-relaxed ${
-                  sufficientBalance ? 'text-[#335CFF]' : 'text-[#FB3748]'
+                  sufficientBalance ? 'text-info' : 'text-danger'
                 }`}
               >
                 {sufficientBalance
@@ -233,7 +242,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                     value={provinsi}
                     onChange={(e) => setProvinsi(e.target.value)}
                     placeholder="Masukkan provinsi"
-                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition"
+                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition"
                   />
                 </div>
 
@@ -246,7 +255,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                     value={kota}
                     onChange={(e) => setKota(e.target.value)}
                     placeholder="Masukkan kota"
-                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition"
+                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition"
                   />
                 </div>
 
@@ -259,7 +268,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                     value={kodePos}
                     onChange={(e) => setKodePos(e.target.value)}
                     placeholder="Masukkan kode pos"
-                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition"
+                    className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition"
                   />
                 </div>
 
@@ -276,9 +285,9 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                       }
                       placeholder="Masukkan alamat lengkap"
                       rows={3}
-                      className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition resize-none"
+                      className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition resize-none"
                     />
-                    <span className="absolute bottom-2 right-3 text-[#A3A3A3] text-[10px]">
+                    <span className="absolute bottom-2 right-3 text-muted-light text-[10px]">
                       {alamatLengkap.length}/200
                     </span>
                   </div>
@@ -296,10 +305,10 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
               className="relative w-full h-12 cursor-pointer group overflow-hidden rounded-full"
             >
               {/* Green diamonds */}
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
                 ✦
               </span>
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
                 ✦
               </span>
               {/* Gradient bg */}

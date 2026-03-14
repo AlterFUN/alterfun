@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { shimmerBlur } from '@/utils/image';
 import Link from 'next/link';
 import { MerchandiseCard } from '@/components/molecules';
 
@@ -12,7 +13,7 @@ export function MerchandiseSection() {
         </h1>
         <Link
           href="/merchandise"
-          className="font-bold text-sm sm:text-[14px] text-[#A3A3A3] hover:text-[#844DFF] transition-colors"
+          className="font-bold text-sm sm:text-[14px] text-muted-light hover:text-brand transition-colors"
         >
           View All
         </Link>
@@ -25,6 +26,10 @@ export function MerchandiseSection() {
         alt="Divider"
         width={300}
         height={2}
+        loading="lazy"
+        quality={80}
+        placeholder="blur"
+        blurDataURL={shimmerBlur}
       />
 
       {/* Merchandise Grid */}

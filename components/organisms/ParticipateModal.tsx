@@ -122,7 +122,7 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
             <h2 className="font-bold text-lg text-black">Participate</h2>
             <button
               onClick={onClose}
-              className="absolute right-4 w-8 h-8 bg-[#844DFF] rounded-lg flex items-center justify-center cursor-pointer hover:bg-[#7040e0] transition-colors"
+              className="absolute right-4 w-8 h-8 bg-brand rounded-lg flex items-center justify-center cursor-pointer hover:bg-brand-hover transition-colors"
             >
               <X size={16} className="text-white" />
             </button>
@@ -143,7 +143,7 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
                 value={submissionLink}
                 onChange={(e) => setSubmissionLink(e.target.value)}
                 placeholder="Enter your submission link"
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-black outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition placeholder:text-[#A3A3A3]"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-black outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition placeholder:text-muted-light"
               />
             </div>
 
@@ -152,7 +152,7 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
               <label className="block text-sm font-bold text-black mb-2">
                 Upload File
               </label>
-              <label className="flex flex-col items-center justify-center w-full h-[120px] border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-[#844DFF] transition-colors bg-[#FAFAFA]">
+              <label className="flex flex-col items-center justify-center w-full h-[120px] border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand transition-colors bg-muted-faint">
                 <input
                   type="file"
                   accept=".jpeg,.jpg,.png,.pdf"
@@ -161,21 +161,21 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
                 />
                 {fileName ? (
                   <div className="flex flex-col items-center gap-1 px-4">
-                    <div className="w-10 h-10 rounded-full bg-[#EBF1FF] flex items-center justify-center">
-                      <Upload size={18} className="text-[#844DFF]" />
+                    <div className="w-10 h-10 rounded-full bg-info-bg flex items-center justify-center">
+                      <Upload size={18} className="text-brand" />
                     </div>
                     <p className="text-sm text-black font-medium truncate max-w-[200px]">{fileName}</p>
-                    <p className="text-[10px] text-[#A3A3A3]">Click to change file</p>
+                    <p className="text-[10px] text-muted-light">Click to change file</p>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1">
-                    <div className="w-10 h-10 rounded-full bg-[#EBF1FF] flex items-center justify-center">
-                      <Upload size={18} className="text-[#844DFF]" />
+                    <div className="w-10 h-10 rounded-full bg-info-bg flex items-center justify-center">
+                      <Upload size={18} className="text-brand" />
                     </div>
-                    <p className="text-sm text-[#5C5C5C]">
-                      Drag & drop or <span className="text-[#844DFF] font-bold">browse</span>
+                    <p className="text-sm text-muted">
+                      Drag & drop or <span className="text-brand font-bold">browse</span>
                     </p>
-                    <p className="text-[10px] text-[#A3A3A3]">
+                    <p className="text-[10px] text-muted-light">
                       JPEG, PNG, or PDF (up to 10 MB)
                     </p>
                   </div>
@@ -193,7 +193,7 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-black outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition placeholder:text-[#A3A3A3]"
+                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-black outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition placeholder:text-muted-light"
               />
             </div>
 
@@ -208,9 +208,9 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
                   onChange={(e) => setCatatan(e.target.value.slice(0, 200))}
                   placeholder="Add notes (optional)"
                   rows={3}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-black outline-none focus:border-[#844DFF] focus:ring-2 focus:ring-[#844DFF]/20 transition resize-none placeholder:text-[#A3A3A3]"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-black outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition resize-none placeholder:text-muted-light"
                 />
-                <span className="absolute bottom-2 right-3 text-[#A3A3A3] text-[10px]">
+                <span className="absolute bottom-2 right-3 text-muted-light text-[10px]">
                   {catatan.length}/200
                 </span>
               </div>
@@ -225,10 +225,10 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
             className="relative w-full h-12 cursor-pointer group overflow-hidden rounded-full"
           >
             {/* Green diamonds */}
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
               ✦
             </span>
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10">
+            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
               ✦
             </span>
             {/* Gradient bg */}

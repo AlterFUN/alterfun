@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { shimmerBlur } from '@/utils/image';
 import { FaXTwitter, FaInstagram, FaYoutube, FaTwitch, FaDiscord } from 'react-icons/fa6';
 
 const socialIcons = [
@@ -52,8 +53,8 @@ const ChartArea = ({
               onClick={() => setActiveFilter(filter)}
               className={`px-3 py-1 rounded text-xs font-bold cursor-pointer transition-all ${
                 activeFilter === filter
-                  ? "bg-white border border-[#844DFF] text-[#844DFF]"
-                  : "text-[#A3A3A3] hover:text-black"
+                  ? "bg-white border border-brand text-brand"
+                  : "text-muted-light hover:text-black"
               }`}
             >
               {filter}
@@ -63,9 +64,9 @@ const ChartArea = ({
       </div>
 
       {/* Chart placeholder */}
-      <div className="relative h-[200px] bg-gradient-to-b from-transparent to-[#844DFF]/5 rounded-lg border border-gray-100">
+      <div className="relative h-[200px] bg-gradient-to-b from-transparent to-brand/5 rounded-lg border border-gray-100">
         {/* Y-axis labels */}
-        <div className="absolute left-0 top-0 h-full flex flex-col justify-between py-2 text-[11px] text-[#A3A3A3]">
+        <div className="absolute left-0 top-0 h-full flex flex-col justify-between py-2 text-[11px] text-muted-light">
           <span>75</span>
           <span>50</span>
           <span>25</span>
@@ -110,15 +111,15 @@ const ChartArea = ({
 
           {/* Tooltip */}
           <div className="absolute right-[30%] top-[20%]">
-            <div className="border-l-2 border-dashed border-[#844DFF] h-[100px] relative">
-              <div className="absolute -top-8 left-2 bg-[#844DFF] text-white text-xs px-3 py-1 rounded-full font-bold whitespace-nowrap">
+            <div className="border-l-2 border-dashed border-brand h-[100px] relative">
+              <div className="absolute -top-8 left-2 bg-brand text-white text-xs px-3 py-1 rounded-full font-bold whitespace-nowrap">
                 {tooltipValue} {tooltipLabel}
               </div>
             </div>
           </div>
 
           {/* X-axis labels */}
-          <div className="absolute bottom-0 left-0 right-0 flex justify-between px-2 pb-1 text-[11px] text-[#A3A3A3]">
+          <div className="absolute bottom-0 left-0 right-0 flex justify-between px-2 pb-1 text-[11px] text-muted-light">
             <span>Jan</span>
             <span>Feb</span>
             <span>Mar</span>
@@ -161,7 +162,7 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
           <h2 className="font-bold text-black text-lg">Creator Information</h2>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#844DFF] flex items-center justify-center cursor-pointer hover:bg-[#7040e0] transition-colors"
+            className="w-8 h-8 rounded-full bg-brand flex items-center justify-center cursor-pointer hover:bg-brand-hover transition-colors"
           >
             <span className="text-white text-sm font-bold">✕</span>
           </button>
@@ -175,8 +176,8 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
               <h3 className="font-dela-gothic-one text-xl text-black">
                 Wanaloka
               </h3>
-              <p className="text-[#A3A3A3] text-sm">@Wanaloka</p>
-              <p className="text-[#5C5C5C] text-sm mt-2 max-w-[400px]">
+              <p className="text-muted-light text-sm">@Wanaloka</p>
+              <p className="text-muted text-sm mt-2 max-w-[400px]">
                 IP berbasis Role-Playing Game pertama di Indonesia. Ada
                 petualangan, tarung, teka-teki, dan lucu-lucuan!
               </p>
@@ -187,6 +188,10 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
               width={64}
               height={64}
               className="rounded-full"
+              loading="lazy"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
             />
           </div>
 
@@ -213,7 +218,7 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="font-bold text-black text-lg">{stat.value}</p>
-                <p className="text-[#A3A3A3] text-xs">{stat.label}</p>
+                <p className="text-muted-light text-xs">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -228,7 +233,7 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
                     key={stat.label}
                     className="flex items-center justify-between text-sm"
                   >
-                    <span className="text-[#5C5C5C]">{stat.label}</span>
+                    <span className="text-muted">{stat.label}</span>
                     <span className="font-bold text-black">{stat.value}</span>
                   </div>
                 ))}

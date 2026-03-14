@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import { shimmerBlur } from '@/utils/image';
 import { StepIndicator } from "@/components/atoms/StepIndicator";
 import { ArrowIcon } from "@/components/atoms/ArrowIcon";
 import { FormInput } from "@/components/atoms/FormInput";
@@ -71,7 +72,7 @@ export const CreatorModal = ({
               onClick={onClose}
               className="absolute right-4 sm:right-5 top-4 sm:top-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full cursor-pointer flex items-center justify-center transition"
             >
-              <Image src="/images/close_button.svg" alt="Close" width={24} height={24} />
+              <Image src="/images/close_button.svg" alt="Close" width={24} height={24} loading="lazy" quality={80} placeholder="blur" blurDataURL={shimmerBlur} />
             </button>
 
             {/* Logo */}
@@ -82,6 +83,10 @@ export const CreatorModal = ({
                 width={120}
                 height={35}
                 className="sm:w-[140px] sm:h-[40px]"
+                loading="lazy"
+                quality={80}
+                placeholder="blur"
+                blurDataURL={shimmerBlur}
               />
             </div>
 
@@ -90,7 +95,7 @@ export const CreatorModal = ({
               Gabung Sebagai Creator
             </h1>
 
-            <p className="text-[13px] sm:text-[14px] text-[#5C5C5C] mb-6 text-center">
+            <p className="text-[13px] sm:text-[14px] text-muted mb-6 text-center">
               Dapatkan dukungan modal, produksi merchandise, dan jaringan
               industri.
             </p>
@@ -113,7 +118,7 @@ export const CreatorModal = ({
 
             {/* Button */}
             <button className="flex justify-center mt-6 sm:mt-10 items-center w-full cursor-pointer">
-              <Image src="/images/next_button.svg" alt="Next" width={200} height={48} />
+              <Image src="/images/next_button.svg" alt="Next" width={200} height={48} loading="lazy" quality={80} placeholder="blur" blurDataURL={shimmerBlur} />
             </button>
           </div>
         </div>
@@ -142,7 +147,7 @@ export const CreatorModal = ({
                 onClick={onClose}
                 className="absolute right-0 sm:right-5 top-0 sm:top-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full cursor-pointer flex items-center justify-center transition"
               >
-                <Image src="/images/close_button.svg" alt="Close" width={24} height={24} />
+                <Image src="/images/close_button.svg" alt="Close" width={24} height={24} loading="lazy" quality={80} placeholder="blur" blurDataURL={shimmerBlur} />
               </button>
 
               {/* Logo */}
@@ -153,6 +158,10 @@ export const CreatorModal = ({
                   width={120}
                   height={35}
                   className="sm:w-[140px] sm:h-[40px]"
+                  loading="lazy"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                 />
               </div>
 
@@ -161,7 +170,7 @@ export const CreatorModal = ({
                 Gabung Sebagai Creator
               </h1>
 
-              <p className="text-[13px] sm:text-[14px] text-[#5C5C5C] mb-6 text-center">
+              <p className="text-[13px] sm:text-[14px] text-muted mb-6 text-center">
                 Dapatkan dukungan modal, produksi merchandise, dan jaringan
                 industri.
               </p>
@@ -184,7 +193,7 @@ export const CreatorModal = ({
 
               {/* Button */}
               <button className="flex justify-center mt-6 sm:mt-10 items-center w-full cursor-pointer">
-                <Image src="/images/next_button.svg" alt="Next" width={200} height={48} />
+                <Image src="/images/next_button.svg" alt="Next" width={200} height={48} loading="lazy" quality={80} placeholder="blur" blurDataURL={shimmerBlur} />
               </button>
             </div>
           </div>

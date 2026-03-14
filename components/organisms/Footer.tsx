@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { shimmerBlur } from '@/utils/image';
 
 export const Footer = () => {
   const scrollToTop = () => {
@@ -14,13 +15,13 @@ export const Footer = () => {
         {/* Location & Contact — side by side on mobile */}
         <div className="grid grid-cols-2 sm:flex sm:flex-col gap-6">
           <div className="flex flex-col gap-1">
-            <p className="text-[#D1D1D1] text-xs sm:text-sm">Our Location</p>
+            <p className="text-muted-lighter text-xs sm:text-sm">Our Location</p>
             <p className="text-white text-sm sm:text-base">
               Jakarta, Indonesia
             </p>
           </div>
           <div className="flex flex-col gap-1">
-            <p className="text-[#D1D1D1] text-xs sm:text-sm">Contact</p>
+            <p className="text-muted-lighter text-xs sm:text-sm">Contact</p>
             <p className="text-white text-sm sm:text-base">
               contact.alterfun@email.com
             </p>
@@ -31,7 +32,7 @@ export const Footer = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
           {/* Links section — horizontal on mobile */}
           <div className="flex flex-col gap-2">
-            <p className="text-[#D1D1D1] text-xs sm:text-sm">Links</p>
+            <p className="text-muted-lighter text-xs sm:text-sm">Links</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 sm:flex-col sm:gap-2">
               <Link href="/" className="text-white text-sm sm:text-base hover:text-purple-200 transition-colors">Home</Link>
               <Link href="/creators" className="text-white text-sm sm:text-base hover:text-purple-200 transition-colors">Creators</Link>
@@ -42,14 +43,14 @@ export const Footer = () => {
 
           {/* Social Media — hidden on mobile (shown as icons below) */}
           <div className="hidden sm:flex flex-col gap-2">
-            <p className="text-[#D1D1D1] text-xs sm:text-sm">Social Media</p>
+            <p className="text-muted-lighter text-xs sm:text-sm">Social Media</p>
             <span className="text-white text-sm sm:text-base">Instagram</span>
             <span className="text-white text-sm sm:text-base">Facebook</span>
             <span className="text-white text-sm sm:text-base">X</span>
           </div>
 
           <div className="flex flex-col gap-2">
-            <p className="text-[#D1D1D1] text-xs sm:text-sm">Others</p>
+            <p className="text-muted-lighter text-xs sm:text-sm">Others</p>
             <div className="flex flex-col gap-1 sm:gap-2">
               <span className="text-white text-sm sm:text-base">Privacy Policy</span>
               <span className="text-white text-sm sm:text-base">Terms of Service</span>
@@ -97,6 +98,10 @@ export const Footer = () => {
           alt="AlterFun Logo"
           width={1200}
           height={100}
+          loading="lazy"
+          quality={80}
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
         />
         <Image
           src="/images/divider_footer.svg"
@@ -104,6 +109,10 @@ export const Footer = () => {
           alt="Divider"
           width={1200}
           height={2}
+          loading="lazy"
+          quality={80}
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
         />
         <div className="flex flex-row justify-between w-full mt-2">
           <p className="text-sm sm:text-base text-white">&copy; 2026 AlterFun.</p>

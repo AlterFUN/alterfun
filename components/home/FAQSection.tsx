@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useState } from 'react';
+import { shimmerBlur } from '@/utils/image';
 import { faqItems } from '@/data/dummy';
 
 export function FAQSection() {
@@ -13,7 +14,7 @@ export function FAQSection() {
         <p className="font-dela-gothic-one text-black text-lg sm:text-xl md:text-2xl lg:text-3xl">
           Frequently Asked Questions
         </p>
-        <p className="text-[#5C5C5C] text-sm sm:text-base md:text-lg max-w-125">
+        <p className="text-muted text-sm sm:text-base md:text-lg max-w-125">
           Lorem Ipsum dummy text
         </p>
         <Image
@@ -22,6 +23,10 @@ export function FAQSection() {
           alt="Divider"
           width={200}
           height={2}
+          loading="lazy"
+          quality={80}
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
         />
       </div>
 
@@ -34,7 +39,7 @@ export function FAQSection() {
               {/* Question */}
               <div
                 onClick={() => setOpenFaq(isOpen ? null : index)}
-                className={`${isOpen ? 'bg-[#F7F7F7] rounded-t-[10px]' : 'rounded-[10px] border'} cursor-pointer w-full py-4 px-4 flex items-center gap-3 select-none transition-all duration-300`}
+                className={`${isOpen ? 'bg-muted-bg rounded-t-[10px]' : 'rounded-[10px] border'} cursor-pointer w-full py-4 px-4 flex items-center gap-3 select-none transition-all duration-300`}
               >
                 <Image
                   src={isOpen ? '/images/subtract.svg' : '/images/add.svg'}
@@ -42,9 +47,13 @@ export function FAQSection() {
                   alt={isOpen ? 'Collapse' : 'Expand'}
                   width={24}
                   height={24}
+                  loading="lazy"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                 />
                 <p
-                  className={`font-bold text-sm sm:text-base md:text-lg ${isOpen ? 'text-black' : 'text-[#844DFF]'}`}
+                  className={`font-bold text-sm sm:text-base md:text-lg ${isOpen ? 'text-black' : 'text-brand'}`}
                 >
                   {faq.question}
                 </p>
@@ -60,15 +69,19 @@ export function FAQSection() {
                 }}
               >
                 <div className="min-h-0 overflow-hidden">
-                  <div className="px-4 pb-4 pt-1 flex items-start gap-3 bg-[#F7F7F7] rounded-b-[10px]">
+                  <div className="px-4 pb-4 pt-1 flex items-start gap-3 bg-muted-bg rounded-b-[10px]">
                     <Image
                       src="/images/add.svg"
                       className="invisible shrink-0"
                       alt=""
                       width={24}
                       height={24}
+                      loading="lazy"
+                      quality={80}
+                      placeholder="blur"
+                      blurDataURL={shimmerBlur}
                     />
-                    <p className="text-[14px] sm:text-sm md:text-base text-[#5C5C5C]">
+                    <p className="text-[14px] sm:text-sm md:text-base text-muted">
                       {faq.answer}
                     </p>
                   </div>

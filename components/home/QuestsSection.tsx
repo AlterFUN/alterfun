@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { shimmerBlur } from '@/utils/image';
 import { QuestCard } from '@/components/molecules';
 
 export function QuestsSection() {
@@ -8,7 +9,7 @@ export function QuestsSection() {
         Misi Terbaru
       </h1>
 
-      <h4 className="text-[#5C5C5C] text-base md:text-lg text-center max-w-125">
+      <h4 className="text-muted text-base md:text-lg text-center max-w-125">
         Selesaikan misi dan dapatkan koin Creator
       </h4>
       <Image
@@ -17,6 +18,10 @@ export function QuestsSection() {
         alt="Divider"
         width={300}
         height={1}
+        loading="lazy"
+        quality={80}
+        placeholder="blur"
+        blurDataURL={shimmerBlur}
       />
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10 md:gap-4 w-full max-w-300">

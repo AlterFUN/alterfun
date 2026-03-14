@@ -4,6 +4,7 @@ import { Spinner } from '@/components/atoms/Spinner';
 import { WalletTooltip } from '@/components/molecules/WalletTooltip';
 import { CreatorModal } from '@/components/organisms/CreatorModal';
 import { useAccount } from '@/hooks';
+import { shimmerBlur } from '@/utils/image';
 import { shortenAddress } from '@/utils/utils';
 import { X } from 'lucide-react';
 import Image from 'next/image';
@@ -43,7 +44,7 @@ export const Navbar = () => {
     const isActive =
       href === '/' ? pathname === '/' : pathname.startsWith(href);
     return `cursor-pointer font-bold text-sm sm:text-base transition-colors ${
-      isActive ? 'text-[#00E68A]' : 'hover:text-purple-200'
+      isActive ? 'text-accent' : 'hover:text-purple-200'
     }`;
   };
   return (
@@ -56,6 +57,10 @@ export const Navbar = () => {
           className="absolute -left-1 sm:-left-3 top-1/2 -translate-y-1/2"
           width={24}
           height={24}
+          quality={80}
+          loading="lazy"
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
         />
         <Image
           src="/images/right-star.svg"
@@ -63,6 +68,10 @@ export const Navbar = () => {
           className="absolute -right-1 sm:-right-3 top-1/2 -translate-y-1/2"
           width={24}
           height={24}
+          quality={80}
+          loading="lazy"
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
         />
 
         {/* Main Content */}
@@ -75,6 +84,10 @@ export const Navbar = () => {
               className="w-24 sm:w-32 md:w-36"
               width={144}
               height={40}
+              quality={80}
+              priority
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
             />
           </Link>
 
@@ -114,6 +127,10 @@ export const Navbar = () => {
                   alt="Sign In"
                   width={100}
                   height={36}
+                  quality={80}
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                 />
               </button>
             ) : (
@@ -158,7 +175,11 @@ export const Navbar = () => {
               src="/assets/global/element.svg"
               alt=""
               fill
-              className="object-cover pointer-events-none border-y-6 border-x-5 border-[#A080FF] rounded-4xl bg-white"
+              className="object-cover pointer-events-none border-y-6 border-x-5 border-brand-light rounded-4xl bg-white"
+              quality={80}
+              loading="lazy"
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
             />
 
             {/* Header — Logo + Close */}
@@ -168,10 +189,14 @@ export const Navbar = () => {
                 alt="AlterFUN"
                 width={120}
                 height={35}
+                quality={80}
+                loading="lazy"
+                placeholder="blur"
+                blurDataURL={shimmerBlur}
               />
               <button
                 onClick={closeMobileMenu}
-                className="w-10 h-10 rounded-full bg-[#844DFF] flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 rounded-full bg-brand flex items-center justify-center cursor-pointer"
               >
                 <X size={20} className="text-white" />
               </button>
@@ -220,7 +245,7 @@ export const Navbar = () => {
                 <Link
                   onClick={closeMobileMenu}
                   href="/profile"
-                  className="font-dela-gothic-one text-xl text-[#844DFF]"
+                  className="font-dela-gothic-one text-xl text-brand"
                 >
                   Profile
                 </Link>

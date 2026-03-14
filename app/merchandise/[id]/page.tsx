@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { productThumbnails } from '@/data/dummy';
 import { CheckoutModal } from '@/components/organisms/CheckoutModal';
 import { Heart, Share2 } from 'lucide-react';
+import { shimmerBlur, darkBlur } from '@/utils/image';
 
 export default function MerchandiseDetail() {
   const [selectedImage, setSelectedImage] = useState(0);
@@ -24,7 +25,7 @@ export default function MerchandiseDetail() {
       <div className="px-4 sm:px-8 py-3">
         <Link
           href="/creators/1"
-          className="flex items-center gap-1 text-sm text-[#5C5C5C] hover:text-[#844DFF] transition-colors font-medium"
+          className="flex items-center gap-1 text-sm text-muted hover:text-brand transition-colors font-medium"
         >
           <svg
             width="16"
@@ -54,6 +55,10 @@ export default function MerchandiseDetail() {
                 src="/images/merchandise_hero_bg.jpg"
                 alt="Background"
                 fill
+                priority
+                quality={80}
+                placeholder="blur"
+                blurDataURL={darkBlur}
                 className="object-cover"
               />
               {/* Product overlay */}
@@ -63,6 +68,10 @@ export default function MerchandiseDetail() {
                   alt="Product"
                   width={400}
                   height={400}
+                  quality={80}
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                   className="object-contain w-full h-full drop-shadow-2xl"
                 />
               </div>
@@ -91,7 +100,7 @@ export default function MerchandiseDetail() {
                   onClick={() => setSelectedImage(i)}
                   className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                     selectedImage === i
-                      ? 'border-[#844DFF] shadow-lg shadow-[#844DFF]/20'
+                      ? 'border-brand shadow-lg shadow-brand/20'
                       : 'border-gray-200 hover:border-gray-400'
                   }`}
                 >
@@ -99,7 +108,11 @@ export default function MerchandiseDetail() {
                     src={thumb}
                     alt={`Thumbnail ${i + 1}`}
                     fill
-                    className="object-cover bg-[#1a0a3e]"
+                    quality={80}
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={darkBlur}
+                    className="object-cover bg-brand-darker"
                   />
                 </button>
               ))}
@@ -112,43 +125,55 @@ export default function MerchandiseDetail() {
             <div className="flex items-center justify-between mb-3">
               <div className="flex flex-wrap items-center gap-2">
                 {/* Physical badge */}
-                <span className="bg-[#EBF1FF] py-1 px-3 rounded-full flex items-center gap-1">
+                <span className="bg-info-bg py-1 px-3 rounded-full flex items-center gap-1">
                   <Image
                     src="/images/box.svg"
                     alt="Physical"
                     width={14}
                     height={14}
+                    quality={80}
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                   />
-                  <span className="text-[#335CFF] text-xs font-bold">
+                  <span className="text-info text-xs font-bold">
                     Physical
                   </span>
                 </span>
                 {/* Hot badge */}
-                <span className="bg-[#FFEBEC] py-1 px-3 rounded-full flex items-center gap-1">
+                <span className="bg-danger-bg py-1 px-3 rounded-full flex items-center gap-1">
                   <Image
                     src="/images/fire.svg"
                     alt="Hot"
                     width={14}
                     height={14}
+                    quality={80}
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                   />
-                  <span className="text-[#FB3748] text-xs font-bold">Hot</span>
+                  <span className="text-danger text-xs font-bold">Hot</span>
                 </span>
                 {/* Stock badge */}
-                <span className="bg-[#FFF3EB] py-1 px-3 rounded-full flex items-center gap-1">
+                <span className="bg-warning-bg py-1 px-3 rounded-full flex items-center gap-1">
                   <Image
                     src="/images/dot.svg"
                     alt="Stock"
                     width={14}
                     height={14}
+                    quality={80}
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={shimmerBlur}
                   />
-                  <span className="text-[#FA7319] text-xs font-bold">
+                  <span className="text-warning text-xs font-bold">
                     12 Left
                   </span>
                 </span>
               </div>
               {/* Share icon */}
               <button className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer">
-                <Share2 size={16} className="text-[#5C5C5C]" />
+                <Share2 size={16} className="text-muted" />
               </button>
             </div>
 
@@ -160,26 +185,30 @@ export default function MerchandiseDetail() {
             {/* Price */}
             <div className="flex items-center gap-3 mb-3">
               <span className="font-bold text-xl text-black">200k COIN</span>
-              <span className="text-[#A3A3A3] text-sm line-through">
+              <span className="text-muted-light text-sm line-through">
                 260 Coin
               </span>
-              <span className="bg-[#FFEBEC] rounded-full py-1 px-2 flex items-center gap-1">
+              <span className="bg-danger-bg rounded-full py-1 px-2 flex items-center gap-1">
                 <Image
                   src="/images/discount.svg"
                   alt="Discount"
                   width={14}
                   height={14}
+                  quality={80}
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
                 />
-                <span className="text-[#FB3748] text-xs font-bold">20%</span>
+                <span className="text-danger text-xs font-bold">20%</span>
               </span>
             </div>
 
             {/* Creator */}
-            <p className="text-sm text-[#5C5C5C] mb-4">
+            <p className="text-sm text-muted mb-4">
               By{' '}
               <Link
                 href="/creators/1"
-                className="text-[#5C5C5C] font-bold hover:underline"
+                className="text-muted font-bold hover:underline"
               >
                 Ryuu Nagato
               </Link>{' '}
@@ -187,7 +216,7 @@ export default function MerchandiseDetail() {
             </p>
 
             {/* Description */}
-            <p className="text-sm text-[#5C5C5C] leading-relaxed mb-6">
+            <p className="text-sm text-muted leading-relaxed mb-6">
               Lorem Ipsum is simply dummy text of the printing and typesetting
               industry. Lorem Ipsum has been the industry&apos;s standard dummy
               text ever since the 1500s, when an unknown printer took a galley
@@ -199,7 +228,7 @@ export default function MerchandiseDetail() {
               <div className="flex items-center border border-gray-200 rounded-full overflow-hidden">
                 <button
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="w-10 h-10 flex items-center justify-center text-[#5C5C5C] hover:bg-gray-100 transition-colors cursor-pointer text-lg font-bold"
+                  className="w-10 h-10 flex items-center justify-center text-muted hover:bg-gray-100 transition-colors cursor-pointer text-lg font-bold"
                 >
                   −
                 </button>
@@ -208,7 +237,7 @@ export default function MerchandiseDetail() {
                 </span>
                 <button
                   onClick={() => setQuantity((q) => q + 1)}
-                  className="w-10 h-10 flex items-center justify-center text-[#5C5C5C] hover:bg-gray-100 transition-colors cursor-pointer text-lg font-bold"
+                  className="w-10 h-10 flex items-center justify-center text-muted hover:bg-gray-100 transition-colors cursor-pointer text-lg font-bold"
                 >
                   +
                 </button>
@@ -217,7 +246,7 @@ export default function MerchandiseDetail() {
               {/* Desktop Exchange button (hidden on mobile — shown in sticky bar) */}
               <button
                 onClick={() => setCheckoutOpen(true)}
-                className="hidden lg:flex bg-[#019455] text-white font-bold text-sm px-8 py-3 rounded-full hover:bg-[#017A46] transition-colors cursor-pointer flex-1 max-w-[200px] items-center justify-center"
+                className="hidden lg:flex bg-success text-white font-bold text-sm px-8 py-3 rounded-full hover:bg-success-hover transition-colors cursor-pointer flex-1 max-w-[200px] items-center justify-center"
               >
                 Exchange
               </button>
@@ -250,7 +279,7 @@ export default function MerchandiseDetail() {
             </h2>
             <Link
               href="/merchandise"
-              className="text-[#A3A3A3] text-sm font-bold hover:text-[#844DFF] transition-colors cursor-pointer"
+              className="text-muted-light text-sm font-bold hover:text-brand transition-colors cursor-pointer"
             >
               View All
             </Link>
@@ -275,13 +304,13 @@ export default function MerchandiseDetail() {
           onClick={() => setWishlisted((v) => !v)}
           className={`w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all cursor-pointer flex-shrink-0 ${
             wishlisted
-              ? 'border-[#FB3748] bg-[#FFEBEC]'
+              ? 'border-danger bg-danger-bg'
               : 'border-gray-200 hover:border-gray-300'
           }`}
         >
           <Heart
             size={20}
-            className={wishlisted ? 'text-[#FB3748] fill-[#FB3748]' : 'text-[#5C5C5C]'}
+            className={wishlisted ? 'text-danger fill-danger' : 'text-muted'}
           />
         </button>
 
@@ -291,10 +320,10 @@ export default function MerchandiseDetail() {
           className="relative flex-1 h-12 cursor-pointer group overflow-hidden rounded-full"
         >
           {/* Green diamonds */}
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10 pointer-events-none">
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10 pointer-events-none">
             ✦
           </span>
-          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[#00E68A] text-lg z-10 pointer-events-none">
+          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10 pointer-events-none">
             ✦
           </span>
           {/* Gradient bg */}

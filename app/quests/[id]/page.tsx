@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import { shimmerBlur } from '@/utils/image';
 import { Footer, ParticipateModal } from '@/components';
 import { useState, useEffect } from 'react';
 import { relatedQuests } from '@/data/dummy';
@@ -34,6 +35,10 @@ export default function QuestDetail() {
             src="/images/quest_banner.png"
             alt="Quest Banner"
             fill
+            priority
+            quality={80}
+            placeholder="blur"
+            blurDataURL={shimmerBlur}
             className="object-cover"
           />
         </div>
@@ -52,31 +57,31 @@ export default function QuestDetail() {
                   Music.
                 </h1>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-sm">
-                  <span className="text-[#5C5C5C]">
+                  <span className="text-muted">
                     By:{' '}
-                    <span className="text-[#844DFF] font-bold cursor-pointer hover:underline">
+                    <span className="text-brand font-bold cursor-pointer hover:underline">
                       Ryuumei Nymphaea
                     </span>
                   </span>
-                  <span className="text-[#D1D1D1]">|</span>
-                  <span className="text-[#5C5C5C]">
+                  <span className="text-muted-lighter">|</span>
+                  <span className="text-muted">
                     Chapter: Egghead Island
                   </span>
                 </div>
 
                 {/* Status badges */}
                 <div className="flex flex-wrap items-center gap-2 mt-3">
-                  <span className="bg-[#EEFFF6] text-[#019455] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-[#019455]" />
+                  <span className="bg-success-bg text-success text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-success" />
                     Active
                   </span>
-                  <span className="bg-[#FFEBEC] text-[#FB3748] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                  <span className="bg-danger-bg text-danger text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                     ⏱ 12d:10h:21m
                   </span>
-                  <span className="bg-[#FFEBEC] text-[#FB3748] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                  <span className="bg-danger-bg text-danger text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                     🔴 12k Submission
                   </span>
-                  <span className="bg-[#EBF1FF] text-[#844DFF] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                  <span className="bg-info-bg text-brand text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                     💜 Continue
                   </span>
                 </div>
@@ -110,7 +115,7 @@ export default function QuestDetail() {
               {/* Mission */}
               <div className="mb-6">
                 <h3 className="font-bold text-base text-black mb-3">Mission</h3>
-                <div className="text-[#5C5C5C] text-sm leading-relaxed space-y-4">
+                <div className="text-muted text-sm leading-relaxed space-y-4">
                   <p>
                     Create a remix of the Liza Minnelli album track using Eleven
                     Music.
@@ -138,7 +143,7 @@ export default function QuestDetail() {
                   </div>
 
                   <div>
-                    <p className="text-[#5C5C5C] mb-2">
+                    <p className="text-muted mb-2">
                       All content must comply with ElevenLabs&apos; terms of use
                     </p>
                     <ul className="list-disc ml-5 space-y-1">
@@ -213,7 +218,7 @@ export default function QuestDetail() {
                   </div>
 
                   {/* Important Note */}
-                  <div className="bg-[#FFF9EB] border border-[#FFE082] rounded-lg p-4 mt-4">
+                  <div className="bg-note-bg border border-note-border rounded-lg p-4 mt-4">
                     <p className="font-bold text-black mb-1">Important Note</p>
                     <p>
                       This is a separate contest from the main Album Remix
@@ -235,8 +240,8 @@ export default function QuestDetail() {
 
               {/* Total Prize */}
               <div className="flex items-center gap-2 mb-5">
-                <span className="text-[#844DFF] text-lg">💎</span>
-                <span className="font-bold text-[#844DFF] text-base">
+                <span className="text-brand text-lg">💎</span>
+                <span className="font-bold text-brand text-base">
                   800K WLM Total Price
                 </span>
               </div>
@@ -251,14 +256,14 @@ export default function QuestDetail() {
                   <div key={i} className="flex items-center gap-3">
                     <div
                       className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
-                        tier.active ? 'border-[#844DFF]' : 'border-gray-300'
+                        tier.active ? 'border-brand' : 'border-gray-300'
                       }`}
                     >
                       {tier.active && (
-                        <div className="w-2 h-2 rounded-full bg-[#844DFF]" />
+                        <div className="w-2 h-2 rounded-full bg-brand" />
                       )}
                     </div>
-                    <span className="text-sm text-[#5C5C5C] font-bold">
+                    <span className="text-sm text-muted font-bold">
                       {tier.amount}
                     </span>
                   </div>
@@ -276,7 +281,7 @@ export default function QuestDetail() {
               ) : (
                 <button
                   onClick={() => setParticipateOpen(true)}
-                  className="w-full bg-[#844DFF] text-white font-bold text-sm py-3 rounded-full hover:bg-[#7040e0] transition-colors cursor-pointer"
+                  className="w-full bg-brand text-white font-bold text-sm py-3 rounded-full hover:bg-brand-hover transition-colors cursor-pointer"
                 >
                   Participate
                 </button>
@@ -320,18 +325,22 @@ export default function QuestDetail() {
                         src={quest.image}
                         alt={quest.title}
                         fill
+                        quality={80}
+                        loading="lazy"
+                        placeholder="blur"
+                        blurDataURL={shimmerBlur}
                         className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-black font-bold text-sm truncate group-hover:text-[#844DFF] transition-colors">
+                      <p className="text-black font-bold text-sm truncate group-hover:text-brand transition-colors">
                         {quest.title}
                       </p>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[#019455] text-xs font-bold flex items-center gap-1">
+                        <span className="text-success text-xs font-bold flex items-center gap-1">
                           💚 {quest.reward}
                         </span>
-                        <span className="text-[#844DFF] text-xs font-bold flex items-center gap-1 cursor-pointer">
+                        <span className="text-brand text-xs font-bold flex items-center gap-1 cursor-pointer">
                           💜 Continue
                         </span>
                       </div>
@@ -371,7 +380,7 @@ export default function QuestDetail() {
         ) : (
           <button
             onClick={() => setParticipateOpen(true)}
-            className="flex-1 h-12 bg-[#844DFF] text-white font-bold text-sm rounded-full hover:bg-[#7040e0] transition-colors cursor-pointer"
+            className="flex-1 h-12 bg-brand text-white font-bold text-sm rounded-full hover:bg-brand-hover transition-colors cursor-pointer"
           >
             Participate
           </button>
@@ -394,7 +403,7 @@ export default function QuestDetail() {
       {/* Success Toast */}
       {showToast && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[9999999] animate-fade-in">
-          <div className="flex items-center gap-2 bg-[#019455] text-white px-5 py-3 rounded-xl shadow-lg">
+          <div className="flex items-center gap-2 bg-success text-white px-5 py-3 rounded-xl shadow-lg">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 6 9 17l-5-5" />
             </svg>

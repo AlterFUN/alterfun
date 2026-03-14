@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { DetailTalentCard } from '@/components/molecules';
+import { shimmerBlur } from '@/utils/image';
 
 export function TalentsSection() {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -25,6 +26,10 @@ export function TalentsSection() {
         className="h-250 w-dvh absolute bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
         width={420}
         height={500}
+        loading="lazy"
+        quality={80}
+        placeholder="blur"
+        blurDataURL={shimmerBlur}
       />
 
       {/* Shadow image */}
@@ -34,6 +39,10 @@ export function TalentsSection() {
         className=" absolute bottom-0 left-0 w-full pointer-events-none select-none"
         width={1440}
         height={200}
+        loading="lazy"
+        quality={80}
+        placeholder="blur"
+        blurDataURL={shimmerBlur}
       />
 
       {/* Content */}
@@ -50,6 +59,10 @@ export function TalentsSection() {
           className="  h-auto"
           width={340}
           height={60}
+          loading="lazy"
+          quality={80}
+          placeholder="blur"
+          blurDataURL={shimmerBlur}
         />
 
         {/* Cards grid */}

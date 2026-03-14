@@ -4,3 +4,4 @@ export * from './ArrowIcon';
 export * from './FormInput';
 export * from './LoginButton';
 export * from './CardFrame';
+export * from './LabeledTextInput';
