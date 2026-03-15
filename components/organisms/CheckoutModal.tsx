@@ -81,7 +81,9 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                       By Ryuu Nagato | Chapter Egghead Island
                     </p>
                     <div className="flex items-center gap-1 mb-1">
-                      <p className="text-black font-bold text-sm">Merchandise Name</p>
+                      <p className="text-black font-bold text-sm">
+                        Merchandise Name
+                      </p>
                       <span className="text-muted-light text-xs px-1.5 py-0.5 rounded bg-gray-100">
                         M
                       </span>
@@ -93,7 +95,9 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                       <span className="text-black font-bold text-[32px] leading-none sm:text-sm">
                         20 COIN
                       </span>
-                      <span className="text-muted-light text-xs line-through">26 Coin</span>
+                      <span className="text-muted-light text-xs line-through">
+                        26 Coin
+                      </span>
                       <span className="bg-danger-bg rounded-full py-0.5 px-2 flex items-center gap-0.5">
                         <Image
                           src="/images/discount.svg"
@@ -103,7 +107,9 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                           loading="lazy"
                           quality={80}
                         />
-                        <span className="text-danger text-[10px] font-bold">20%</span>
+                        <span className="text-danger text-[10px] font-bold">
+                          20%
+                        </span>
                       </span>
                     </div>
                   </div>
@@ -111,15 +117,21 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
               </div>
 
               <div className="pt-4">
-                <p className="text-sm font-bold text-black mb-3">Exchange Detail</p>
+                <p className="text-sm font-bold text-black mb-3">
+                  Exchange Detail
+                </p>
                 <div className="pt-3 border-t border-gray-200 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted">Your Coin</span>
-                    <span className="text-sm font-bold text-black">100 COIN</span>
+                    <span className="text-sm font-bold text-black">
+                      100 COIN
+                    </span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted">Item Price</span>
-                    <span className="text-sm font-bold text-danger">- 20 COIN</span>
+                    <span className="text-sm font-bold text-danger">
+                      - 20 COIN
+                    </span>
                   </div>
                 </div>
               </div>
@@ -158,7 +170,9 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
 
               {sufficientBalance && (
                 <div>
-                  <p className="text-sm font-bold text-black mb-4">Alamat Pengiriman</p>
+                  <p className="text-sm font-bold text-black mb-4">
+                    Alamat Pengiriman
+                  </p>
                   <div className="pt-3 border-t border-gray-200 space-y-3">
                     <div>
                       <label className="block text-sm font-medium text-black mb-1">
