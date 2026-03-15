@@ -47,9 +47,20 @@ export const Navbar = () => {
       isActive ? 'text-accent' : 'hover:text-purple-200'
     }`;
   };
+
   return (
     <div className="fixed z-99999 w-full flex justify-center top-5 px-2 sm:px-4">
-      <nav className="navbar-css z-999999 relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-6xl">
+      <nav
+        className={[
+          ' z-999999 relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-7xl',
+          pathname.startsWith('/creators') ||
+          pathname.startsWith('/merchandise') ||
+          pathname.startsWith('/creator')
+            ? 'bg-white/30 rounded-xl px-2 sm:px-0'
+            : 'navbar-css',
+        ].join(' ')}
+      >
+        <div className="w-full backdrop-blur-sm rounded-xl bg-white/10 absolute h-full left-0" />
         {/* Decorative Stars */}
         <Image
           src="/images/left-star.svg"
@@ -71,7 +82,11 @@ export const Navbar = () => {
         />
 
         {/* Main Content */}
-        <div className="flex justify-between items-center w-full z-999999 navbar-css">
+        <div
+          className={[
+            'flex justify-between items-center w-full z-999999 ',
+          ].join(' ')}
+        >
           {/* Logo */}
           <Link href="/">
             <Image
@@ -160,9 +175,9 @@ export const Navbar = () => {
         {/* Mobile Menu — Full-screen overlay with decorative border */}
         {mobileMenuOpen && (
           <div
-            className={`fixed inset-0 z-999999 md:hidden bg-white/10  transition-all duration-300 ease-in-out ${
+            className={`fixed inset-0 z-999999 md:hidden   transition-all duration-300 ease-in-out ${
               mobileMenuVisible
-                ? 'opacity-100 translate-y-0'
+                ? 'opacity-100 translate-y-0 '
                 : 'opacity-0 -translate-y-4'
             }`}
           >

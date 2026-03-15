@@ -14,21 +14,21 @@ export const DetailTalentCard = ({
 }: DetailTalentCardProps) => {
   return (
     <div
-      className="flex flex-col items-center justify-between gap-y-2  mt-12"
+      className="flex flex-col items-center justify-between  mt-12"
       onClick={onClick}
     >
       {/* Fixed wrapper — avatar never shifts, figure animates around it */}
-      <div className="relative w-25 h-25 left-2 -top-3 cursor-pointer">
+      <div className="relative w-25 h-25  -top-3 cursor-pointer flex flex-col justify-center items-center">
         {/* Figure overlay — always in DOM, animates in/out */}
         <Image
           src="/images/detail_figure.svg"
           alt="Detail figure"
-          width={100}
-          height={100}
+          width={110}
+          height={110}
           loading="lazy"
-          quality={80}
-          style={{ width: 'auto', height: 'auto' }}
-          className={`absolute -left-[8.2px] -top-2.5 transition-all duration-300 ease-out pointer-events-none ${
+          // quality={80}
+          // style={{ width: 'auto', height: 'auto' }}
+          className={`absolute  -top-4.5 transition-all duration-300 ease-out pointer-events-none ${
             isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
           }`}
         />
@@ -40,13 +40,13 @@ export const DetailTalentCard = ({
           height={80}
           loading="lazy"
           quality={80}
-          style={{ width: 'auto', height: 'auto' }}
+          // style={{ width: 'auto', height: 'auto' }}
           className="relative z-10"
         />
       </div>
 
-      <div className="w-">
-        <p className="font-bold text-center text-white mt-4 text-[12px] leading-tight ">
+      <div className="w-full h-12">
+        <p className="font-bold text-center text-white mt-4 text-[12px] leading-tight text-ellipsis">
           {name}
         </p>
       </div>

@@ -42,14 +42,13 @@ export const faqItems = [
 // ─── Creators list page ───────────────────────────────────────────────────────
 
 export const talents = [
-  { name: 'Ryuumei\nNymphaea' },
-  { name: 'Talent 1' },
-  { name: 'Talent 2' },
-  { name: 'Talent 3' },
-  { name: 'Talent 4' },
-  { name: 'Talent 5' },
-  { name: 'Talent 6' },
-  { name: 'Talent 7' },
+  { id: 1, name: 'Wanaloka' },
+  { id: 5, name: 'Ryuumei Nymphaea' },
+  { id: 6, name: 'Charlie Brown' },
+  { id: 7, name: 'Diana Prince' },
+  { id: 8, name: 'Ethan Hunt' },
+  { id: 9, name: 'Fiona Gallagher' },
+  { id: 10, name: 'George Martin' },
 ];
 
 // ─── Creator detail page ──────────────────────────────────────────────────────
