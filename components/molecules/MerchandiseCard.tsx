@@ -6,13 +6,17 @@ import { FaFireFlameCurved } from 'react-icons/fa6';
 
 interface MerchandiseCardProps {
   id?: string | number;
+  widthMobile?: number;
 }
 
-export const MerchandiseCard = ({ id = '1' }: MerchandiseCardProps) => {
+export const MerchandiseCard = ({
+  id = '1',
+  widthMobile = 44,
+}: MerchandiseCardProps) => {
   return (
     <Link
       href={`/merchandise/${id}`}
-      className="relative shrink-0 w-44 bg-white block border-3 border-brand rounded-2xl hover:scale-105 group transition-all duration-300"
+      className={`relative shrink-0 w-${widthMobile} lg:w-64 bg-white block border-3 border-brand rounded-2xl hover:scale-105 group transition-all duration-300`}
     >
       <div className="relative z-10 overflow-hidden rounded-2xl">
         {/* Product image */}

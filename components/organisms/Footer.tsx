@@ -11,7 +11,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className=" bg-footer p-4 sm:p-8 md:p-16 flex flex-col gap-8">
+    <footer className="relative bg-footer p-4 sm:p-8 md:p-16 flex flex-col gap-8">
       <div className="max-w-7xl mx-auto">
         {/* Top Section */}
         <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-8">

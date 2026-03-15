@@ -53,9 +53,7 @@ export const Navbar = () => {
       <nav
         className={[
           ' z-999999 relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-7xl',
-          pathname.startsWith('/creators') ||
-          pathname.startsWith('/merchandise') ||
-          pathname.startsWith('/creator')
+          pathname.startsWith('/creators') || pathname.startsWith('/creator')
             ? 'bg-white/30 rounded-xl px-2 sm:px-0'
             : 'navbar-css',
         ].join(' ')}

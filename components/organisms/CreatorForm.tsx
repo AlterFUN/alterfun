@@ -155,7 +155,7 @@ export function CreatorForm({ variant = 'dark', onSuccess }: CreatorFormProps) {
     : 'text-black text-sm md:text-base font-medium';
 
   const inputClass = isDark
-    ? 'w-full bg-white p-2 sm:p-3 rounded-md text-black outline-none text-sm sm:text-base focus:ring-2 focus:ring-purple-200 focus:border-purple-500 transition'
+    ? 'w-full bg-white p-2 sm:p-3 rounded-md text-black outline-none text-sm sm:text-base focus:ring-2 focus:ring-purple-200 focus:border-purple-500 transition bg-red-500'
     : 'w-full rounded-xl border border-gray-300 bg-white/70 px-3 sm:px-4 py-2.5 sm:py-3 outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition text-black';
 
   const stepLabels = ['Contact Info', 'Channel', 'Profile'];

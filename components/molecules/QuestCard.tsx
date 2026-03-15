@@ -23,7 +23,7 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
   return (
     <Link
       href={`/quests/${id}`}
-      className="relative block shrink-0 w-52 group border hover:border-2 border-zinc-100 hover:scale-105 hover:border-brand rounded-2xl transition-all duration-300"
+      className="relative block shrink-0 w-55 lg:w-72 group border hover:border-2 border-zinc-100 hover:scale-105 hover:border-brand rounded-2xl transition-all duration-300"
     >
       <div className="relative z-10 w-full overflow-hidden rounded-2xl bg-white ">
         {/* Quest image */}

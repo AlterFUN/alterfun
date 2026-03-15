@@ -1,14 +1,25 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { MerchandiseCard } from '@/components/molecules';
+import { number } from 'yup';
 
-export function MerchandiseSection() {
+type MerchandiseSectionProps = {
+  title: string;
+  description?: string;
+  numberOfItems?: number;
+};
+
+export function MerchandiseSection({
+  title,
+  description,
+  numberOfItems,
+}: MerchandiseSectionProps) {
   return (
     <section className="px-4 sm:px-8 md:px-16 lg:px-20 py-8 sm:py-12 max-w-7xl mx-auto">
       {/* Header */}
       <div className="flex flex-row items-end justify-between w-full mb-2 gap-2 sm:gap-0">
         <h1 className="font-dela-gothic-one text-2xl text-black text-center sm:text-left">
-          Latest Merchandise
+          {title || 'Merchandise'}
         </h1>
         <Link
           href="/merchandise"
@@ -32,10 +43,9 @@ export function MerchandiseSection() {
 
       {/* Merchandise Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-4 gap-4 mt-8">
-        <MerchandiseCard id="1" />
-        <MerchandiseCard id="2" />
-        <MerchandiseCard id="3" />
-        <MerchandiseCard id="4" />
+        {Array.from({ length: numberOfItems || 4 }).map((_, i) => (
+          <MerchandiseCard key={i} />
+        ))}
       </div>
     </section>
   );

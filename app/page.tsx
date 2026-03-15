@@ -125,7 +125,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <MerchandiseSection />
+      <MerchandiseSection title="Merchandise" numberOfItems={4} />
       <FAQSection />
       <JoinAsCreatorSection />
       <Footer />

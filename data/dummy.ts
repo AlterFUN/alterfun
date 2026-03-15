@@ -140,9 +140,9 @@ export const sortOptions = [
 // ─── Merchandise detail page ──────────────────────────────────────────────────
 
 export const productThumbnails = [
-  '/images/example_product.svg',
-  '/images/example_product.svg',
-  '/images/example_product.svg',
+  '/assets/merchandise/hoodie.png',
+  '/assets/merchandise/hoodie.png',
+  '/assets/merchandise/hoodie.png',
 ];
 
 export const productSizes = ['S', 'M', 'L'];
