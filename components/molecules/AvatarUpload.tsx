@@ -2,7 +2,12 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
-export const AvatarUpload = () => {
+interface AvatarUploadProps {
+  variant?: "dark" | "light";
+}
+
+export const AvatarUpload = ({ variant = "dark" }: AvatarUploadProps) => {
+  const isDark = variant === "dark";
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -54,17 +59,25 @@ export const AvatarUpload = () => {
         />
 
         <div className="flex flex-col gap-1">
-          <p className="font-bold text-white text-sm md:text-base">
+          <p
+            className={`font-bold text-sm md:text-base ${isDark ? "text-white" : "text-black"}`}
+          >
             Upload Image
           </p>
 
-          <p className="text-white text-xs sm:text-sm">
+          <p
+            className={`text-xs sm:text-sm ${isDark ? "text-white/70" : "text-muted"}`}
+          >
             Min 400x400px, PNG or JPEG
           </p>
 
           <button
             onClick={handleButtonClick}
-            className="mt-2 cursor-pointer sm:mt-4 bg-white text-muted rounded-md px-3 py-1 font-bold text-sm"
+            className={`mt-2 cursor-pointer sm:mt-4 rounded-md px-3 py-1 font-bold text-sm ${
+              isDark
+                ? "bg-white text-muted"
+                : "bg-gray-100 text-black border border-gray-300"
+            }`}
           >
             Upload
           </button>

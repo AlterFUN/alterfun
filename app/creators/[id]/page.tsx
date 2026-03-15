@@ -102,8 +102,6 @@ export default function CreatorProfile() {
                   height={20}
                   loading="lazy"
                   quality={80}
-                  placeholder="blur"
-                  blurDataURL={shimmerBlur}
                   className="rounded-full border border-white"
                 />
                 <span className="bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
@@ -150,8 +148,6 @@ export default function CreatorProfile() {
                   height={44}
                   loading="lazy"
                   quality={80}
-                  placeholder="blur"
-                  blurDataURL={shimmerBlur}
                   className="object-cover w-full h-full"
                 />
               </div>
@@ -297,8 +293,6 @@ export default function CreatorProfile() {
                         height={16}
                         loading="lazy"
                         quality={80}
-                        placeholder="blur"
-                        blurDataURL={shimmerBlur}
                       />
                       <p className="text-muted text-[9px]">
                         By Ryuumei Nymphaea

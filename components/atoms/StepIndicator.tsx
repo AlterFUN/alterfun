@@ -19,7 +19,7 @@ export function StepIndicator({
           </p>
         </div>
       ) : (
-        <Image src="/images/check_box.svg" alt="Step complete" width={20} height={20} loading="lazy" quality={80} placeholder="blur" blurDataURL={shimmerBlur} />
+        <Image src="/images/check_box.svg" alt="Step complete" width={20} height={20} loading="lazy" quality={80} />
       )}
       <p className="text-[11px] sm:text-[12px] text-black">{label}</p>
     </div>

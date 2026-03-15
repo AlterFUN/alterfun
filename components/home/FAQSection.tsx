@@ -1,7 +1,6 @@
 'use client';
 import Image from 'next/image';
 import { useState } from 'react';
-import { shimmerBlur } from '@/utils/image';
 import { faqItems } from '@/data/dummy';
 
 export function FAQSection() {
@@ -25,8 +24,6 @@ export function FAQSection() {
           height={2}
           loading="lazy"
           quality={80}
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
         />
       </div>
 
@@ -37,7 +34,7 @@ export function FAQSection() {
           return (
             <div
               key={index}
-              className={`w-full transition-all duration-300 rounded-lg ${isOpen ? ' bg-zinc-100' : ' bg-zinc-50/5'}`}
+              className={`w-full group hover:bg-zinc-100 transition-all duration-300 rounded-lg ${isOpen ? ' bg-zinc-100' : ' bg-zinc-50/5'}`}
             >
               {/* Question */}
               <div
@@ -52,8 +49,6 @@ export function FAQSection() {
                   height={24}
                   loading="lazy"
                   quality={80}
-                  placeholder="blur"
-                  blurDataURL={shimmerBlur}
                 />
                 <p
                   className={`font-bold text-sm sm:text-base md:text-lg ${isOpen ? 'text-black' : 'text-brand'}`}
@@ -81,8 +76,6 @@ export function FAQSection() {
                       height={24}
                       loading="lazy"
                       quality={80}
-                      placeholder="blur"
-                      blurDataURL={shimmerBlur}
                     />
                     <p className="text-[14px] sm:text-sm md:text-base text-muted">
                       {faq.answer}

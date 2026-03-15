@@ -51,13 +51,11 @@ export function TalentsSection() {
             <Image
               src="/images/detail_talent.svg"
               alt="details"
-              className="  h-auto"
               width={340}
               height={60}
               loading="lazy"
               quality={80}
-              placeholder="blur"
-              blurDataURL={shimmerBlur}
+              style={{ width: 'auto', height: 'auto' }}
             />
           </Link>
         </div>

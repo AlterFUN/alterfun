@@ -133,8 +133,6 @@ export default function MerchandiseDetail() {
                     height={14}
                     quality={80}
                     loading="lazy"
-                    placeholder="blur"
-                    blurDataURL={shimmerBlur}
                   />
                   <span className="text-info text-xs font-bold">
                     Physical
@@ -149,8 +147,6 @@ export default function MerchandiseDetail() {
                     height={14}
                     quality={80}
                     loading="lazy"
-                    placeholder="blur"
-                    blurDataURL={shimmerBlur}
                   />
                   <span className="text-danger text-xs font-bold">Hot</span>
                 </span>
@@ -163,8 +159,6 @@ export default function MerchandiseDetail() {
                     height={14}
                     quality={80}
                     loading="lazy"
-                    placeholder="blur"
-                    blurDataURL={shimmerBlur}
                   />
                   <span className="text-warning text-xs font-bold">
                     12 Left
@@ -196,8 +190,6 @@ export default function MerchandiseDetail() {
                   height={14}
                   quality={80}
                   loading="lazy"
-                  placeholder="blur"
-                  blurDataURL={shimmerBlur}
                 />
                 <span className="text-danger text-xs font-bold">20%</span>
               </span>

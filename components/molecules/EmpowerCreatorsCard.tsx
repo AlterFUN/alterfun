@@ -19,7 +19,7 @@ export const EmpowerCreatorsCard = ({
       <div className="border border-black w-[40px] h-[40px] rounded-[12px] bg-white flex justify-center items-center">
         <p className="font-bold text-[16px] text-black">{number}</p>
       </div>
-      <Image src="/images/divider.svg" className="w-full" alt="Divider" width={300} height={2} loading="lazy" quality={80} placeholder="blur" blurDataURL={shimmerBlur} />
+      <Image src="/images/divider.svg" className="w-full" alt="Divider" width={300} height={2} loading="lazy" quality={80} />
       <p className={`${textWhite ? "text-white" : "text-black"} font-bold`}>
         {title}
       </p>

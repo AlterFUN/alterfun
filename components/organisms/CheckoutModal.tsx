@@ -162,8 +162,6 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                       height={10}
                       loading="lazy"
                       quality={80}
-                      placeholder="blur"
-                      blurDataURL={shimmerBlur}
                     />
                     <span className="text-danger text-[10px] font-bold">
                       20%

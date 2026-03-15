@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { shimmerBlur } from '@/utils/image';
 import Link from 'next/link';
 import { MerchandiseCard } from '@/components/molecules';
 
@@ -28,8 +27,7 @@ export function MerchandiseSection() {
         height={2}
         loading="lazy"
         quality={80}
-        placeholder="blur"
-        blurDataURL={shimmerBlur}
+        style={{ height: 'auto' }}
       />
 
       {/* Merchandise Grid */}

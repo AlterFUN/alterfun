@@ -141,8 +141,6 @@ export const Footer = () => {
             height={2}
             loading="lazy"
             quality={80}
-            placeholder="blur"
-            blurDataURL={shimmerBlur}
           />
           <div className="flex flex-row justify-between w-full mt-2">
             <p className="text-sm sm:text-base text-white">

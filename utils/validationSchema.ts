@@ -35,11 +35,11 @@ export const registerCreatorSchema = Yup.object({
     .test(
       "fileSize",
       "File too large",
-      (value) => value && value.size <= FILE_SIZE,
+      (value) => !value || value.size <= FILE_SIZE,
     )
     .test(
       "fileFormat",
       "Unsupported Format",
-      (value) => value && SUPPORTED_FORMATS.includes(value.type),
+      (value) => !value || SUPPORTED_FORMATS.includes(value.type),
     ),
 });

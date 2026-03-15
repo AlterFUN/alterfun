@@ -59,8 +59,6 @@ export const Navbar = () => {
           height={24}
           quality={80}
           loading="lazy"
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
         />
         <Image
           src="/images/right-star.svg"
@@ -70,8 +68,6 @@ export const Navbar = () => {
           height={24}
           quality={80}
           loading="lazy"
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
         />
 
         {/* Main Content */}
@@ -125,12 +121,11 @@ export const Navbar = () => {
                 <Image
                   src="/images/login-button.svg"
                   alt="Sign In"
-                  width={100}
-                  height={36}
+                  width={140}
+                  height={44}
                   quality={80}
                   loading="lazy"
-                  placeholder="blur"
-                  blurDataURL={shimmerBlur}
+                  style={{ width: 'auto', height: 'auto' }}
                 />
               </button>
             ) : (
