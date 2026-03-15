@@ -1,4 +1,4 @@
-import { shimmerBlur } from '@/utils/image';
+
 import { Box, CircleIcon, PercentCircleIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -22,15 +22,14 @@ export const MerchandiseCard = ({
         {/* Product image */}
         <div className="relative">
           <Image
-            src="/images/example_product.svg"
+            src="/images/example_product.webp"
             alt="Product"
             width={300}
             height={200}
             className="w-full rounded-2xl group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
+            sizes="(max-width: 1024px) 176px, 256px"
             quality={80}
-            placeholder="blur"
-            blurDataURL={shimmerBlur}
           />
 
           {/* Discount badge — top right on image */}

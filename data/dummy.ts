@@ -140,9 +140,9 @@ export const sortOptions = [
 // ─── Merchandise detail page ──────────────────────────────────────────────────
 
 export const productThumbnails = [
-  '/assets/merchandise/hoodie.png',
-  '/assets/merchandise/hoodie.png',
-  '/assets/merchandise/hoodie.png',
+  '/assets/merchandise/hoodie.webp',
+  '/assets/merchandise/hoodie.webp',
+  '/assets/merchandise/hoodie.webp',
 ];
 
 export const productSizes = ['S', 'M', 'L'];
@@ -153,16 +153,16 @@ export const relatedQuests = [
   {
     title: 'Watch 2 Recent Videos',
     reward: '550K WLM',
-    image: '/images/example_quest.svg',
+    image: '/images/example_quest.webp',
   },
   {
     title: 'Watch 2 Recent Videos',
     reward: '550K WLM',
-    image: '/images/example_quest.svg',
+    image: '/images/example_quest.webp',
   },
   {
     title: 'Watch 2 Recent Videos',
     reward: '550K WLM',
-    image: '/images/example_quest.svg',
+    image: '/images/example_quest.webp',
   },
 ];

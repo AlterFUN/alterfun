@@ -6,7 +6,7 @@ export function HeroSection() {
     <div
       className="bg-cover bg-no-repeat relative"
       style={{
-        backgroundImage: "url('/assets/home/bg_home_mobile.png')",
+        backgroundImage: "url('/assets/home/bg_home_mobile.webp')",
         backgroundPosition: '77% top',
       }}
     >

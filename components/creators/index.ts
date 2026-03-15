@@ -3,3 +3,5 @@ export { default as CreatorFeaturedMerchandiseCard } from './CreatorFeaturedMerc
 export { default as CreatorHeroSection } from './CreatorHeroSection';
 export { default as CreatorScrollableCardsSection } from './CreatorScrollableCardsSection';
 export { default as CreatorVideosSection } from './CreatorVideosSection';
+export { default as CreatorsHeroSection } from './CreatorsHeroSection';
+export { default as TalentCarousel } from './TalentCarousel';

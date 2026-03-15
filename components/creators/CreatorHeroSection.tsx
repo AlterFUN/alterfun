@@ -104,7 +104,7 @@ export default function CreatorHeroSection({
 
         <div className="flex justify-center items-center max-w-4xl mx-auto transition-all duration-300 mt-14">
           <Image
-            src="/images/talent.svg"
+            src="/images/talent.webp"
             alt="Creator Character"
             width={400}
             height={500}
@@ -113,7 +113,8 @@ export default function CreatorHeroSection({
                 ? 'opacity-0 scale-95'
                 : 'opacity-100 scale-100'
             } ${isCharacterEntering ? 'character-enter-right' : ''}`}
-            priority
+            loading="lazy"
+            sizes="(max-width: 640px) 320px, (max-width: 768px) 240px, (max-width: 1024px) 300px, 350px"
             quality={80}
           />
         </div>

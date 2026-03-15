@@ -16,7 +16,7 @@ export default function CreatorProfile() {
     <div
       className="bg-white font-sans w-full relative p-0"
       style={{
-        backgroundImage: 'url(/assets/creators/background_creator.png)',
+        backgroundImage: 'url(/assets/creators/background_creator.webp)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

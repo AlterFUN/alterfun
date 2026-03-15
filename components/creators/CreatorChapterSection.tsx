@@ -36,12 +36,13 @@ export default function CreatorChapterSection() {
         <div className="bg-linear-to-r from-brand-dark to-[#4A1D96] rounded-2xl sm:p-6 flex flex-col md:flex-row gap-6">
           <div className="relative h-84 rounded-2xl ">
             <Image
-              src={'/assets/creators/jirah.jpg'}
+              src={'/assets/creators/jirah.webp'}
               alt="Creator"
               width={800}
               height={500}
               loading="lazy"
               quality={80}
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="rounded-xl h-full object-center object-cover"
             />
             <div className="h-full w-full rounded-xl bg-linear-to-b from-transparent via-black/20 to-black/70 absolute top-0" />

@@ -1,4 +1,4 @@
-import { shimmerBlur } from '@/utils/image';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
@@ -29,15 +29,14 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
         {/* Quest image */}
         <div className="relative">
           <Image
-            src="/images/example_quest.svg"
+            src="/images/example_quest.webp"
             className="w-full group-hover:scale-105 transition-transform duration-300"
             alt="Quest"
             width={300}
             height={200}
             loading="lazy"
+            sizes="(max-width: 1024px) 220px, 288px"
             quality={80}
-            placeholder="blur"
-            blurDataURL={shimmerBlur}
           />
 
           {/* Status badge — top-left on image (when status is provided) */}

@@ -2,7 +2,6 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { DetailTalentCard } from '@/components/molecules';
-import { shimmerBlur } from '@/utils/image';
 import Link from 'next/link';
 
 export function TalentsSection() {
@@ -23,15 +22,14 @@ export function TalentsSection() {
       <div className=" max-w-7xl mx-auto">
         {/* Center character image */}
         <Image
-          src="/images/talent.svg"
+          src="/images/talent.webp"
           alt="talent"
           className="h-200 w-dvh absolute bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
           width={420}
           height={500}
           loading="lazy"
+          sizes="420px"
           quality={80}
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
         />
       </div>
 

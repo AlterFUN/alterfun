@@ -26,7 +26,7 @@ export default function CreatorFeaturedMerchandiseCard({
       </p>
       <div className="flex gap-2">
         <Image
-          src="/images/example_product.svg"
+          src="/images/example_product.webp"
           alt="Product"
           width={60}
           height={60}

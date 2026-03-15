@@ -64,7 +64,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                 <div className="flex gap-3 items-start">
                   <div className="w-16 h-16 rounded-xl overflow-hidden bg-white shrink-0 flex items-center justify-center">
                     <Image
-                      src="/assets/merchandise/hoodie.png"
+                      src="/assets/merchandise/hoodie.webp"
                       alt="Product"
                       width={56}
                       height={56}

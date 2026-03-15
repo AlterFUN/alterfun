@@ -7,12 +7,14 @@ import { AccountProvider } from '@/providers/account-provider';
 const nunitoSans = Nunito_Sans({
   variable: '--font-nunito-sans',
   subsets: ['latin'],
+  display: 'swap',
 });
 
 const delaGothicOne = Dela_Gothic_One({
   variable: '--font-dela-gothic-one',
   subsets: ['latin'],
   weight: '400',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
