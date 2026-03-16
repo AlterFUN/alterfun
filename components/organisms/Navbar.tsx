@@ -49,6 +49,14 @@ export const Navbar = () => {
     }`;
   };
 
+  const mobileNavLinkClass = (href: string) => {
+    const isActive =
+      href === '/' ? pathname === '/' : pathname.startsWith(href);
+    return `font-dela-gothic-one text-xl transition-colors ${
+      isActive ? 'text-brand' : 'text-black'
+    }`;
+  };
+
   return (
     <div className="fixed z-30 w-full flex justify-center top-5 px-2 sm:px-4 ">
       <nav
@@ -171,7 +179,7 @@ export const Navbar = () => {
           <div
             className={`fixed inset-0 z-50 md:hidden flex flex-col transition-all duration-300 ease-in-out ${
               mobileMenuVisible
-                ? 'opacity-100 translate-y-0'
+                ? 'opacity-100 translate-y-0 bg-black/80'
                 : 'opacity-0 -translate-y-4'
             }`}
             style={{
@@ -200,28 +208,28 @@ export const Navbar = () => {
               <Link
                 onClick={closeMobileMenu}
                 href="/"
-                className="font-dela-gothic-one text-xl text-black"
+                className={mobileNavLinkClass('/')}
               >
                 Home
               </Link>
               <Link
                 onClick={closeMobileMenu}
                 href="/creators"
-                className="font-dela-gothic-one text-xl text-black"
+                className={mobileNavLinkClass('/creators')}
               >
                 Creators
               </Link>
               <Link
                 onClick={closeMobileMenu}
                 href="/merchandise"
-                className="font-dela-gothic-one text-xl text-black"
+                className={mobileNavLinkClass('/merchandise')}
               >
                 Merchandise
               </Link>
               <Link
                 onClick={closeMobileMenu}
                 href="/about-us"
-                className="font-dela-gothic-one text-xl text-black"
+                className={mobileNavLinkClass('/about-us')}
               >
                 About Us
               </Link>
@@ -234,19 +242,52 @@ export const Navbar = () => {
               >
                 Join as Creator
               </button>
-              {status === 'authenticated' && (
-                <Link
-                  onClick={closeMobileMenu}
-                  href="/profile"
-                  className="font-dela-gothic-one text-xl text-brand"
-                >
-                  Profile
-                </Link>
+              {status === 'authenticated' ? (
+                <>
+                  <Link
+                    onClick={closeMobileMenu}
+                    href="/profile"
+                    className={[
+                      mobileNavLinkClass('/profile'),
+                      'font-dela-gothic-one',
+                    ].join(' ')}
+                  >
+                    Go to Dashboard
+                  </Link>
+
+                  {/* Disconnect Button */}
+                  <button
+                    onClick={() => {
+                      closeMobileMenu();
+                      logout();
+                    }}
+                  >
+                    <Image
+                      src="/assets/global/button_logout.png"
+                      alt="Logout"
+                      width={320}
+                      height={100}
+                      quality={80}
+                      loading="lazy"
+                    />
+                  </button>
+                </>
+              ) : (
+                <div className="absolute bottom-24 px-6">
+                  <LoginButton
+                    onClick={() => {
+                      closeMobileMenu();
+                      void login();
+                    }}
+                    className="w-full h-12 absolute bottom-0"
+                    label="Sign In"
+                  />
+                </div>
               )}
             </div>
 
             {/* Bottom — Sign In button */}
-            <div className="relative z-10 px-6 pb-8">
+            <div className="hidden lg:block relative z-10 px-6 pb-8">
               {status === 'loading' ? (
                 <div className="flex justify-center">
                   <Spinner />
