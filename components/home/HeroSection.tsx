@@ -8,6 +8,7 @@ export function HeroSection() {
       style={{
         backgroundImage: "url('/assets/home/bg_home_mobile.png')",
         backgroundPosition: '77% top',
+        imageResolution: '300dpi',
       }}
     >
       <div className="h-screen absolute bg-black/10 w-full" />

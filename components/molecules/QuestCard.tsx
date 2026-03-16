@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
 import { ElementFrame } from '@/components/atoms/ElementFrame';
+import { Clock } from 'lucide-react';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
@@ -63,7 +64,7 @@ export const QuestCard = ({
           ) : (
             /* Timer badge — top-left on image */
             <div className="absolute left-6 top-6 flex items-center gap-x-1 rounded-md bg-white py-1 pr-2 pl-1 shadow-sm">
-              <span className="text-[12px] text-timer">⏱</span>
+              <Clock size={14} className="fill-timer text-white" />
               <p className="text-[12px] font-bold text-timer">6D : 23H</p>
             </div>
           )}
@@ -71,13 +72,13 @@ export const QuestCard = ({
           {/* Reward + Continue badges */}
           <div className="flex flex-col md:flex-row gap-1.5 items-start -bottom-2 absolute z-20 px-3 transition-all duration-300">
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
-              <IoCheckmarkCircle className="text-accent shrink-0" size={12} />
+              <IoCheckmarkCircle className="text-accent shrink-0" size={14} />
               <p className="text-[12px] lg:text-[14px] font-bold text-success-dark">
-                50 WLM
+                50 Coin
               </p>
             </div>
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-info-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
-              <IoInformationCircle className="text-info shrink-0" size={12} />
+              <IoInformationCircle className="text-info shrink-0" size={14} />
               <p className="text-[12px] lg:text-[14px] font-bold text-info">
                 Continue
               </p>

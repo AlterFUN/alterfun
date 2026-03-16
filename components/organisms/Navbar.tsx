@@ -139,9 +139,9 @@ export const Navbar = () => {
               />
             ) : (
               <>
-                <Link href="/profile" className={navLinkClass('/profile')}>
+                {/* <Link href="/profile" className={navLinkClass('/profile')}>
                   Profile
-                </Link>
+                </Link> */}
                 <WalletTooltip
                   walletAddress={walletAddress}
                   formattedWallet={formattedWallet}
