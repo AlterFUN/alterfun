@@ -43,6 +43,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
 
       {/* Modal card — ElementFrame provides the decorative border */}
       <ElementFrame
+        withOverlay
         className="z-10 w-full max-w-sm sm:max-w-5xl animate-zoom-in shadow-2xl flex flex-col"
         style={{ maxHeight: '90svh' }}
       >

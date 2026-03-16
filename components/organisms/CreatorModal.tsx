@@ -33,6 +33,7 @@ export const CreatorModal = ({
 
       {/* Modal */}
       <ElementFrame
+        withOverlay
         className="z-10 w-full max-w-xl animate-zoom-in shadow-2xl flex flex-col relative pb-12"
         style={{ maxHeight: '90svh' }}
       >

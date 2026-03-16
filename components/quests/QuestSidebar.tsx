@@ -4,6 +4,7 @@ import { relatedQuests } from '@/data/dummy';
 import { LoginButton } from '@/components/atoms/LoginButton';
 import { Twitter, X } from 'lucide-react';
 import { FaInstagram, FaTwitter, FaXTwitter } from 'react-icons/fa6';
+import { SubmitButton } from '../atoms';
 
 /**
  * Quest detail sidebar with prize information, social sharing,
@@ -90,12 +91,12 @@ export function QuestSidebar({
 
         {/* Participate Button */}
         {submitted ? (
-          <button
+          <SubmitButton
+            onClick={() => {}}
+            label="Submitted"
             disabled
-            className="w-full bg-gray-200 text-gray-400 font-bold text-sm py-3 rounded-full cursor-not-allowed"
-          >
-            Submitted
-          </button>
+            className="w-full h-12"
+          />
         ) : (
           <LoginButton
             onClick={onParticipateClick}

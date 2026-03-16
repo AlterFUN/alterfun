@@ -24,7 +24,7 @@ export default function CreatorProfile() {
 
       <CreatorHeroSection onNextClick={() => setInfoModalOpen(true)} />
 
-      <div className="-mb-8">
+      <div className="-mb-8 -mt-24 lg:mt-0">
         <CreatorChapterSection />
       </div>
 

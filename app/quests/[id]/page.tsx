@@ -7,6 +7,8 @@ import {
   QuestStickyBar,
   SuccessToast,
 } from '@/components/quests';
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 import { useState, useEffect } from 'react';
 
 /**
@@ -37,10 +39,21 @@ export default function QuestDetail() {
       {/* Spacer for fixed navbar */}
       <div className="h-20" />
 
+      {/* Back to Creator Page */}
+      <div className="px-4 py-3 relative md:hidden mt-4 -mb-2">
+        <Link
+          href="/creators/1"
+          className="flex items-center gap-1 text-sm text-brand font-medium"
+        >
+          <ArrowLeft size={16} />
+          Back to Creator Page
+        </Link>
+      </div>
+
       <QuestBanner />
 
       {/* Main Content */}
-      <section className="max-w-7xl mx-auto py-8">
+      <section className="max-w-7xl mx-auto py-8 px-4 lg:px-0">
         <div className="flex flex-col lg:flex-row gap-8 relative ">
           <QuestDetailContent
             bookmarked={bookmarked}

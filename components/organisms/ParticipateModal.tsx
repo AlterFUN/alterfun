@@ -3,7 +3,8 @@ import { useState, useEffect } from 'react';
 import { Upload } from 'lucide-react';
 import { ButtonClose } from '@/components/atoms/ButtonClose';
 import { ElementFrame } from '@/components/atoms/ElementFrame';
-import { LoginButton } from '@/components/atoms/LoginButton';
+import { SubmitButton } from '@/components/atoms/SubmitButton';
+import { LoginButton } from '../atoms';
 
 interface ParticipateModalProps {
   open: boolean;
@@ -62,6 +63,7 @@ export function ParticipateModal({
       {/* Modal */}
       <ElementFrame
         variant="mobile"
+        withOverlay
         className="z-10 w-full max-w-lg shadow-2xl animate-zoom-in flex flex-col"
         style={{ maxHeight: '90svh' }}
       >
@@ -172,7 +174,13 @@ export function ParticipateModal({
         </div>
 
         {/* ── Fixed Bottom Button ── */}
-        <div className="flex-shrink-0 px-6 pb-6 pt-3">
+        <div className="shrink-0 px-6 pb-6 pt-3">
+          {/* <SubmitButton
+            onClick={handleSubmit}
+            label="Submit Now"
+            disabled={!submissionLink.trim() || !email.trim()}
+            className="w-full h-12"
+          /> */}
           <LoginButton
             onClick={handleSubmit}
             label="Submit Now"

@@ -1,6 +1,7 @@
 'use client';
 import { Circle, Clock } from 'lucide-react';
 import Image from 'next/image';
+import { SaveIcon } from '@/components/atoms/SaveIcon';
 
 /**
  * Main quest detail content with title, metadata, status badges,
@@ -73,15 +74,16 @@ export function QuestDetailContent({
         {/* Bookmark */}
         <button
           onClick={onBookmarkToggle}
-          className="shrink-0 w-10 h-10 border border-gray-200 rounded-lg flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer"
+          className="shrink-0 flex items-center justify-center cursor-pointer transition-all duration-300"
+          aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark quest'}
         >
-          <Image
-            src="/assets/global/button_save.svg"
-            alt="Save"
-            width={18}
-            height={18}
-            loading="lazy"
-            className={bookmarked ? 'opacity-100' : 'opacity-70'}
+          <SaveIcon
+            size={44}
+            saved={bookmarked}
+            color={bookmarked ? '#A080FF' : '#C4B5FD'}
+            accentColor={bookmarked ? '#03EC86' : '#A7F3D0'}
+            iconColor="#A080FF"
+            bgColor={bookmarked ? 'white' : '#F5F3FF'}
           />
         </button>
       </div>

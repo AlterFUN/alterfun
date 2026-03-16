@@ -3,6 +3,7 @@ import { Box, CircleIcon, PercentCircleIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaFireFlameCurved } from 'react-icons/fa6';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
 
 interface MerchandiseCardProps {
   id?: string | number;
@@ -14,19 +15,20 @@ export const MerchandiseCard = ({
   widthMobile = 44,
 }: MerchandiseCardProps) => {
   return (
-    <Link
-      href={`/merchandise/${id}`}
-      className={`relative shrink-0 w-${widthMobile} lg:w-auto bg-white block border-3 border-brand rounded-2xl hover:scale-105 group transition-all duration-300`}
+    <ElementFrame
+      variant="mobile"
+      withOverlay
+      className={`relative shrink-0 w-${widthMobile} lg:w-auto group transition-all duration-300 overflow-hidden`}
     >
-      <div className="relative z-10 overflow-hidden rounded-2xl">
+      <Link href={`/merchandise/${id}`} className="block">
         {/* Product image */}
-        <div className="relative">
+        <div className="relative rounded-2xl overflow-hidden">
           <Image
             src="/images/example_product.svg"
             alt="Product"
             width={300}
             height={200}
-            className="w-full rounded-2xl group-hover:scale-105 transition-transform duration-300"
+            className="w-full rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
             quality={80}
             placeholder="blur"
@@ -41,8 +43,8 @@ export const MerchandiseCard = ({
 
           {/* Badges container — bottom left on image */}
           <div className="absolute bottom-2 left-2 flex flex-col items-start gap-y-1">
-            {/* Physical badge — bottom left on image */}
-            <div className=" w-fit bg-info-bg rounded-md py-1 pr-2 pl-1 flex items-center gap-x-1">
+            {/* Physical badge */}
+            <div className="w-fit bg-info-bg rounded-md py-1 pr-2 pl-1 flex items-center gap-x-1">
               <Box className="text-white fill-info" size={16} />
               <p className="text-info text-xs font-bold">Physical</p>
             </div>
@@ -61,9 +63,9 @@ export const MerchandiseCard = ({
           </div>
         </div>
 
-        {/* Detail Price  */}
-        <div className="relative flex flex-col bg-white rounded-b-2xl px-4 py-2">
-          {/* Price row — single line, smaller on mobile */}
+        {/* Detail Price */}
+        <div className="flex flex-col px-4 py-2">
+          {/* Price row */}
           <div className="flex items-center gap-x-1.5 whitespace-nowrap">
             <h1 className="text-success font-bold text-xs md:text-sm">
               550k COIN
@@ -99,7 +101,7 @@ export const MerchandiseCard = ({
             </div>
           </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </ElementFrame>
   );
 };

@@ -35,6 +35,7 @@ export function EditAddressModal({ open, onClose }: EditAddressModalProps) {
       {/* Modal */}
       <ElementFrame
         variant="mobile"
+        withOverlay
         className="z-10 w-full max-w-lg shadow-2xl animate-zoom-in flex flex-col h-auto"
         style={{ maxHeight: '90svh' }}
       >

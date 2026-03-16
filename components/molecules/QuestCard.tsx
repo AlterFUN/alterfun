@@ -2,6 +2,7 @@ import { shimmerBlur } from '@/utils/image';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
@@ -26,24 +27,27 @@ export const QuestCard = ({
   showAvatar = true,
 }: QuestCardProps) => {
   return (
-    <Link
-      href={`/quests/${id}`}
-      className="relative shrink-0 block w-auto group border-2 border-brand rounded-2xl transition-all duration-300"
+    <ElementFrame
+      variant="mobile"
+      withOverlay
+      className="relative shrink-0 block w-auto group"
     >
-      <div className="relative z-10 w-full overflow-hidden rounded-2xl bg-white ">
+      <Link href={`/quests/${id}`} className="block">
         {/* Quest image */}
-        <div className="relative">
-          <Image
-            src="/images/example_quest.svg"
-            className="w-full group-hover:scale-105 transition-transform duration-300"
-            alt="Quest"
-            width={300}
-            height={200}
-            loading="lazy"
-            quality={80}
-            placeholder="blur"
-            blurDataURL={shimmerBlur}
-          />
+        <div className="relative ">
+          <div className="relative overflow-hidden rounded-t-2xl">
+            <Image
+              src="/images/example_quest.svg"
+              className="w-full rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
+              alt="Quest"
+              width={300}
+              height={200}
+              loading="lazy"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
+            />
+          </div>
 
           {/* Status badge — top-left on image (when status is provided) */}
           {status ? (
@@ -64,8 +68,8 @@ export const QuestCard = ({
             </div>
           )}
 
-          {/* Badges */}
-          <div className="flex flex-col md:flex-row gap-1.5 items-start -bottom-2 absolute z-10 px-3 transition-all duration-300">
+          {/* Reward + Continue badges */}
+          <div className="flex flex-col md:flex-row gap-1.5 items-start -bottom-2 absolute z-20 px-3 transition-all duration-300">
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
               <IoCheckmarkCircle className="text-accent shrink-0" size={12} />
               <p className="text-[12px] lg:text-[14px] font-bold text-success-dark">
@@ -81,7 +85,8 @@ export const QuestCard = ({
           </div>
         </div>
 
-        <div className="relative flex flex-col px-4 pt-4 pb-2 bg-white">
+        {/* Card body */}
+        <div className="flex flex-col px-4 pt-4 pb-2">
           {/* Quest Title */}
           <h2 className="text-black text-xs lg:text-lg font-bold">
             Watch 2 Recent Videos
@@ -106,7 +111,7 @@ export const QuestCard = ({
             </div>
           </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </ElementFrame>
   );
 };

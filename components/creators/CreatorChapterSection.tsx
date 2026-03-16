@@ -163,10 +163,10 @@ export default function CreatorChapterSection() {
           <h2 className="font-dela-gothic-one text-xl text-white mb-4">
             Dapatkan merch spesial chapter ini!
           </h2>
-          <div className="relative -mr-4">
+          <div className="relative -mx-4">
             <div
               ref={mobileScrollRef}
-              className="flex overflow-x-auto gap-x-4 py-4"
+              className="flex overflow-x-auto gap-x-4 py-4 pl-4"
             >
               {merchandiseIds.map((id) => (
                 <MerchandiseCard widthMobile={48} key={id} id={id} />
@@ -176,12 +176,12 @@ export default function CreatorChapterSection() {
         </div>
 
         {/* Misi — shared section */}
-        <div className="md:-mt-8 md:bg-black/80 md:mx-8 relative rounded-2xl md:py-8 md:px-8  transition-all duration-300">
+        <div className="md:-mt-8 md:bg-black/80 md:mx-8 relative rounded-2xl md:py-8 md:px-4  transition-all duration-300">
           <h2 className="font-dela-gothic-one text-lg text-white mb-2">Misi</h2>
-          <div className="relative overflow-x-auto transition-all duration-300 -mr-4 md:mx-0 rounded-lg ">
+          <div className="relative overflow-x-auto transition-all duration-300 -mx-4 lg:-mx-8 rounded-lg ">
             <div
               ref={questScrollRef}
-              className="flex overflow-x-auto relative gap-x-4 -mr-80 md:mr-0 md:gap-x-12 py-4 transition-all duration-300"
+              className="flex overflow-x-auto relative gap-x-4 pl-4 lg:pl-0 -mr-80 md:mr-0 md:pr-4 md:gap-x-8 py-4 transition-all duration-300"
             >
               {questIds.map((id) => (
                 // <div key={id} className="flex">
