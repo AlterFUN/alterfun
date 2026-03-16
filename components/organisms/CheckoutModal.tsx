@@ -3,7 +3,9 @@ import Image from 'next/image';
 import { shimmerBlur } from '@/utils/image';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { X } from 'lucide-react';
+import { LoginButton } from '@/components/atoms/LoginButton';
+import { ButtonClose } from '@/components/atoms/ButtonClose';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
 
 interface CheckoutModalProps {
   open: boolean;
@@ -32,25 +34,28 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-999999 flex items-end sm:items-center justify-center px-2 sm:px-4">
+    <div className="fixed inset-0 z-999999 flex items-center justify-center px-2 sm:px-4">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      {/* Modal — constrained height, flex column layout */}
-      <div className="relative z-10 w-full max-w-sm sm:max-w-5xl max-h-[90vh] sm:max-h-[88vh] bg-white rounded-3xl animate-zoom-in shadow-2xl mb-0 sm:mb-0 flex flex-col overflow-hidden">
+      {/* Modal card — ElementFrame provides the decorative border */}
+      <ElementFrame
+        withOverlay
+        className="z-10 w-full max-w-sm sm:max-w-5xl animate-zoom-in shadow-2xl flex flex-col"
+        style={{ maxHeight: '90svh' }}
+      >
         {/* ── Fixed Header ── */}
         <div className="shrink-0">
           <div className="relative flex items-center justify-center px-6 pt-6 pb-4">
             <h2 className="font-bold text-lg text-black">Checkout</h2>
-            <button
+            <ButtonClose
               onClick={onClose}
-              className="absolute right-4 w-8 h-8 bg-brand rounded-lg flex items-center justify-center cursor-pointer hover:bg-brand-hover transition-colors"
-            >
-              <X size={16} className="text-white" />
-            </button>
+              size={44}
+              className="absolute right-8 top-5"
+            />
           </div>
           <div className="h-px bg-gray-200 mx-6" />
         </div>
@@ -92,7 +97,7 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-black font-bold text-[32px] leading-none sm:text-sm">
+                      <span className="text-black font-bold text-lg leading-none">
                         20 COIN
                       </span>
                       <span className="text-muted-light text-xs line-through">
@@ -237,35 +242,26 @@ export function CheckoutModal({ open, onClose }: CheckoutModalProps) {
         </div>
 
         {/* ── Fixed Bottom Button ── */}
-        <div className="shrink-0 px-6 pb-6 pt-3 bg-white">
+        <div className="shrink-0 px-6 pb-6 pt-3 md:flex md:justify-center md:items-center">
           {sufficientBalance ? (
-            <button
+            <LoginButton
               onClick={() => {
                 onClose();
                 router.push('/merchandise/success');
               }}
-              className="w-full flex items-center justify-center cursor-pointer"
-            >
-              <Image
-                src="/assets/merchandise/exchange_now.svg"
-                alt="Exchange Now"
-                width={120}
-                height={48}
-                className="object-cover w-62.5 h-auto sm:w-80 transition-transform duration-300 hover:scale-105"
-                loading="lazy"
-                quality={80}
-              />
-            </button>
+              label="Exchange Now"
+              className="md:w-1/2 h-10 w-full "
+            />
           ) : (
             <button
               disabled
               className="w-full h-12 rounded-full bg-gray-200 text-gray-400 font-bold text-sm cursor-not-allowed"
             >
-              Exchange Now
+              Exchange Nows
             </button>
           )}
         </div>
-      </div>
+      </ElementFrame>
     </div>
   );
 }

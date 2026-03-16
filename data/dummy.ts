@@ -69,44 +69,44 @@ export const creatorMissions = [
 
 export const creatorVideos = [
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
   {
-    title: 'RE BRANDING | RE DEBUT Come and Soci...',
+    title: 'RE BRANDING | RE DEBUT Come ...',
     views: '1.2K views',
-    age: '1 year ago',
+    age: '5 Hours ago',
   },
 ];
 

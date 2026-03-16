@@ -1,2 +1,12 @@
 export { default as ExchangeSuccessHeroSection } from './ExchangeSuccessHeroSection';
 export { default as NewQuestsAvailableSection } from './NewQuestsAvailableSection';
+export { MerchandiseFilterSidebar } from './MerchandiseFilterSidebar';
+export { MerchandiseFilterDrawer } from './MerchandiseFilterDrawer';
+export { MerchandiseSearchBar } from './MerchandiseSearchBar';
+export { MerchandiseSortDropdown } from './MerchandiseSortDropdown';
+export { MerchandiseMobileToolbar } from './MerchandiseMobileToolbar';
+export { ProductImageGallery } from './ProductImageGallery';
+export { ProductInfo } from './ProductInfo';
+export { ProductStickyBar } from './ProductStickyBar';
+export { ShareModal } from './ShareModal';
+export { WaveDivider } from './WaveDivider';

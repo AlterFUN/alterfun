@@ -2,12 +2,14 @@ import { shimmerBlur } from '@/utils/image';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
 interface QuestCardProps {
   id?: string | number;
   status?: QuestStatus;
+  showAvatar?: boolean;
 }
 
 const statusConfig: Record<
@@ -19,26 +21,33 @@ const statusConfig: Record<
   rejected: { label: '● Rejected', bg: 'bg-danger-bg', text: 'text-danger' },
 };
 
-export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
+export const QuestCard = ({
+  id = '1',
+  status,
+  showAvatar = true,
+}: QuestCardProps) => {
   return (
-    <Link
-      href={`/quests/${id}`}
-      className="relative block shrink-0 w-55 lg:w-72 group border hover:border-2 border-zinc-100 hover:scale-105 hover:border-brand rounded-2xl transition-all duration-300"
+    <ElementFrame
+      variant="mobile"
+      withOverlay
+      className="relative shrink-0 block w-auto group"
     >
-      <div className="relative z-10 w-full overflow-hidden rounded-2xl bg-white ">
+      <Link href={`/quests/${id}`} className="block">
         {/* Quest image */}
-        <div className="relative">
-          <Image
-            src="/images/example_quest.svg"
-            className="w-full group-hover:scale-105 transition-transform duration-300"
-            alt="Quest"
-            width={300}
-            height={200}
-            loading="lazy"
-            quality={80}
-            placeholder="blur"
-            blurDataURL={shimmerBlur}
-          />
+        <div className="relative ">
+          <div className="relative overflow-hidden rounded-t-2xl">
+            <Image
+              src="/images/example_quest.svg"
+              className="w-full rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
+              alt="Quest"
+              width={300}
+              height={200}
+              loading="lazy"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={shimmerBlur}
+            />
+          </div>
 
           {/* Status badge — top-left on image (when status is provided) */}
           {status ? (
@@ -59,32 +68,50 @@ export const QuestCard = ({ id = '1', status }: QuestCardProps) => {
             </div>
           )}
 
-          {/* Badges */}
-          <div className="flex flex-col md:flex-row gap-y-1 items-start gap-x-2 -bottom-2 absolute z-10 px-3.5 transition-all duration-300">
-            <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-1 pr-2 pl-1">
-              <IoCheckmarkCircle className="text-accent" size={16} />
-              <p className="text-[12px] font-bold text-success-dark">50 WLM</p>
+          {/* Reward + Continue badges */}
+          <div className="flex flex-col md:flex-row gap-1.5 items-start -bottom-2 absolute z-20 px-3 transition-all duration-300">
+            <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
+              <IoCheckmarkCircle className="text-accent shrink-0" size={12} />
+              <p className="text-[12px] lg:text-[14px] font-bold text-success-dark">
+                50 WLM
+              </p>
             </div>
-            <div className="flex w-fit items-center gap-x-1 rounded-md bg-info-bg py-1 pr-2 pl-1">
-              <IoInformationCircle className="text-info" size={16} />
-              <p className="text-[12px] font-bold text-info">Continue</p>
+            <div className="flex w-fit items-center gap-x-1 rounded-md bg-info-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
+              <IoInformationCircle className="text-info shrink-0" size={12} />
+              <p className="text-[12px] lg:text-[14px] font-bold text-info">
+                Continue
+              </p>
             </div>
           </div>
         </div>
 
-        <div className="relative flex flex-col px-4 pt-4 pb-2 bg-white">
+        {/* Card body */}
+        <div className="flex flex-col px-4 pt-4 pb-2">
           {/* Quest Title */}
-          <h2 className="text-black text-xs md:text-sm font-bold">
+          <h2 className="text-black text-xs lg:text-lg font-bold">
             Watch 2 Recent Videos
           </h2>
 
           {/* Creator Info */}
-          <div className="text-[9px] text-muted">
-            <h4>Ryuumei Nymphaea</h4>
-            <p>Egghead Island</p>
+          <div className="flex gap-x-2 items-center mt-1.5">
+            {showAvatar && (
+              <Image
+                src="/images/example_quest_character.svg"
+                alt="Creator"
+                width={32}
+                height={32}
+                loading="lazy"
+                className="hidden lg:block rounded-full shrink-0"
+                quality={80}
+              />
+            )}
+            <div className="text-[10px] lg:text-base text-muted">
+              <h4>Ryuumei Nymphaea</h4>
+              <p>Egghead Island</p>
+            </div>
           </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </ElementFrame>
   );
 };

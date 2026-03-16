@@ -3,7 +3,6 @@ import {
   CreatorChapterSection,
   CreatorHeroSection,
   CreatorInfoModal,
-  CreatorScrollableCardsSection,
   CreatorVideosSection,
   Footer,
 } from '@/components';
@@ -25,16 +24,9 @@ export default function CreatorProfile() {
 
       <CreatorHeroSection onNextClick={() => setInfoModalOpen(true)} />
 
-      <div className="bg-black/40 h-2 w-full -mt-4" />
-
-      <CreatorChapterSection />
-
-      <CreatorScrollableCardsSection
-        title="Dapatkan merch spesial chapter ini!"
-        type="merchandise"
-      />
-
-      <CreatorScrollableCardsSection title="Misi" type="quest" />
+      <div className="-mb-8 -mt-24 lg:mt-0">
+        <CreatorChapterSection />
+      </div>
 
       <CreatorVideosSection />
 

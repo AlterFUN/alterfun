@@ -1,6 +1,10 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { X, Upload } from 'lucide-react';
+import { Upload } from 'lucide-react';
+import { ButtonClose } from '@/components/atoms/ButtonClose';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
+import { SubmitButton } from '@/components/atoms/SubmitButton';
+import { LoginButton } from '../atoms';
 
 interface ParticipateModalProps {
   open: boolean;
@@ -8,7 +12,11 @@ interface ParticipateModalProps {
   onSubmit: () => void;
 }
 
-export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalProps) {
+export function ParticipateModal({
+  open,
+  onClose,
+  onSubmit,
+}: ParticipateModalProps) {
   const [submissionLink, setSubmissionLink] = useState('');
   const [email, setEmail] = useState('');
   const [catatan, setCatatan] = useState('');
@@ -20,7 +28,9 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
     } else {
       document.body.style.overflow = '';
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [open]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -43,7 +53,7 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[999999] flex items-end sm:items-center justify-center px-2 sm:px-4">
+    <div className="fixed inset-0 z-20 flex items-center justify-center px-2 sm:px-4">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-sm"
@@ -51,81 +61,21 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
       />
 
       {/* Modal */}
-      <div className="relative z-10 w-full max-w-sm max-h-[90vh] sm:max-h-[85vh] bg-white rounded-3xl animate-zoom-in shadow-2xl mb-0 sm:mb-0 flex flex-col overflow-hidden">
-        {/* Decorative purple border corners */}
-        <div className="absolute inset-0 rounded-3xl pointer-events-none z-20">
-          {/* Top-left corner */}
-          <svg
-            className="absolute top-0 left-0 w-12 h-12"
-            viewBox="0 0 48 48"
-            fill="none"
-          >
-            <path
-              d="M2 24 L2 8 Q2 2 8 2 L24 2"
-              stroke="#844DFF"
-              strokeWidth="3"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <circle cx="2" cy="24" r="3" fill="#00E68A" />
-          </svg>
-          {/* Top-right corner */}
-          <svg
-            className="absolute top-0 right-0 w-12 h-12"
-            viewBox="0 0 48 48"
-            fill="none"
-          >
-            <path
-              d="M46 24 L46 8 Q46 2 40 2 L24 2"
-              stroke="#844DFF"
-              strokeWidth="3"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <circle cx="46" cy="24" r="3" fill="#00E68A" />
-          </svg>
-          {/* Bottom-left corner */}
-          <svg
-            className="absolute bottom-0 left-0 w-12 h-12"
-            viewBox="0 0 48 48"
-            fill="none"
-          >
-            <path
-              d="M2 24 L2 40 Q2 46 8 46 L24 46"
-              stroke="#844DFF"
-              strokeWidth="3"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <circle cx="2" cy="24" r="3" fill="#00E68A" />
-          </svg>
-          {/* Bottom-right corner */}
-          <svg
-            className="absolute bottom-0 right-0 w-12 h-12"
-            viewBox="0 0 48 48"
-            fill="none"
-          >
-            <path
-              d="M46 24 L46 40 Q46 46 40 46 L24 46"
-              stroke="#844DFF"
-              strokeWidth="3"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <circle cx="46" cy="24" r="3" fill="#00E68A" />
-          </svg>
-        </div>
-
+      <ElementFrame
+        variant="mobile"
+        withOverlay
+        className="z-10 w-full max-w-lg shadow-2xl animate-zoom-in flex flex-col"
+        style={{ maxHeight: '90svh' }}
+      >
         {/* ── Fixed Header ── */}
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <div className="relative flex items-center justify-center px-6 pt-6 pb-4">
             <h2 className="font-bold text-lg text-black">Participate</h2>
-            <button
+            <ButtonClose
               onClick={onClose}
-              className="absolute right-4 w-8 h-8 bg-brand rounded-lg flex items-center justify-center cursor-pointer hover:bg-brand-hover transition-colors"
-            >
-              <X size={16} className="text-white" />
-            </button>
+              size={44}
+              className="absolute right-8 top-5"
+            />
           </div>
           <div className="h-px bg-gray-200 mx-6" />
         </div>
@@ -164,8 +114,12 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
                     <div className="w-10 h-10 rounded-full bg-info-bg flex items-center justify-center">
                       <Upload size={18} className="text-brand" />
                     </div>
-                    <p className="text-sm text-black font-medium truncate max-w-[200px]">{fileName}</p>
-                    <p className="text-[10px] text-muted-light">Click to change file</p>
+                    <p className="text-sm text-black font-medium truncate max-w-[200px]">
+                      {fileName}
+                    </p>
+                    <p className="text-[10px] text-muted-light">
+                      Click to change file
+                    </p>
                   </div>
                 ) : (
                   <div className="flex flex-col items-center gap-1">
@@ -173,7 +127,8 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
                       <Upload size={18} className="text-brand" />
                     </div>
                     <p className="text-sm text-muted">
-                      Drag & drop or <span className="text-brand font-bold">browse</span>
+                      Drag & drop or{' '}
+                      <span className="text-brand font-bold">browse</span>
                     </p>
                     <p className="text-[10px] text-muted-light">
                       JPEG, PNG, or PDF (up to 10 MB)
@@ -219,32 +174,20 @@ export function ParticipateModal({ open, onClose, onSubmit }: ParticipateModalPr
         </div>
 
         {/* ── Fixed Bottom Button ── */}
-        <div className="flex-shrink-0 px-6 pb-6 pt-3 bg-white">
-          <button
+        <div className="shrink-0 px-6 pb-6 pt-3">
+          {/* <SubmitButton
             onClick={handleSubmit}
-            className="relative w-full h-12 cursor-pointer group overflow-hidden rounded-full"
-          >
-            {/* Green diamonds */}
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
-              ✦
-            </span>
-            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-accent text-lg z-10">
-              ✦
-            </span>
-            {/* Gradient bg */}
-            <div
-              className="absolute inset-0 rounded-full transition-opacity group-hover:opacity-90 pointer-events-none"
-              style={{
-                background:
-                  'linear-gradient(90deg, #2b076e 0%, #844dff 100%)',
-              }}
-            />
-            <span className="relative z-10 text-white font-bold text-sm pointer-events-none">
-              Submit Now
-            </span>
-          </button>
+            label="Submit Now"
+            disabled={!submissionLink.trim() || !email.trim()}
+            className="w-full h-12"
+          /> */}
+          <LoginButton
+            onClick={handleSubmit}
+            label="Submit Now"
+            className="w-full h-12"
+          />
         </div>
-      </div>
+      </ElementFrame>
     </div>
   );
 }

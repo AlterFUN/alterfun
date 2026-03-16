@@ -1,14 +1,40 @@
 'use client';
 
+import {
+  MerchandiseCard,
+  MerchandiseCardHorizontal,
+  QuestCard,
+} from '@/components';
 import { creatorChapters } from '@/data/dummy';
 import { Clock } from 'lucide-react';
-import CreatorFeaturedMerchandiseCard from './CreatorFeaturedMerchandiseCard';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+
+const merchandiseIds = ['1', '2', '3', '4', '5'];
+const questIds = ['1', '2', '3'];
 
 export default function CreatorChapterSection() {
   const [selectedChapter, setSelectedChapter] = useState(0);
+  const [activeDot, setActiveDot] = useState(0);
   const chapters = creatorChapters;
+  const desktopScrollRef = useRef<HTMLDivElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+  const questScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollDesktop = (direction: 'left' | 'right') => {
+    if (!desktopScrollRef.current) return;
+    const cardWidth = desktopScrollRef.current.offsetWidth;
+    desktopScrollRef.current.scrollBy({
+      left: direction === 'left' ? -cardWidth : cardWidth,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleDesktopScroll = () => {
+    if (!desktopScrollRef.current) return;
+    const { scrollLeft, offsetWidth } = desktopScrollRef.current;
+    setActiveDot(Math.round(scrollLeft / offsetWidth));
+  };
 
   return (
     <section className="relative pt-8 pb-8">
@@ -17,6 +43,7 @@ export default function CreatorChapterSection() {
           Creator Chapter
         </h2>
 
+        {/* Chapter tabs */}
         <div className="flex gap-4 mb-6 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
           {chapters.map((chapter, i) => (
             <button
@@ -33,40 +60,134 @@ export default function CreatorChapterSection() {
           ))}
         </div>
 
-        <div className="bg-linear-to-r from-brand-dark to-[#4A1D96] rounded-2xl sm:p-6 flex flex-col md:flex-row gap-6">
-          <div className="relative h-84 rounded-2xl ">
-            <Image
-              src={'/assets/creators/jirah.jpg'}
-              alt="Creator"
-              width={800}
-              height={500}
-              loading="lazy"
-              quality={80}
-              className="rounded-xl h-full object-center object-cover"
-            />
-            <div className="h-full w-full rounded-xl bg-linear-to-b from-transparent via-black/20 to-black/70 absolute top-0" />
-            <div className="absolute top-0 left-0 h-full flex flex-col justify-end p-4">
-              <div className="flex items-center gap-2 mb-2 ">
-                <div className="flex items-center gap-1 bg-danger-bg rounded px-2 py-1">
-                  <Clock className="text-white fill-danger h-3 w-3" />
-                  <span className="text-[10px] font-bold text-danger">
-                    6D : 23H : 30M
-                  </span>
-                </div>
+        {/* Chapter card — full cover image with overlay */}
+        <div
+          className="relative rounded-[40px] overflow-hidden h-96 lg:h-105 flex flex-row justify-between items-center px-8"
+          style={{
+            backgroundImage: 'url(/assets/creators/jirah.jpg)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'top',
+          }}
+        >
+          {/* Gradient overlay */}
+          <div className="absolute inset-0 bg-linear-to-b from-transparent via-black/60 to-black/90" />
+
+          {/* Chapter info — bottom left */}
+          <div className=" relative">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-1 bg-danger-bg rounded px-2 py-1">
+                <Clock className="text-white fill-danger h-3 w-3" />
+                <span className="text-[10px] font-bold text-danger">
+                  6D : 23H : 30M
+                </span>
               </div>
-              <h3 className="font-bold text-white text-lg mt-2">
-                Chapter 0: Kargo Misterius
-              </h3>
-              <p className="text-white/90 text-sm mt-2 leading-relaxed">
-                Kargo misterius mendarat! Wanaloka, hanya sedikit barang
-                berharga dari dunia lain. Cepat, rebut dan tukarkan koinmu
-                sebelum kehabisan!
-              </p>
             </div>
+            <h3 className="font-dela-gothic-one font-bold text-white text-[20px] mt-2">
+              Chapter 0: Kargo Misterius
+            </h3>
+            <p className="text-white/90 text-sm mt-2 leading-relaxed">
+              Kargo misterius mendarat! Wanaloka, hanya sedikit barang berharga
+              dari dunia lain. Cepat, rebut dan tukarkan koinmu sebelum
+              kehabisan!
+            </p>
           </div>
 
-          <div className="md:w-1/2 hidden md:flex justify-center">
-            <CreatorFeaturedMerchandiseCard />
+          {/* Desktop: merchandise carousel — overlay on right side */}
+          <div className="hidden md:flex flex-col bg-black/80 border border-white rounded-2xl p-4 pb-0 h-56 w-120 relative">
+            <p className="font-dela-gothic-one text-xl text-white mb-3">
+              Dapatkan merch spesial chapter ini!
+            </p>
+
+            <div className="relative flex items-center">
+              <button
+                type="button"
+                aria-label="Previous"
+                onClick={() => scrollDesktop('left')}
+                className="absolute -left-2 z-10 cursor-pointer hover:opacity-80 transition-opacity"
+              >
+                <Image
+                  src="/assets/global/button_left_right.svg"
+                  alt="Previous"
+                  width={28}
+                  height={28}
+                />
+              </button>
+
+              <div
+                ref={desktopScrollRef}
+                onScroll={handleDesktopScroll}
+                className="flex overflow-x-auto p-4 gap-x-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] snap-x snap-mandatory"
+              >
+                {merchandiseIds.map((id) => (
+                  <div key={id} className="snap-center shrink-0">
+                    <MerchandiseCardHorizontal
+                      id={id}
+                      key={id}
+                      showAvatar={false}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                aria-label="Next"
+                onClick={() => scrollDesktop('right')}
+                className="absolute -right-2 z-10 cursor-pointer hover:opacity-80 transition-opacity"
+              >
+                <Image
+                  src="/assets/global/button_left_right.svg"
+                  alt="Next"
+                  width={28}
+                  height={28}
+                  className="rotate-180"
+                />
+              </button>
+            </div>
+
+            <div className="flex justify-center gap-x-1.5">
+              {merchandiseIds.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-2 rounded-full transition-all ${
+                    i === activeDot ? 'bg-white w-4' : 'bg-white/40 w-2'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile: merchandise scrollable section below chapter card */}
+        <div className="mt-6 md:hidden">
+          <h2 className="font-dela-gothic-one text-xl text-white mb-4">
+            Dapatkan merch spesial chapter ini!
+          </h2>
+          <div className="relative -mx-4">
+            <div
+              ref={mobileScrollRef}
+              className="flex overflow-x-auto gap-x-4 py-4 pl-4"
+            >
+              {merchandiseIds.map((id) => (
+                <MerchandiseCard widthMobile={48} key={id} id={id} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Misi — shared section */}
+        <div className="md:-mt-8 md:bg-black/80 md:mx-8 relative rounded-2xl md:py-8 md:px-4  transition-all duration-300">
+          <h2 className="font-dela-gothic-one text-lg text-white mb-2">Misi</h2>
+          <div className="relative overflow-x-auto transition-all duration-300 -mx-4 lg:-mx-8 rounded-lg ">
+            <div
+              ref={questScrollRef}
+              className="flex overflow-x-auto relative gap-x-4 pl-4 lg:pl-0 -mr-80 md:mr-0 md:pr-4 md:gap-x-8 py-4 transition-all duration-300"
+            >
+              {questIds.map((id) => (
+                // <div key={id} className="flex">
+                <QuestCard id={id} key={id} showAvatar={false} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

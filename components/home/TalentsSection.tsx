@@ -8,11 +8,7 @@ import Link from 'next/link';
 export function TalentsSection() {
   const [activeId, setActiveId] = useState<string | null>('1');
 
-  const talents = [
-    { id: '1', name: 'Ryuumei Nymphaea' },
-    { id: '2', name: 'John Doe' },
-    { id: '3', name: 'Jane Doe' },
-  ];
+  const talents = [{ id: '1', name: 'Wanaloka' }];
 
   const handleCardClick = (id: string) => {
     setActiveId((prev) => (prev === id ? null : id));
@@ -45,7 +41,7 @@ export function TalentsSection() {
 
           {/* Link to detail image */}
           <Link
-            href="/talent/1"
+            href="/creators/1"
             className="cursor-pointer hover:scale-105 transition-transform duration-300 my-4"
           >
             <Image

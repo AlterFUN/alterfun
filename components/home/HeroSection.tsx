@@ -10,17 +10,21 @@ export function HeroSection() {
         backgroundPosition: '77% top',
       }}
     >
-      <div className="h-screen absolute bg-black/40 w-full" />
-      <section className="relative h-screen w-full flex items-end justify-center max-w-7xl mx-auto">
-        <div className="max-w-xl flex flex-col justify-center items-center mb-24 z-10">
+      <div className="h-screen absolute bg-black/10 w-full" />
+      <section className="relative h-screen flex items-end lg:items-center justify-center lg:justify-start max-w-7xl mx-auto ">
+        <div className="w-full flex flex-col justify-center items-center lg:items-start mb-24 z-10 ">
           <p className="font-bold text-lg text-center text-white">
             Cara baru dukung karakter favoritmu
           </p>
 
-          <p className="font-dela-gothic-one sm:text-3xl lg:text-4xl text-center leading-tight mt-1 text-2xl text-white">
-            Selesaikan misinya,
+          <p className="hidden lg:block font-dela-gothic-one sm:text-3xl lg:text-[32px] text-center lg:text-left leading-tight mt-1 text-2xl text-white ">
+            Selesaikan misinya, Kumpulin
             <br />
-            Kumpulin koinnya, sikat
+            koinnya, sikat Merch-nya!
+          </p>
+
+          <p className="lg:hidden font-dela-gothic-one sm:text-3xl lg:text-[32px] text-center lg:text-left leading-tight mt-1 text-2xl text-white">
+            Selesaikan misinya, Kumpulin koinnya, sikat
             <br />
             Merch-nya!
           </p>
