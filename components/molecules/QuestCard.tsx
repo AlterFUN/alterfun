@@ -65,16 +65,16 @@ export const QuestCard = ({
           )}
 
           {/* Badges */}
-          <div className="flex flex-row gap-x-1.5 items-start -bottom-2 absolute z-10 px-3 transition-all duration-300">
+          <div className="flex flex-col md:flex-row gap-1.5 items-start -bottom-2 absolute z-10 px-3 transition-all duration-300">
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
               <IoCheckmarkCircle className="text-accent shrink-0" size={12} />
-              <p className="text-[10px] lg:text-[12px] font-bold text-success-dark">
+              <p className="text-[12px] lg:text-[14px] font-bold text-success-dark">
                 50 WLM
               </p>
             </div>
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-info-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
               <IoInformationCircle className="text-info shrink-0" size={12} />
-              <p className="text-[10px] lg:text-[12px] font-bold text-info">
+              <p className="text-[12px] lg:text-[14px] font-bold text-info">
                 Continue
               </p>
             </div>
@@ -83,7 +83,7 @@ export const QuestCard = ({
 
         <div className="relative flex flex-col px-4 pt-4 pb-2 bg-white">
           {/* Quest Title */}
-          <h2 className="text-black text-sm lg:text-lg font-bold">
+          <h2 className="text-black text-xs lg:text-lg font-bold">
             Watch 2 Recent Videos
           </h2>
 
