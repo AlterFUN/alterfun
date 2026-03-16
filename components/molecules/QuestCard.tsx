@@ -105,7 +105,7 @@ export const QuestCard = ({
                 quality={80}
               />
             )}
-            <div className="text-[20px] lg:text-[14px] text-muted">
+            <div className="text-[12px] lg:text-[14px] text-muted">
               <h4>Ryuumei Nymphaea</h4>
               <p>Egghead Island</p>
             </div>
