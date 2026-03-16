@@ -13,7 +13,7 @@ export function HowEmpowerSection() {
   return (
     <section
       style={{ backgroundColor: '#140536' }}
-      className="w-full bg-footer-about-us px-4 sm:px-8 md:px-16 py-10 sm:py-16 relative -mt-24"
+      className="w-full bg-footer-about-us px-4 sm:px-8 md:px-16 pt-16 pb-16 sm:pt-20 sm:pb-20 relative"
     >
       {/* Title & Empower Cards */}
       <div className="flex flex-col gap-6 w-full items-center justify-center mx-auto">
@@ -28,23 +28,42 @@ export function HowEmpowerSection() {
         </div>
       </div>
 
-      {/* Background Image */}
-      <div className="relative flex flex-col items-end justify-center mt-[60px]">
-        <Image
-          src="/images/footer_bg.svg"
-          className="absolute top left-0 md:block hidden"
-          alt="Footer Background"
-          width={2000}
-          height={500}
-          loading="lazy"
-          quality={80}
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
-        />
+      {/* Background Image + Creator Card */}
+      <div className="relative mt-16 overflow-hidden rounded-2xl min-h-105 flex flex-col md:flex-row items-center justify-end ">
+        {/* Full-width background image — left to right */}
+        <div className="hidden md:block absolute w-3/4 left-0 h-full ">
+          <Image
+            src="/images/footer_bg.svg"
+            className="object-cover object-right"
+            alt="Footer Background"
+            fill
+            // loading="lazy"
+            quality={80}
+            placeholder="blur"
+            priority
+            blurDataURL={shimmerBlur}
+          />
+          <div className="absolute h-full top-0 w-full bg-black/40 rounded-2xl" />
+        </div>
 
-        {/* Creator Card — uses shared CreatorForm */}
-        <div className=" border border-brand p-4 sm:p-6 md:p-8 rounded-[20px] z-10 flex flex-col gap-4 mx-4 bg-brand-bg/90">
-          <CreatorForm variant="dark" />
+        <div className="h-96 w-full relative md:hidden -mb-32">
+          <Image
+            src="/images/footer_bg.svg"
+            className="object-cover object-right md:hidden w-full h-full rounded-2xl"
+            alt="Footer Background"
+            fill
+            // loading="lazy"
+            quality={80}
+            placeholder="blur"
+            priority
+            blurDataURL={shimmerBlur}
+          />
+          <div className="absolute h-full top-0 w-full bg-black/40 rounded-2xl" />
+        </div>
+
+        {/* Creator Card — overlaid on the right */}
+        <div className="relative z-10 border border-brand p-4 sm:p-6 md:py-8 rounded-[20px] flex flex-col gap-4 mx-4 my-8 bg-brand-bg/90 w-full md:w-auto md:min-w-95 md:max-w-115">
+          <CreatorForm textLeft variant="dark" />
         </div>
       </div>
     </section>

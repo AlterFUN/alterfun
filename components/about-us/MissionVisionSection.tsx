@@ -8,7 +8,7 @@ import { shimmerBlur } from '@/utils/image';
  */
 export function MissionVisionSection() {
   return (
-    <section className="w-full mg:8 lg:mt-12 px-4 pb-8 mb-32 sm:px-8 md:px-12 py-10 flex flex-col justify-center items-center">
+    <section className="w-full lg:mt-12 px-4 pb-16 sm:px-8 md:px-12 py-10 flex flex-col justify-center items-center">
       <div className="flex flex-col justify-center items-center gap-y-6 w-full max-w-4xl px-4 sm:px-8">
         {/* Icon/Image */}
         <Image

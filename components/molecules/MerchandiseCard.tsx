@@ -63,29 +63,39 @@ export const MerchandiseCard = ({
 
         {/* Detail Price  */}
         <div className="relative flex flex-col bg-white rounded-b-2xl px-4 py-2">
-          {/* Price row */}
-          <div className="flex items-center gap-x-2 text-sm md:text-base">
-            <h1 className="text-success font-bold">550k COIN</h1>
-            <h2 className="text-muted-light text-xs line-through">700k COIN</h2>
+          {/* Price row — single line, smaller on mobile */}
+          <div className="flex items-center gap-x-1.5 whitespace-nowrap">
+            <h1 className="text-success font-bold text-xs md:text-sm">
+              550k COIN
+            </h1>
+            <h2 className="text-muted-light text-[10px] md:text-xs line-through">
+              700k COIN
+            </h2>
           </div>
 
           {/* Name */}
-          <p className="text-black font-bold text-sm">Merchandise Name</p>
+          <p className="text-black font-bold text-xs md:text-sm truncate lg:whitespace-normal">
+            Merchandise Name
+          </p>
 
           {/* Creator info */}
           <div className="flex gap-x-2 items-center mt-1.5">
-            {/* <Image
+            <Image
               src="/images/example_quest_character.svg"
               alt="Creator"
               width={32}
               height={32}
               loading="lazy"
-              className="hidden md:block"
+              className="hidden lg:block rounded-full"
               quality={80}
-            /> */}
-            <div>
-              <h4 className="text-xs text-muted">Ryuumei Nymphaea</h4>
-              <p className="text-xs text-muted/70">Chapter Egghead Island</p>
+            />
+            <div className="min-w-0">
+              <h4 className="text-[10px] md:text-xs text-muted truncate lg:whitespace-normal">
+                Ryuumei Nymphaea
+              </h4>
+              <p className="text-[10px] md:text-xs text-muted/70 truncate lg:whitespace-normal">
+                Chapter Egghead Island
+              </p>
             </div>
           </div>
         </div>

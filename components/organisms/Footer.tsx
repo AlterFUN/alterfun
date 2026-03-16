@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { shimmerBlur } from '@/utils/image';
 import { FaInstagram, FaXTwitter } from 'react-icons/fa6';
-import { IoArrowUp } from 'react-icons/io5';
 
 export const Footer = () => {
   const scrollToTop = () => {
@@ -89,8 +88,8 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Social Icons + Scroll to Top — Mobile */}
-        <div className="flex items-center justify-between sm:hidden">
+        {/* Social Icons + Scroll to Top */}
+        <div className="flex items-center justify-between mt-8">
           <div className="flex items-center gap-3">
             {/* X (Twitter) icon */}
             <button
@@ -114,9 +113,15 @@ export const Footer = () => {
             type="button"
             aria-label="Scroll to top"
             onClick={scrollToTop}
-            className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center cursor-pointer hover:bg-white/10 transition-colors"
+            className="cursor-pointer hover:opacity-80 transition-opacity"
           >
-            <IoArrowUp className="text-white text-lg" />
+            <Image
+              src="/assets/home/button_up.png"
+              alt="Scroll to top"
+              width={40}
+              height={40}
+              style={{ width: '40px', height: 'auto' }}
+            />
           </button>
         </div>
 

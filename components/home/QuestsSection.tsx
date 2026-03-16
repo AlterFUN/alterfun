@@ -4,11 +4,11 @@ import { QuestCard } from '@/components/molecules';
 export function QuestsSection() {
   return (
     <section className="max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 px-4 py-8 md:py-12 lg:py-16">
-      <h1 className="font-dela-gothic-one text-2xl sm:text-[18px] md:text-[20px] text-black text-center">
+      <h1 className="font-dela-gothic-one text-2xl md:text-3xl lg:text-4xl text-black text-center">
         Misi Terbaru
       </h1>
 
-      <h4 className="text-muted text-base md:text-lg text-center max-w-125">
+      <h4 className="text-muted text-sm md:text-base lg:text-lg text-center max-w-125">
         Selesaikan misi dan dapatkan koin Creator
       </h4>
       <Image

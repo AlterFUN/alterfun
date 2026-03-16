@@ -10,11 +10,21 @@ import { useEffect, useRef, useState } from 'react';
  * creator with enter/exit animations.
  */
 export function CreatorShowcaseSection() {
-  const [selectedTalent, setSelectedTalent] = useState(2);
+  const [selectedTalent, setSelectedTalent] = useState(1);
   const [isCharacterLeaving, setIsCharacterLeaving] = useState(false);
   const [isCharacterEntering, setIsCharacterEntering] = useState(false);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const enterTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const scrollCarousel = (direction: 'left' | 'right') => {
+    if (!carouselRef.current) return;
+    const amount = 240;
+    carouselRef.current.scrollBy({
+      left: direction === 'left' ? -amount : amount,
+      behavior: 'smooth',
+    });
+  };
 
   const dataDummy = [
     { id: 1, name: 'Wanaloka' },
@@ -72,8 +82,8 @@ export function CreatorShowcaseSection() {
         <div className="flex flex-1 items-end px-4 sm:px-8 md:items-center md:px-12 z-10">
           <div className="max-w-md flex flex-col gap-3 items-center md:items-start text-center md:text-left w-full">
             <h1 className="font-dela-gothic-one text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-lg">
-              {dataDummy.find((talent) => talent.id === selectedTalent)
-                ?.name || 'Choose Talent'}
+              {dataDummy.find((talent) => talent.id === selectedTalent)?.name ||
+                'Choose Talent'}
             </h1>
             <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed drop-shadow-md">
               IP berbasis Role-Playing Game pertama di Indonesia. Ada
@@ -118,16 +128,53 @@ export function CreatorShowcaseSection() {
       </div>
 
       {/* Talent Carousel — at the very bottom */}
-      <div className="relative w-full bg-black/40 mt-4 pb-12">
-        <div className="flex items-center justify-center gap-x-2 overflow-x-scroll overflow-hidden scroll-smooth pl-96 md:pl-0">
-          {dataDummy.map((talent) => (
-            <DetailTalentCard
-              key={talent.id}
-              isActive={selectedTalent === talent.id}
-              onClick={() => handleTalentClick(talent.id)}
-              name={talent.name}
+      <div className="w-full bg-black/40 mt-4 pb-12">
+        <div className="max-w-4xl mx-auto flex items-center gap-x-2 px-2">
+          {/* Left button */}
+          <button
+            type="button"
+            aria-label="Scroll left"
+            onClick={() => scrollCarousel('left')}
+            className="shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+          >
+            <Image
+              src="/assets/global/button_left_right.svg"
+              alt="Previous"
+              width={37}
+              height={32}
             />
-          ))}
+          </button>
+
+          {/* Scrollable cards */}
+          <div
+            ref={carouselRef}
+            className="flex-1 flex items-center justify-start lg:justify-center gap-x-2 overflow-x-auto scroll-smooth py-6 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
+          >
+            {dataDummy.map((talent) => (
+              <DetailTalentCard
+                key={talent.id}
+                isActive={selectedTalent === talent.id}
+                onClick={() => handleTalentClick(talent.id)}
+                name={talent.name}
+              />
+            ))}
+          </div>
+
+          {/* Right button */}
+          <button
+            type="button"
+            aria-label="Scroll right"
+            onClick={() => scrollCarousel('right')}
+            className="shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+          >
+            <Image
+              src="/assets/global/button_left_right.svg"
+              alt="Next"
+              width={37}
+              height={32}
+              style={{ transform: 'rotate(180deg)' }}
+            />
+          </button>
         </div>
       </div>
     </section>

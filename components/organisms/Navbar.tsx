@@ -11,6 +11,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { LoginButtonWhite } from '../atoms/LoginButtonWhite';
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -49,10 +50,10 @@ export const Navbar = () => {
   };
 
   return (
-    <div className="fixed z-99999 w-full flex justify-center top-5 px-2 sm:px-4">
+    <div className="fixed z-30 w-full flex justify-center top-5 px-2 sm:px-4">
       <nav
         className={[
-          ' z-999999 relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-7xl',
+          ' z-30 relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-7xl',
           pathname.startsWith('/creators') || pathname.startsWith('/creator')
             ? 'bg-white/30 rounded-xl px-2 sm:px-0'
             : 'navbar-css',
@@ -81,9 +82,9 @@ export const Navbar = () => {
 
         {/* Main Content */}
         <div
-          className={[
-            'flex justify-between items-center w-full z-999999 ',
-          ].join(' ')}
+          className={['flex justify-between items-center w-full z-30 '].join(
+            ' ',
+          )}
         >
           {/* Logo */}
           <Link href="/">
@@ -130,17 +131,12 @@ export const Navbar = () => {
                 <Spinner />
               </div>
             ) : status === 'unauthenticated' ? (
-              <button onClick={() => void login()} className="cursor-pointer">
-                <Image
-                  src="/images/login-button.svg"
-                  alt="Sign In"
-                  width={140}
-                  height={44}
-                  quality={80}
-                  loading="lazy"
-                  style={{ width: 'auto', height: 'auto' }}
-                />
-              </button>
+              <LoginButtonWhite
+                onClick={() => {
+                  void login();
+                }}
+                label="Sign In"
+              />
             ) : (
               <>
                 <Link href="/profile" className={navLinkClass('/profile')}>

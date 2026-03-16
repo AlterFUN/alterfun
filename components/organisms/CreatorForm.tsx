@@ -11,9 +11,14 @@ import { LabeledTextInput } from '@/components/atoms';
 type CreatorFormProps = {
   variant?: 'dark' | 'light';
   onSuccess?: () => void;
+  textLeft?: boolean;
 };
 
-export function CreatorForm({ variant = 'dark', onSuccess }: CreatorFormProps) {
+export function CreatorForm({
+  variant = 'dark',
+  onSuccess,
+  textLeft = false,
+}: CreatorFormProps) {
   const isDark = variant === 'dark';
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -164,12 +169,12 @@ export function CreatorForm({ variant = 'dark', onSuccess }: CreatorFormProps) {
     <>
       {/* Header */}
       <h2
-        className={`font-dela-gothic-one text-[18px] sm:text-xl md:text-2xl text-center ${isDark ? 'text-white' : 'text-black'}`}
+        className={`font-dela-gothic-one text-[18px] sm:text-xl md:text-2xl ${textLeft ? 'text-left' : 'text-center'} ${isDark ? 'text-white' : 'text-black'}`}
       >
         Gabung Sebagai Creator
       </h2>
       <p
-        className={`text-[13px] sm:text-[14px] text-center mt-1 ${isDark ? 'text-white/70' : 'text-muted mb-2'}`}
+        className={`text-[13px] sm:text-[14px] ${textLeft ? 'text-left' : 'text-center'} md:mt-1 ${isDark ? 'text-white/70' : 'text-muted mb-2'}`}
       >
         Dapatkan dukungan modal, produksi merchandise, dan jaringan industri.
       </p>
@@ -188,7 +193,7 @@ export function CreatorForm({ variant = 'dark', onSuccess }: CreatorFormProps) {
 
       {/* Steps */}
       <div
-        className={`flex items-center gap-4 sm:gap-2 mt-8 w-full ${!isDark ? 'justify-center' : ''}`}
+        className={`flex items-center gap-4 sm:gap-2 w-full ${!isDark ? 'justify-center' : ''}`}
       >
         {[1, 2, 3].map((step) => (
           <div
