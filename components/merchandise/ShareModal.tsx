@@ -1,5 +1,5 @@
 'use client';
-import { X } from 'lucide-react';
+import { ButtonClose } from '@/components/atoms/ButtonClose';
 import { FaInstagram } from 'react-icons/fa6';
 
 /**
@@ -27,14 +27,7 @@ export function ShareModal({ open, onClose }: ShareModalProps) {
       <div className="absolute inset-x-3 bottom-8 bg-white rounded-3xl border-4 border-brand overflow-hidden">
         <div className="relative px-5 pt-4 pb-3 border-b border-gray-200">
           <h3 className="text-center text-black font-bold">Share</h3>
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-brand text-white flex items-center justify-center cursor-pointer"
-            aria-label="Close share modal"
-          >
-            <X size={14} />
-          </button>
+          <ButtonClose onClick={onClose} size={28} className="absolute right-4 top-1/2 -translate-y-1/2" />
         </div>
 
         <div className="p-4 space-y-2">

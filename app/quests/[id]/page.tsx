@@ -40,8 +40,8 @@ export default function QuestDetail() {
       <QuestBanner />
 
       {/* Main Content */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-8 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+      <section className="max-w-7xl mx-auto py-8">
+        <div className="flex flex-col lg:flex-row gap-8 relative ">
           <QuestDetailContent
             bookmarked={bookmarked}
             onBookmarkToggle={() => setBookmarked(!bookmarked)}

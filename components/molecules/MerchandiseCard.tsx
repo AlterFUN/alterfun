@@ -16,7 +16,7 @@ export const MerchandiseCard = ({
   return (
     <Link
       href={`/merchandise/${id}`}
-      className={`relative shrink-0 w-${widthMobile} lg:w-64 bg-white block border-3 border-brand rounded-2xl hover:scale-105 group transition-all duration-300`}
+      className={`relative shrink-0 w-${widthMobile} lg:w-auto bg-white block border-3 border-brand rounded-2xl hover:scale-105 group transition-all duration-300`}
     >
       <div className="relative z-10 overflow-hidden rounded-2xl">
         {/* Product image */}

@@ -1,5 +1,7 @@
 'use client';
 
+import { LoginButton } from '@/components/atoms/LoginButton';
+
 /**
  * Mobile-only sticky bottom bar with bookmark and participate actions.
  * Fixed to the bottom of the viewport on screens smaller than lg.
@@ -21,10 +23,10 @@ export function QuestStickyBar({
   return (
     <>
       {/* Mobile Sticky Bottom Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-gray-200 px-4 py-3 flex items-center gap-3">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-20 bg-white border-t border-gray-200 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center gap-3 after:content-[''] after:absolute after:bottom-[-60px] after:left-0 after:right-0 after:h-[60px] after:bg-white">
         <button
           onClick={onBookmarkToggle}
-          className="flex-shrink-0 w-12 h-12 border border-gray-200 rounded-xl flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer"
+          className="shrink-0 w-12 h-12 border border-gray-200 rounded-xl flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer"
         >
           <svg
             width="20"
@@ -40,22 +42,21 @@ export function QuestStickyBar({
         {submitted ? (
           <button
             disabled
-            className="flex-1 h-12 bg-gray-200 text-gray-400 font-bold text-sm rounded-full cursor-not-allowed"
+            className="flex-1 h-10 bg-gray-200 text-gray-400 font-bold text-sm rounded-full cursor-not-allowed"
           >
             Submitted
           </button>
         ) : (
-          <button
+          <LoginButton
             onClick={onParticipateClick}
-            className="flex-1 h-12 bg-brand text-white font-bold text-sm rounded-full hover:bg-brand-hover transition-colors cursor-pointer"
-          >
-            Participate
-          </button>
+            label="Participate"
+            className="flex-1 h-10"
+          />
         )}
       </div>
 
-      {/* Bottom spacer for mobile sticky bar */}
-      <div className="lg:hidden h-20" />
+      {/* Bottom spacer — accounts for bar height + safe area inset */}
+      <div className="lg:hidden h-24" />
     </>
   );
 }

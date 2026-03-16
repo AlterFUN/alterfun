@@ -28,7 +28,7 @@ export const QuestCard = ({
   return (
     <Link
       href={`/quests/${id}`}
-      className="relative block w-full  lg:w-72 group border-2 border-brand rounded-2xl transition-all duration-300"
+      className="relative shrink-0 block w-auto group border-2 border-brand rounded-2xl transition-all duration-300"
     >
       <div className="relative z-10 w-full overflow-hidden rounded-2xl bg-white ">
         {/* Quest image */}

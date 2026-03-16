@@ -72,10 +72,7 @@ export default function Merchandise() {
         {/* Main Content Area */}
         <div className="flex-1 min-w-0">
           {/* Search */}
-          <MerchandiseSearchBar
-            value={searchQuery}
-            onChange={setSearchQuery}
-          />
+          <MerchandiseSearchBar value={searchQuery} onChange={setSearchQuery} />
 
           {/* Mobile: Inline filter pills + sort icon */}
           <MerchandiseMobileToolbar
@@ -97,7 +94,7 @@ export default function Merchandise() {
           />
 
           {/* Product Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
             {Array.from({ length: 9 }).map((_, i) => (
               <MerchandiseCard key={i} id={i + 1} />
             ))}

@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { shimmerBlur, darkBlur } from '@/utils/image';
+import { WishlistButton } from '@/components/atoms/WishlistButton';
 
 /**
  * Product image gallery with animated thumbnail selection and wishlist button.
@@ -73,21 +74,12 @@ export function ProductImageGallery({ thumbnails }: ProductImageGalleryProps) {
             placeholder="blur"
             blurDataURL={shimmerBlur}
             className={`object-contain w-full h-full drop-shadow-2xl transition-all duration-200 ease-out ${
-              isImageLeaving
-                ? 'opacity-0 scale-95'
-                : 'opacity-100 scale-100'
+              isImageLeaving ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
             } ${isImageEntering ? 'character-enter-right' : ''}`}
           />
         </div>
         {/* 3D icon love */}
-        <button className="absolute top-4 right-4 z-20 hover:scale-105 transition-all duration-300 cursor-pointer">
-          <Image
-            src="/assets/global/button_love.svg"
-            alt="Wishlist"
-            width={55}
-            height={55}
-          />
-        </button>
+        <WishlistButton size={55} className="absolute top-4 right-4 z-20" />
       </div>
 
       {/* Thumbnails */}

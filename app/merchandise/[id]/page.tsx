@@ -38,7 +38,7 @@ export default function MerchandiseDetail() {
       <div className="h-20" />
 
       {/* Back to Creator Page */}
-      <div className="px-4 sm:px-8 py-3">
+      <div className="px-4 py-3 relative md:hidden">
         <Link
           href="/creators/1"
           className="flex items-center gap-1 text-sm text-white hover:text-brand transition-colors font-medium"
@@ -60,7 +60,7 @@ export default function MerchandiseDetail() {
       </div>
 
       {/* Product Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-0 py-4 sm:py-8 mt-12">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
           <ProductImageGallery thumbnails={thumbnails} />
           <ProductInfo

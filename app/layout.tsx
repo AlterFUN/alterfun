@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Nunito_Sans, Dela_Gothic_One } from 'next/font/google';
 import './globals.css';
 import { MainLayout } from '@/components/templates/MainLayout';
@@ -14,6 +14,12 @@ const delaGothicOne = Dela_Gothic_One({
   subsets: ['latin'],
   weight: '400',
 });
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: 'AlterFUN',

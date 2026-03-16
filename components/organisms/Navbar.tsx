@@ -6,7 +6,7 @@ import { CreatorModal } from '@/components/organisms/CreatorModal';
 import { useAccount } from '@/hooks';
 import { shimmerBlur } from '@/utils/image';
 import { shortenAddress } from '@/utils/utils';
-import { X } from 'lucide-react';
+import { ButtonClose } from '@/components/atoms/ButtonClose';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -50,7 +50,7 @@ export const Navbar = () => {
   };
 
   return (
-    <div className="fixed z-30 w-full flex justify-center top-5 px-2 sm:px-4">
+    <div className="fixed z-30 w-full flex justify-center top-5 px-2 sm:px-4 ">
       <nav
         className={[
           ' z-30 relative py-4 px-4 sm:px-6 rounded-2xl flex items-center w-full max-w-7xl',
@@ -169,23 +169,17 @@ export const Navbar = () => {
         {/* Mobile Menu — Full-screen overlay with decorative border */}
         {mobileMenuOpen && (
           <div
-            className={`fixed inset-0 z-999999 md:hidden   transition-all duration-300 ease-in-out ${
+            className={`fixed inset-0 z-50 md:hidden flex flex-col transition-all duration-300 ease-in-out ${
               mobileMenuVisible
-                ? 'opacity-100 translate-y-0 '
+                ? 'opacity-100 translate-y-0'
                 : 'opacity-0 -translate-y-4'
             }`}
+            style={{
+              backgroundImage: 'url(/assets/global/element.svg)',
+              backgroundSize: '100%',
+              backgroundRepeat: 'no-repeat',
+            }}
           >
-            <Image
-              src="/assets/global/element.svg"
-              alt=""
-              fill
-              className="object-cover pointer-events-none border-y-6 border-x-5 border-brand-light rounded-4xl bg-white"
-              quality={80}
-              loading="lazy"
-              placeholder="blur"
-              blurDataURL={shimmerBlur}
-            />
-
             {/* Header — Logo + Close */}
             <div className="relative z-10 flex items-center justify-between px-6 pt-6">
               <Image
@@ -198,12 +192,7 @@ export const Navbar = () => {
                 placeholder="blur"
                 blurDataURL={shimmerBlur}
               />
-              <button
-                onClick={closeMobileMenu}
-                className="w-10 h-10 rounded-full bg-brand flex items-center justify-center cursor-pointer"
-              >
-                <X size={20} className="text-white" />
-              </button>
+              <ButtonClose onClick={closeMobileMenu} size={40} />
             </div>
 
             {/* Menu items — centered */}
