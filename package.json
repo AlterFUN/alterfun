@@ -16,8 +16,10 @@
     "@solana-program/memo": "^0.11.0",
     "@solana-program/system": "^0.12.0",
     "@solana-program/token": "^0.11.0",
-    "@solana/kit": "^6.1.0",
-    "@solana/web3.js": "^1.98.4",
+    "@solana/kit": "6.1.0",
+    "@solana/web3.js": "2.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@solana/sysvars": "^6.5.0",
     "@strapi/client": "^1.6.1",
     "axios": "^1.13.5",
     "class-variance-authority": "^0.7.1",
@@ -46,5 +48,9 @@
     "tailwindcss": "^4",
     "typescript": "^5"
   },
-  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+  "resolutions": {
+    "@solana/codecs-data-structures": "2.0.0",
+    "@solana/transaction-messages": "2.0.0",
+    "@solana/codecs-core": "2.0.0"
+  }
 }
