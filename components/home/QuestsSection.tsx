@@ -1,7 +1,12 @@
 import Image from 'next/image';
 import { QuestCard } from '@/components/molecules';
+import type { Quest } from '@/types/strapi';
 
-export function QuestsSection() {
+interface QuestsSectionProps {
+  quests?: Quest[];
+}
+
+export function QuestsSection({ quests = [] }: QuestsSectionProps) {
   return (
     <section className="max-w-7xl mx-auto flex flex-col items-center justify-center gap-4 px-4 py-8 md:py-12 lg:py-16">
       <h1 className="font-dela-gothic-one text-2xl md:text-3xl lg:text-4xl text-black text-center">
@@ -23,10 +28,13 @@ export function QuestsSection() {
       />
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-4 w-full max-w-300">
-        <QuestCard id="1" />
-        <QuestCard id="2" />
-        <QuestCard id="3" />
-        <QuestCard id="4" />
+        {quests.length > 0
+          ? quests.map((quest) => (
+              <QuestCard key={quest.documentId} quest={quest} />
+            ))
+          : Array.from({ length: 4 }).map((_, i) => (
+              <QuestCard key={i} />
+            ))}
       </div>
     </section>
   );

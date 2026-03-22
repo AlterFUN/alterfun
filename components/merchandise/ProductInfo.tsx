@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Box, CircleIcon, Minus, PercentCircleIcon, Plus } from 'lucide-react';
 import { Share2 } from 'lucide-react';
 import { FaFireFlameCurved, FaInstagram, FaXTwitter } from 'react-icons/fa6';
+import type { Merchandise } from '@/types/strapi';
 
 /**
  * Product information panel with badges, pricing, quantity controls,
@@ -14,12 +15,32 @@ import { FaFireFlameCurved, FaInstagram, FaXTwitter } from 'react-icons/fa6';
  */
 
 interface ProductInfoProps {
+  merchandise?: Merchandise;
   onExchangeClick: () => void;
   onShareClick: () => void;
 }
 
-export function ProductInfo({ onExchangeClick, onShareClick }: ProductInfoProps) {
+export function ProductInfo({
+  merchandise,
+  onExchangeClick,
+  onShareClick,
+}: ProductInfoProps) {
   const [quantity, setQuantity] = useState(1);
+
+  // Use merchandise data if provided, otherwise fall back to defaults
+  const title = merchandise?.title || 'Jacket Exclusive';
+  const price = merchandise?.price || 20;
+  const originalPrice = merchandise?.original_price || 26;
+  const discount = merchandise?.discount || 20;
+  const stock = merchandise?.stock || 12;
+  const type = merchandise?.type || 'physical';
+  const isHot = merchandise?.is_hot || false;
+  const creatorName = merchandise?.creator?.name || 'Ryuu Nagato';
+  const creatorDocumentId = merchandise?.creator?.documentId || '1';
+  const chapterTitle = merchandise?.chapter?.title || 'Egghead Island';
+  const description =
+    merchandise?.description ||
+    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and sc...";
 
   return (
     <div className="w-full lg:w-1/2 relative">
@@ -27,22 +48,28 @@ export function ProductInfo({ onExchangeClick, onShareClick }: ProductInfoProps)
       <div className="flex items-center justify-between mb-3">
         <div className="flex flex-wrap items-center gap-2">
           {/* Hot badge */}
-          <span className="bg-danger-bg py-1 px-3 rounded-full flex items-center gap-1">
-            <FaFireFlameCurved
-              size={14}
-              className="text-white fill-danger"
-            />
-            <span className="text-danger text-xs font-bold">Hot</span>
-          </span>
+          {isHot && (
+            <span className="bg-danger-bg py-1 px-3 rounded-full flex items-center gap-1">
+              <FaFireFlameCurved
+                size={14}
+                className="text-white fill-danger"
+              />
+              <span className="text-danger text-xs font-bold">Hot</span>
+            </span>
+          )}
           {/* Stock badge */}
-          <span className="bg-warning-bg py-1 px-3 rounded-full flex items-center gap-1">
-            <CircleIcon className="text-warning fill-warning" size={12} />
-            <p className="text-warning text-xs font-bold">12 Left</p>
-          </span>
-          {/* Physical badge */}
+          {stock && stock > 0 && (
+            <span className="bg-warning-bg py-1 px-3 rounded-full flex items-center gap-1">
+              <CircleIcon className="text-warning fill-warning" size={12} />
+              <p className="text-warning text-xs font-bold">{stock} Left</p>
+            </span>
+          )}
+          {/* Type badge */}
           <span className="bg-info-bg py-1 px-3 rounded-full flex items-center gap-1">
             <Box size={14} className="text-white fill-info" />
-            <span className="text-info text-xs font-bold">Physical</span>
+            <span className="text-info text-xs font-bold">
+              {type === 'physical' ? 'Physical' : 'Digital'}
+            </span>
           </span>
         </div>
         <button
@@ -57,42 +84,45 @@ export function ProductInfo({ onExchangeClick, onShareClick }: ProductInfoProps)
 
       {/* Title */}
       <h1 className="font-dela-gothic-one text-2xl sm:text-3xl text-white mb-2">
-        Jacket Exclusive
+        {title}
       </h1>
 
       {/* Price */}
       <div className="flex items-center gap-3 mb-3">
-        <span className="font-bold text-xl text-white">20 COIN</span>
-        <span className="text-muted-light text-sm line-through">
-          26 Coin
-        </span>
-        <span className="bg-danger-bg rounded-full py-1 px-2 flex items-center gap-1">
-          <PercentCircleIcon
-            className="text-white fill-danger"
-            size={16}
-          />
-          <p className="text-xs font-bold text-danger">20%</p>
-        </span>
+        <span className="font-bold text-xl text-white">{price} COIN</span>
+        {originalPrice && originalPrice > price && (
+          <>
+            <span className="text-muted-light text-sm line-through">
+              {originalPrice} Coin
+            </span>
+            {discount && discount > 0 && (
+              <span className="bg-danger-bg rounded-full py-1 px-2 flex items-center gap-1">
+                <PercentCircleIcon
+                  className="text-white fill-danger"
+                  size={16}
+                />
+                <p className="text-xs font-bold text-danger">{discount}%</p>
+              </span>
+            )}
+          </>
+        )}
       </div>
 
       {/* Creator */}
       <p className="text-sm text-white mb-4">
         By{' '}
         <Link
-          href="/creators/1"
+          href={`/creators/${creatorDocumentId}`}
           className="text-white font-bold hover:underline"
         >
-          Ryuu Nagato
+          {creatorName}
         </Link>{' '}
-        &nbsp;&nbsp; Chapter Egghead Island
+        &nbsp;&nbsp; Chapter {chapterTitle}
       </p>
 
       {/* Description */}
       <p className="text-sm text-white leading-relaxed mb-6">
-        Lorem Ipsum is simply dummy text of the printing and typesetting
-        industry. Lorem Ipsum has been the industry&apos;s standard dummy
-        text ever since the 1500s, when an unknown printer took a galley
-        of type and sc...
+        {description}
       </p>
 
       {/* Quantity */}

@@ -9,9 +9,22 @@ import {
   QuestsSection,
   TalentsSection,
 } from '@/components/home';
+import { getCreators, getQuests, getMerchandise } from '@/lib/strapi';
 import Image from 'next/image';
 
-export default function Home() {
+export default async function Home() {
+  const [creatorsResponse, questsResponse, merchandiseResponse] = await Promise.all([
+    getCreators(),
+    getQuests(),
+    getMerchandise(),
+  ]);
+
+  // Home page shows the first 6 creators — the full list lives at /creators.
+  // Slicing here prevents TalentsSection's overflow-hidden container from
+  // clipping rows of cards that exceed the viewport width.
+  const creators = (creatorsResponse.data ?? []).slice(0, 6);
+  const quests = questsResponse.data;
+  const merchandise = merchandiseResponse.data;
   return (
     <div className="bg-white font-sans overflow-x-hidden">
       <div className="relative">
@@ -43,7 +56,7 @@ export default function Home() {
 
       <div className="relative">
         <EmpowerCreatorsSection />
-        <TalentsSection />
+        <TalentsSection creators={creators} />
         {/* Assets */}
         <div className="absolute z-20 left-0 top-[45.7%] sm:top-[43.8%] md:top-[32%] md:-bottom-3.5 transition-all duration-300 ">
           <Image
@@ -90,7 +103,7 @@ export default function Home() {
         </div>
       </div>
 
-      <QuestsSection />
+      <QuestsSection quests={quests} />
       <div className="relative">
         <LearnMoreSection />
         <div className="absolute -top-0.5  z-20 left-0 w-full trasition-all duration-300">
@@ -125,7 +138,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <MerchandiseSection title="Merchandise" numberOfItems={4} />
+      <MerchandiseSection title="Merchandise" merchandise={merchandise} numberOfItems={4} />
       <FAQSection />
       <JoinAsCreatorSection />
       <Footer />

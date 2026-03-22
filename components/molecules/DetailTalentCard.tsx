@@ -5,12 +5,14 @@ interface DetailTalentCardProps {
   isActive?: boolean;
   onClick?: () => void;
   name?: string;
+  avatar?: string;
 }
 
 export const DetailTalentCard = ({
   isActive = false,
   onClick,
   name,
+  avatar,
 }: DetailTalentCardProps) => {
   return (
     <div
@@ -34,8 +36,8 @@ export const DetailTalentCard = ({
         />
         {/* Avatar — static, always centered */}
         <Image
-          src="/images/example_talent.svg"
-          alt="Example talent"
+          src={avatar || '/images/example_talent.svg'}
+          alt={name || 'talent'}
           width={80}
           height={80}
           loading="lazy"

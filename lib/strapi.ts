@@ -1,0 +1,428 @@
+/**
+ * Server-side Strapi fetch service layer.
+ *
+ * All functions in this file are designed to be called from
+ * Next.js Server Components (page.tsx, layout.tsx) or Route Handlers.
+ * They use the native `fetch` API with the Strapi API token kept
+ * securely on the server — never exposed to the client.
+ */
+
+import type {
+  StrapiResponse,
+  StrapiSingleResponse,
+  Creator,
+  Quest,
+  Merchandise,
+  Chapter,
+  Category,
+  Video,
+  Mission,
+  Bookmark,
+  CoinBalance,
+  OrderItem,
+  RegisteredUser,
+  QuestSubmission,
+} from '@/types/strapi';
+
+// ─── Config ──────────────────────────────────────────────────────────────────
+
+const STRAPI_BASE_URL =
+  process.env.STRAPI_URL || 'http://localhost:1337/api';
+
+const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN || '';
+
+// Base URL for media (without /api)
+export const STRAPI_MEDIA_URL = STRAPI_BASE_URL.replace('/api', '');
+
+// ─── Generic fetcher ─────────────────────────────────────────────────────────
+
+interface FetchOptions {
+  populate?: string | string[] | Record<string, unknown>;
+  filters?: Record<string, unknown>;
+  sort?: string | string[];
+  pagination?: { page?: number; pageSize?: number };
+  fields?: string[];
+}
+
+function buildQueryString(options: FetchOptions = {}): string {
+  const params = new URLSearchParams();
+
+  // Populate
+  if (options.populate) {
+    if (typeof options.populate === 'string') {
+      params.append('populate', options.populate);
+    } else if (Array.isArray(options.populate)) {
+      options.populate.forEach((p) => params.append('populate', p));
+    } else {
+      // Deep populate: populate[relation][populate]=*
+      const flattenPopulate = (
+        obj: Record<string, unknown>,
+        prefix = 'populate'
+      ) => {
+        Object.entries(obj).forEach(([key, value]) => {
+          if (value === true || value === '*') {
+            params.append(`${prefix}[${key}][populate]`, '*');
+          } else if (typeof value === 'object' && value !== null) {
+            flattenPopulate(
+              value as Record<string, unknown>,
+              `${prefix}[${key}]`
+            );
+          }
+        });
+      };
+      flattenPopulate(options.populate as Record<string, unknown>);
+    }
+  }
+
+  // Filters
+  if (options.filters) {
+    const flattenFilters = (
+      obj: Record<string, unknown>,
+      prefix = 'filters'
+    ) => {
+      Object.entries(obj).forEach(([key, value]) => {
+        if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+          flattenFilters(value as Record<string, unknown>, `${prefix}[${key}]`);
+        } else {
+          params.append(`${prefix}[${key}]`, String(value));
+        }
+      });
+    };
+    flattenFilters(options.filters);
+  }
+
+  // Sort
+  if (options.sort) {
+    const sortArray = Array.isArray(options.sort)
+      ? options.sort
+      : [options.sort];
+    sortArray.forEach((s, i) => params.append(`sort[${i}]`, s));
+  }
+
+  // Pagination
+  if (options.pagination) {
+    if (options.pagination.page)
+      params.append('pagination[page]', String(options.pagination.page));
+    if (options.pagination.pageSize)
+      params.append(
+        'pagination[pageSize]',
+        String(options.pagination.pageSize)
+      );
+  }
+
+  // Fields
+  if (options.fields) {
+    options.fields.forEach((f, i) => params.append(`fields[${i}]`, f));
+  }
+
+  const qs = params.toString();
+  return qs ? `?${qs}` : '';
+}
+
+async function strapiFetch<T>(
+  endpoint: string,
+  options: FetchOptions = {},
+  revalidate = 60
+): Promise<T> {
+  const url = `${STRAPI_BASE_URL}/${endpoint}${buildQueryString(options)}`;
+
+  const res = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${STRAPI_API_TOKEN}`,
+      'Content-Type': 'application/json',
+    },
+    next: { revalidate },
+  });
+
+  if (!res.ok) {
+    console.error(`[Strapi] ${res.status} ${res.statusText} — ${url}`);
+    throw new Error(`Strapi fetch failed: ${res.status} ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
+// ─── Safe fetcher (returns fallback on error instead of throwing) ────────────
+
+async function strapiFetchSafe<T>(
+  endpoint: string,
+  options: FetchOptions = {},
+  fallback: T,
+  revalidate = 60
+): Promise<T> {
+  try {
+    return await strapiFetch<T>(endpoint, options, revalidate);
+  } catch (error) {
+    console.error(`[Strapi] Failed to fetch ${endpoint}:`, error);
+    return fallback;
+  }
+}
+
+// ─── Creators ────────────────────────────────────────────────────────────────
+
+export async function getCreators(
+  options?: FetchOptions
+): Promise<StrapiResponse<Creator[]>> {
+  return strapiFetchSafe<StrapiResponse<Creator[]>>(
+    'creators',
+    { populate: '*', ...options },
+    { data: [], meta: {} }
+  );
+}
+
+export async function getCreatorById(
+  documentId: string
+): Promise<StrapiSingleResponse<Creator | null>> {
+  return strapiFetchSafe<StrapiSingleResponse<Creator | null>>(
+    `creators/${documentId}`,
+    {
+      populate: {
+        avatar: true,
+        category: true,
+      },
+    },
+    { data: null, meta: {} }
+  );
+}
+
+// ─── Quests ──────────────────────────────────────────────────────────────────
+
+export async function getQuests(
+  options?: FetchOptions
+): Promise<StrapiResponse<Quest[]>> {
+  return strapiFetchSafe<StrapiResponse<Quest[]>>(
+    'quests',
+    { populate: '*', ...options },
+    { data: [], meta: {} }
+  );
+}
+
+export async function getQuestById(
+  documentId: string
+): Promise<StrapiSingleResponse<Quest | null>> {
+  return strapiFetchSafe<StrapiSingleResponse<Quest | null>>(
+    `quests/${documentId}`,
+    {
+      populate: {
+        image: true,
+        chapter: true,
+        creator: true,
+      },
+    },
+    { data: null, meta: {} }
+  );
+}
+
+// ─── Merchandise ─────────────────────────────────────────────────────────────
+
+export async function getMerchandise(
+  options?: FetchOptions
+): Promise<StrapiResponse<Merchandise[]>> {
+  return strapiFetchSafe<StrapiResponse<Merchandise[]>>(
+    'merchandises',
+    { populate: '*', ...options },
+    { data: [], meta: {} }
+  );
+}
+
+export async function getMerchandiseById(
+  documentId: string
+): Promise<StrapiSingleResponse<Merchandise | null>> {
+  return strapiFetchSafe<StrapiSingleResponse<Merchandise | null>>(
+    `merchandises/${documentId}`,
+    {
+      populate: {
+        images: true,
+        chapter: true,
+        creator: true,
+        category: true,
+      },
+    },
+    { data: null, meta: {} }
+  );
+}
+
+// ─── Chapters ────────────────────────────────────────────────────────────────
+
+export async function getChapters(
+  options?: FetchOptions
+): Promise<StrapiResponse<Chapter[]>> {
+  return strapiFetchSafe<StrapiResponse<Chapter[]>>(
+    'chapters',
+    { populate: '*', ...options },
+    { data: [], meta: {} }
+  );
+}
+
+export async function getChaptersByCreator(
+  creatorDocumentId: string
+): Promise<StrapiResponse<Chapter[]>> {
+  return strapiFetchSafe<StrapiResponse<Chapter[]>>(
+    'chapters',
+    {
+      populate: '*',
+      filters: {
+        creator: { documentId: { $eq: creatorDocumentId } },
+      },
+    },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Categories ──────────────────────────────────────────────────────────────
+
+export async function getCategories(): Promise<StrapiResponse<Category[]>> {
+  return strapiFetchSafe<StrapiResponse<Category[]>>(
+    'categories',
+    { populate: '*' },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Videos ──────────────────────────────────────────────────────────────────
+
+export async function getVideos(
+  options?: FetchOptions
+): Promise<StrapiResponse<Video[]>> {
+  return strapiFetchSafe<StrapiResponse<Video[]>>(
+    'videos',
+    { populate: '*', ...options },
+    { data: [], meta: {} }
+  );
+}
+
+export async function getVideosByCreator(
+  creatorDocumentId: string
+): Promise<StrapiResponse<Video[]>> {
+  return strapiFetchSafe<StrapiResponse<Video[]>>(
+    'videos',
+    {
+      populate: '*',
+      filters: {
+        creator: { documentId: { $eq: creatorDocumentId } },
+      },
+    },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Missions ────────────────────────────────────────────────────────────────
+
+export async function getMissions(
+  options?: FetchOptions
+): Promise<StrapiResponse<Mission[]>> {
+  return strapiFetchSafe<StrapiResponse<Mission[]>>(
+    'missions',
+    { populate: '*', ...options },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Bookmarks ───────────────────────────────────────────────────────────────
+
+export async function getBookmarksByUser(
+  userDocumentId: string
+): Promise<StrapiResponse<Bookmark[]>> {
+  return strapiFetchSafe<StrapiResponse<Bookmark[]>>(
+    'bookmarks',
+    {
+      populate: {
+        quest: true,
+        user: true,
+      },
+      filters: {
+        user: { documentId: { $eq: userDocumentId } },
+      },
+    },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Coin Balances ───────────────────────────────────────────────────────────
+
+export async function getCoinBalancesByUser(
+  userDocumentId: string
+): Promise<StrapiResponse<CoinBalance[]>> {
+  return strapiFetchSafe<StrapiResponse<CoinBalance[]>>(
+    'coin-balances',
+    {
+      populate: '*',
+      filters: {
+        user: { documentId: { $eq: userDocumentId } },
+      },
+    },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Order Items ─────────────────────────────────────────────────────────────
+
+export async function getOrderItemsByUser(
+  userDocumentId: string,
+  options?: FetchOptions
+): Promise<StrapiResponse<OrderItem[]>> {
+  return strapiFetchSafe<StrapiResponse<OrderItem[]>>(
+    'order-items',
+    {
+      populate: {
+        merchandise: true,
+        user: true,
+      },
+      filters: {
+        user: { documentId: { $eq: userDocumentId } },
+      },
+      ...options,
+    },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Registered Users ────────────────────────────────────────────────────────
+
+export async function getRegisteredUserByEmail(
+  email: string
+): Promise<StrapiResponse<RegisteredUser[]>> {
+  return strapiFetchSafe<StrapiResponse<RegisteredUser[]>>(
+    'registered-users',
+    {
+      filters: {
+        email: { $eq: email },
+      },
+    },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Quest Submissions ───────────────────────────────────────────────────────
+
+export async function getQuestSubmissionsByUser(
+  userDocumentId: string,
+  options?: FetchOptions
+): Promise<StrapiResponse<QuestSubmission[]>> {
+  return strapiFetchSafe<StrapiResponse<QuestSubmission[]>>(
+    'quest-submissions',
+    {
+      populate: {
+        quest: true,
+        user: true,
+      },
+      filters: {
+        user: { documentId: { $eq: userDocumentId } },
+      },
+      ...options,
+    },
+    { data: [], meta: {} }
+  );
+}
+
+// ─── Media URL helper ────────────────────────────────────────────────────────
+
+/**
+ * Resolves a Strapi media URL to an absolute URL.
+ * Handles both local uploads (/uploads/...) and external provider URLs.
+ */
+export function getStrapiMediaUrl(media: { url: string } | null | undefined): string {
+  if (!media?.url) return '/images/placeholder.svg';
+  if (media.url.startsWith('http')) return media.url;
+  return `${STRAPI_MEDIA_URL}${media.url}`;
+}

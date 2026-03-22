@@ -1,37 +1,59 @@
-'use client';
-import { Footer } from '@/components';
+import { auth } from '@/server/auth';
 import {
-  ProfileHeader,
-  ProfileTabNavigation,
-  CollectionTab,
-  QuestTab,
-} from '@/components/profile';
-import { useState } from 'react';
-
-type Tab = 'koleksi' | 'misi';
+  getCoinBalancesByUser,
+  getOrderItemsByUser,
+  getBookmarksByUser,
+  getQuestSubmissionsByUser,
+  getRegisteredUserByEmail,
+} from '@/lib/strapi';
+import ProfileClient from './ProfileClient';
 
 /**
- * Profile page — displays user info, coin balances, and tabbed content
- * for merchandise collection and quest missions. Tab state is managed
- * here; each tab manages its own search/sort/pagination internally.
+ * Profile page (Server Component) — fetches user-specific data from Strapi
+ * based on the authenticated session, then delegates rendering to the
+ * client-side ProfileClient wrapper.
  */
-export default function ProfilePage() {
-  const [activeTab, setActiveTab] = useState<Tab>('koleksi');
+export default async function ProfilePage() {
+  const session = await auth();
+
+  // If not authenticated, render with empty data (UI will show defaults)
+  if (!session?.user?.email) {
+    return <ProfileClient />;
+  }
+
+  const { email, wallet_address } = session.user;
+  const userName = session.user.name || email?.split('@')[0] || 'User';
+
+  // Find the registered user's documentId for Strapi queries
+  const usersRes = await getRegisteredUserByEmail(email);
+  const registeredUser = usersRes.data?.[0];
+  const userDocId = registeredUser?.documentId;
+
+  // Fetch user-specific data in parallel (only if we have a documentId)
+  const [coinBalancesRes, orderItemsRes, bookmarksRes, submissionsRes] =
+    userDocId
+      ? await Promise.all([
+          getCoinBalancesByUser(userDocId),
+          getOrderItemsByUser(userDocId),
+          getBookmarksByUser(userDocId),
+          getQuestSubmissionsByUser(userDocId),
+        ])
+      : [
+          { data: [], meta: {} },
+          { data: [], meta: {} },
+          { data: [], meta: {} },
+          { data: [], meta: {} },
+        ];
 
   return (
-    <div className="bg-white font-sans min-h-screen">
-      {/* Navbar spacer */}
-      <div className="h-20" />
-
-      <ProfileHeader />
-      <ProfileTabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
-
-      <section className="px-4 sm:px-8 lg:px-20 py-6 max-w-7xl mx-auto">
-        {activeTab === 'koleksi' && <CollectionTab />}
-        {activeTab === 'misi' && <QuestTab />}
-      </section>
-
-      <Footer />
-    </div>
+    <ProfileClient
+      userName={userName}
+      email={email}
+      walletAddress={wallet_address}
+      coinBalances={coinBalancesRes.data}
+      orderItems={orderItemsRes.data}
+      bookmarkedQuests={bookmarksRes.data}
+      questSubmissions={submissionsRes.data}
+    />
   );
 }

@@ -4,11 +4,22 @@ import { useState } from 'react';
 import { DetailTalentCard } from '@/components/molecules';
 import { shimmerBlur } from '@/utils/image';
 import Link from 'next/link';
+import type { Creator } from '@/types/strapi';
 
-export function TalentsSection() {
-  const [activeId, setActiveId] = useState<string | null>('1');
+interface TalentsSectionProps {
+  creators?: Creator[];
+}
 
-  const talents = [{ id: '1', name: 'Wanaloka' }];
+export function TalentsSection({ creators = [] }: TalentsSectionProps) {
+  const defaultTalents = [{ id: '1', name: 'Wanaloka' }];
+  const talents = creators.length > 0
+    ? creators.map((creator) => ({
+        id: creator.documentId,
+        name: creator.name,
+      }))
+    : defaultTalents;
+
+  const [activeId, setActiveId] = useState<string | null>(talents[0]?.id || '1');
 
   const handleCardClick = (id: string) => {
     setActiveId((prev) => (prev === id ? null : id));
@@ -41,7 +52,7 @@ export function TalentsSection() {
 
           {/* Link to detail image */}
           <Link
-            href="/creators/1"
+            href={`/creators/${talents.find((t) => t.id === activeId)?.id || '1'}`}
             className="cursor-pointer hover:scale-105 transition-transform duration-300 my-4"
           >
             <Image

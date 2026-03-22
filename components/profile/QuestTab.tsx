@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { QuestCard } from '@/components/molecules/QuestCard';
 import {
   Search,
@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ChevronsRight,
 } from 'lucide-react';
+import type { Quest, Bookmark, QuestSubmission } from '@/types/strapi';
 
 /**
  * Quest tab content showing bookmarked quests and user missions with
@@ -18,18 +19,23 @@ import {
  * collapsible. Manages its own local state.
  */
 
-const missionStatuses = [
-  'approved',
-  'approved',
-  'on-going',
-  'rejected',
-  'approved',
-  'approved',
-  'approved',
-  'approved',
-] as const;
+type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
-export function QuestTab() {
+interface QuestTabProps {
+  bookmarkedQuests?: Bookmark[];
+  questSubmissions?: QuestSubmission[];
+}
+
+function mapSubmissionStatus(status: string | undefined): QuestStatus {
+  if (status === 'approved') return 'approved';
+  if (status === 'rejected') return 'rejected';
+  return 'on-going';
+}
+
+export function QuestTab({
+  bookmarkedQuests = [],
+  questSubmissions = [],
+}: QuestTabProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOpen, setSortOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -37,7 +43,67 @@ export function QuestTab() {
   const [filterBy, setFilterBy] = useState('All');
   const [bookmarkExpanded, setBookmarkExpanded] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 16;
+  const itemsPerPage = 8;
+
+  // Filter and sort submissions
+  const filteredSubmissions = useMemo(() => {
+    let items = [...questSubmissions];
+
+    // Search
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      items = items.filter(
+        (qs) =>
+          qs.quest?.title?.toLowerCase().includes(q) ||
+          qs.email?.toLowerCase().includes(q)
+      );
+    }
+
+    // Filter by status
+    if (filterBy !== 'All') {
+      const statusMap: Record<string, string> = {
+        Approved: 'approved',
+        'On Review': 'on_review',
+        Rejected: 'rejected',
+      };
+      items = items.filter(
+        (qs) => qs.submission_status === statusMap[filterBy]
+      );
+    }
+
+    // Sort
+    if (sortBy === 'Oldest') {
+      items.sort(
+        (a, b) =>
+          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      );
+    } else {
+      items.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+    }
+
+    return items;
+  }, [questSubmissions, searchQuery, filterBy, sortBy]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredSubmissions.length / itemsPerPage)
+  );
+  const paginatedSubmissions = filteredSubmissions.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  const pageNumbers = useMemo(() => {
+    const pages: number[] = [];
+    const maxVisible = 5;
+    const start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+    const end = Math.min(totalPages, start + maxVisible - 1);
+    for (let i = start; i <= end; i++) pages.push(i);
+    return pages;
+  }, [currentPage, totalPages]);
 
   return (
     <div className="space-y-6">
@@ -124,10 +190,19 @@ export function QuestTab() {
 
         {bookmarkExpanded && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <QuestCard id="1" />
-            <QuestCard id="2" />
-            <QuestCard id="3" />
-            <QuestCard id="4" />
+            {bookmarkedQuests.length > 0 ? (
+              bookmarkedQuests.map((bm) =>
+                bm.quest ? (
+                  <QuestCard
+                    key={bm.documentId}
+                    id={bm.quest.documentId}
+                    quest={bm.quest}
+                  />
+                ) : null
+              )
+            ) : (
+              <p className="text-muted text-sm col-span-full">No bookmarked quests yet.</p>
+            )}
           </div>
         )}
       </div>
@@ -138,78 +213,93 @@ export function QuestTab() {
           Your Mission
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {missionStatuses.map((status, i) => (
-            <QuestCard key={i} id={String(i + 1)} status={status} />
-          ))}
+          {paginatedSubmissions.length > 0 ? (
+            paginatedSubmissions.map((qs) => (
+              <QuestCard
+                key={qs.documentId}
+                id={qs.quest?.documentId}
+                quest={qs.quest ?? undefined}
+                status={mapSubmissionStatus(qs.submission_status)}
+              />
+            ))
+          ) : (
+            <p className="text-muted text-sm col-span-full">No mission submissions yet.</p>
+          )}
         </div>
       </div>
 
       {/* Pagination */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-        <span className="text-sm text-muted-light">
-          Page {currentPage} of {totalPages}
-        </span>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => setCurrentPage(1)}
-            disabled={currentPage === 1}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronsLeft size={16} />
-          </button>
-          <button
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronLeft size={16} />
-          </button>
-
-          {[1, 2, 3, 4, 5].map((page) => (
-            <button
-              key={page}
-              onClick={() => setCurrentPage(page)}
-              className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                currentPage === page
-                  ? 'bg-brand text-white'
-                  : 'hover:bg-gray-100 text-muted'
-              }`}
-            >
-              {page}
-            </button>
-          ))}
-
-          <span className="w-8 h-8 flex items-center justify-center text-muted-light text-sm">
-            ...
+      {totalPages > 1 && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <span className="text-sm text-muted-light">
+            Page {currentPage} of {totalPages}
           </span>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setCurrentPage(1)}
+              disabled={currentPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronsLeft size={16} />
+            </button>
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronLeft size={16} />
+            </button>
 
-          <button
-            onClick={() => setCurrentPage(totalPages)}
-            className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-              currentPage === totalPages
-                ? 'bg-brand text-white'
-                : 'hover:bg-gray-100 text-muted'
-            }`}
-          >
-            {totalPages}
-          </button>
+            {pageNumbers.map((page) => (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  currentPage === page
+                    ? 'bg-brand text-white'
+                    : 'hover:bg-gray-100 text-muted'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
 
-          <button
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronRight size={16} />
-          </button>
-          <button
-            onClick={() => setCurrentPage(totalPages)}
-            disabled={currentPage === totalPages}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronsRight size={16} />
-          </button>
+            {totalPages > 5 && currentPage < totalPages - 2 && (
+              <span className="w-8 h-8 flex items-center justify-center text-muted-light text-sm">
+                ...
+              </span>
+            )}
+
+            {totalPages > 5 && !pageNumbers.includes(totalPages) && (
+              <button
+                onClick={() => setCurrentPage(totalPages)}
+                className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  currentPage === totalPages
+                    ? 'bg-brand text-white'
+                    : 'hover:bg-gray-100 text-muted'
+                }`}
+              >
+                {totalPages}
+              </button>
+            )}
+
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronRight size={16} />
+            </button>
+            <button
+              onClick={() => setCurrentPage(totalPages)}
+              disabled={currentPage === totalPages}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronsRight size={16} />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

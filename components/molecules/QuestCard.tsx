@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
 import { ElementFrame } from '@/components/atoms/ElementFrame';
 import { Clock } from 'lucide-react';
+import type { Quest } from '@/types/strapi';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
@@ -11,6 +13,7 @@ interface QuestCardProps {
   id?: string | number;
   status?: QuestStatus;
   showAvatar?: boolean;
+  quest?: Quest;
 }
 
 const statusConfig: Record<
@@ -26,21 +29,33 @@ export const QuestCard = ({
   id = '1',
   status,
   showAvatar = true,
+  quest,
 }: QuestCardProps) => {
+  // Use quest data if provided, otherwise fall back to hardcoded defaults
+  const questId = quest?.documentId || id;
+  const questTitle = quest?.title || 'Watch 2 Recent Videos';
+  // example_quest.svg uses an embedded bitmap pattern that renders blank as a
+  // plain <img> tag (Next.js unoptimized mode). Use the character SVG instead
+  // as a reliable fallback when no CMS image is set.
+  const questImage = quest?.image ? getStrapiMediaUrl(quest.image) : '/images/example_quest_character.svg';
+  const creatorName = quest?.creator?.name || 'Ryuumei Nymphaea';
+  const creatorAvatar = quest?.creator?.avatar ? getStrapiMediaUrl(quest.creator.avatar) : '/images/example_quest_character.svg';
+  const questReward = quest?.reward || '50 Coin';
+  const chapterTitle = quest?.chapter?.title || 'Egghead Island';
   return (
     <ElementFrame
       variant="mobile"
       withOverlay
       className="relative shrink-0 block w-auto group"
     >
-      <Link href={`/quests/${id}`} className="block">
+      <Link href={`/quests/${questId}`} className="block">
         {/* Quest image */}
         <div className="relative ">
           <div className="relative overflow-hidden rounded-t-2xl">
             <Image
-              src="/images/example_quest.svg"
+              src={questImage}
               className="w-full rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
-              alt="Quest"
+              alt={questTitle}
               width={300}
               height={200}
               loading="lazy"
@@ -74,7 +89,7 @@ export const QuestCard = ({
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
               <IoCheckmarkCircle className="text-accent shrink-0" size={14} />
               <p className="text-[12px] lg:text-[14px] font-bold text-success-dark">
-                50 Coin
+                {questReward}
               </p>
             </div>
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-info-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
@@ -90,15 +105,15 @@ export const QuestCard = ({
         <div className="flex flex-col px-4 pt-4 pb-2">
           {/* Quest Title */}
           <h2 className="text-black text-xs lg:text-lg font-bold">
-            Watch 2 Recent Videos
+            {questTitle}
           </h2>
 
           {/* Creator Info */}
           <div className="flex gap-x-2 items-center mt-1.5">
             {showAvatar && (
               <Image
-                src="/images/example_quest_character.svg"
-                alt="Creator"
+                src={creatorAvatar}
+                alt={creatorName}
                 width={32}
                 height={32}
                 loading="lazy"
@@ -107,8 +122,8 @@ export const QuestCard = ({
               />
             )}
             <div className="text-[12px] lg:text-[14px] text-muted">
-              <h4>Ryuumei Nymphaea</h4>
-              <p>Egghead Island</p>
+              <h4>{creatorName}</h4>
+              <p>{chapterTitle}</p>
             </div>
           </div>
         </div>

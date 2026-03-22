@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { MerchandiseCard } from '@/components/molecules/MerchandiseCard';
 import {
   Search,
@@ -9,18 +9,77 @@ import {
   ChevronRight,
   ChevronsRight,
 } from 'lucide-react';
+import type { Merchandise, OrderItem } from '@/types/strapi';
 
 /**
  * Collection tab content showing merchandise wishlist and owned merchandise
  * with search, sort, and pagination. Manages its own local state for
  * search query, sort selection, and current page.
  */
-export function CollectionTab() {
+
+interface CollectionTabProps {
+  wishlistMerchandise?: Merchandise[];
+  orderItems?: OrderItem[];
+}
+
+export function CollectionTab({
+  wishlistMerchandise = [],
+  orderItems = [],
+}: CollectionTabProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOpen, setSortOpen] = useState(false);
   const [sortBy, setSortBy] = useState('Latest');
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 16;
+  const itemsPerPage = 16;
+
+  // Extract owned merchandise from order items
+  const ownedMerchandise = useMemo(() => {
+    return orderItems
+      .filter((oi) => oi.merchandise)
+      .map((oi) => oi.merchandise as Merchandise);
+  }, [orderItems]);
+
+  // Filter by search
+  const filteredOwned = useMemo(() => {
+    let items = ownedMerchandise;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      items = items.filter(
+        (m) =>
+          m.title?.toLowerCase().includes(q) ||
+          m.creator?.name?.toLowerCase().includes(q)
+      );
+    }
+    // Sort
+    if (sortBy === 'Oldest') {
+      items = [...items].sort(
+        (a, b) =>
+          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      );
+    } else {
+      items = [...items].sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+    }
+    return items;
+  }, [ownedMerchandise, searchQuery, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredOwned.length / itemsPerPage));
+  const paginatedOwned = filteredOwned.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  // Generate page numbers for pagination
+  const pageNumbers = useMemo(() => {
+    const pages: number[] = [];
+    const maxVisible = 5;
+    const start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+    const end = Math.min(totalPages, start + maxVisible - 1);
+    for (let i = start; i <= end; i++) pages.push(i);
+    return pages;
+  }, [currentPage, totalPages]);
 
   return (
     <div className="space-y-8">
@@ -66,10 +125,17 @@ export function CollectionTab() {
           Merchandise Wishlist
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <MerchandiseCard id="1" />
-          <MerchandiseCard id="2" />
-          <MerchandiseCard id="3" />
-          <MerchandiseCard id="4" />
+          {wishlistMerchandise.length > 0 ? (
+            wishlistMerchandise.map((m) => (
+              <MerchandiseCard
+                key={m.documentId}
+                id={m.documentId}
+                merchandise={m}
+              />
+            ))
+          ) : (
+            <p className="text-muted text-sm col-span-full">No wishlist items yet.</p>
+          )}
         </div>
       </div>
 
@@ -79,78 +145,92 @@ export function CollectionTab() {
           Your Merchandise
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {Array.from({ length: 16 }).map((_, i) => (
-            <MerchandiseCard key={i} id={String(i + 1)} />
-          ))}
+          {paginatedOwned.length > 0 ? (
+            paginatedOwned.map((m, i) => (
+              <MerchandiseCard
+                key={m.documentId || i}
+                id={m.documentId}
+                merchandise={m}
+              />
+            ))
+          ) : (
+            <p className="text-muted text-sm col-span-full">No merchandise purchased yet.</p>
+          )}
         </div>
       </div>
 
       {/* Pagination */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-        <span className="text-sm text-muted-light">
-          Page {currentPage} of {totalPages}
-        </span>
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => setCurrentPage(1)}
-            disabled={currentPage === 1}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronsLeft size={16} />
-          </button>
-          <button
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-            disabled={currentPage === 1}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronLeft size={16} />
-          </button>
-
-          {[1, 2, 3, 4, 5].map((page) => (
-            <button
-              key={page}
-              onClick={() => setCurrentPage(page)}
-              className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                currentPage === page
-                  ? 'bg-brand text-white'
-                  : 'hover:bg-gray-100 text-muted'
-              }`}
-            >
-              {page}
-            </button>
-          ))}
-
-          <span className="w-8 h-8 flex items-center justify-center text-muted-light text-sm">
-            ...
+      {totalPages > 1 && (
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <span className="text-sm text-muted-light">
+            Page {currentPage} of {totalPages}
           </span>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setCurrentPage(1)}
+              disabled={currentPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronsLeft size={16} />
+            </button>
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              disabled={currentPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronLeft size={16} />
+            </button>
 
-          <button
-            onClick={() => setCurrentPage(totalPages)}
-            className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-              currentPage === totalPages
-                ? 'bg-brand text-white'
-                : 'hover:bg-gray-100 text-muted'
-            }`}
-          >
-            {totalPages}
-          </button>
+            {pageNumbers.map((page) => (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  currentPage === page
+                    ? 'bg-brand text-white'
+                    : 'hover:bg-gray-100 text-muted'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
 
-          <button
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-            disabled={currentPage === totalPages}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronRight size={16} />
-          </button>
-          <button
-            onClick={() => setCurrentPage(totalPages)}
-            disabled={currentPage === totalPages}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
-          >
-            <ChevronsRight size={16} />
-          </button>
+            {totalPages > 5 && currentPage < totalPages - 2 && (
+              <span className="w-8 h-8 flex items-center justify-center text-muted-light text-sm">
+                ...
+              </span>
+            )}
+
+            {totalPages > 5 && !pageNumbers.includes(totalPages) && (
+              <button
+                onClick={() => setCurrentPage(totalPages)}
+                className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                  currentPage === totalPages
+                    ? 'bg-brand text-white'
+                    : 'hover:bg-gray-100 text-muted'
+                }`}
+              >
+                {totalPages}
+              </button>
+            )}
+
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              disabled={currentPage === totalPages}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronRight size={16} />
+            </button>
+            <button
+              onClick={() => setCurrentPage(totalPages)}
+              disabled={currentPage === totalPages}
+              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors disabled:opacity-30 cursor-pointer"
+            >
+              <ChevronsRight size={16} />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

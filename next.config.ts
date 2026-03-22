@@ -1,12 +1,36 @@
 import type { NextConfig } from "next";
 
+// In development Strapi runs on localhost, which Next.js's image optimizer blocks
+// as a private IP (SSRF protection). Setting unoptimized:true in dev lets the
+// browser load images directly from the source URL instead of going through
+// /_next/image. Production uses a real domain so optimization applies normally.
+const isDev = process.env.NODE_ENV === "development";
+
 const nextConfig: NextConfig = {
   images: {
+    // Skip the /_next/image proxy in development to avoid the
+    // "resolved to private ip" error for localhost:1337 Strapi uploads.
+    unoptimized: isDev,
+
+    // These apply in production (when unoptimized is false):
     formats: ["image/avif", "image/webp"],
     qualities: [75, 80],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "alterfun-cms-server-production.up.railway.app",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "1337",
+        pathname: "/uploads/**",
+      },
+    ],
   },
 };
 

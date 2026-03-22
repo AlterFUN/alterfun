@@ -2,20 +2,51 @@
 import { useState } from 'react';
 import { Mail, MapPin } from 'lucide-react';
 import { EditAddressModal } from '@/components/profile/EditAddressModal';
+import type { CoinBalance } from '@/types/strapi';
 
 /**
  * Profile header with avatar, user details, and coin balance display.
  * Renders centered layout on mobile and horizontal layout on desktop.
  */
 
-const coinBalances = [
-  { label: '550k COIN', color: 'text-success' },
-  { label: '550k ABC', color: 'text-brand' },
-  { label: '550k DEF', color: 'text-info' },
-];
+interface ProfileHeaderProps {
+  userName?: string;
+  email?: string;
+  walletAddress?: string;
+  coinBalances?: CoinBalance[];
+}
 
-export function ProfileHeader() {
+const BALANCE_COLORS = ['text-success', 'text-brand', 'text-info', 'text-warning'];
+
+function formatBalance(amount: number | null): string {
+  if (!amount) return '0';
+  if (amount >= 1_000_000) return `${(amount / 1_000_000).toFixed(1)}M`;
+  if (amount >= 1_000) return `${(amount / 1_000).toFixed(0)}k`;
+  return String(amount);
+}
+
+export function ProfileHeader({
+  userName = 'User',
+  email = '',
+  walletAddress = '',
+  coinBalances = [],
+}: ProfileHeaderProps) {
   const [addressModalOpen, setAddressModalOpen] = useState(false);
+
+  const displayName = userName || 'User';
+  const displayEmail = email || 'No email';
+  const displayAddress = walletAddress
+    ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`
+    : 'No wallet connected';
+
+  // Use real coin balances if available, otherwise show placeholder
+  const balances =
+    coinBalances.length > 0
+      ? coinBalances.map((cb, i) => ({
+          label: `${formatBalance(cb.amount)} ${cb.token_name || 'COIN'}`,
+          color: BALANCE_COLORS[i % BALANCE_COLORS.length],
+        }))
+      : [{ label: '0 COIN', color: 'text-success' }];
 
   return (
     <>
@@ -28,14 +59,14 @@ export function ProfileHeader() {
               <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
             </svg>
           </div>
-          <h1 className="font-dela-gothic-one text-xl text-black mb-2">John Doe</h1>
+          <h1 className="font-dela-gothic-one text-xl text-black mb-2">{displayName}</h1>
           <div className="flex items-center gap-1.5 mb-1">
             <Mail size={13} className="text-muted" />
-            <span className="text-muted text-sm">johndoe@gmail.com</span>
+            <span className="text-muted text-sm">{displayEmail}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <MapPin size={13} className="text-muted" />
-            <span className="text-muted text-sm">Jl. Raya Jakarta Besar, Jakarta</span>
+            <span className="text-muted text-sm">{displayAddress}</span>
             <button
               onClick={() => setAddressModalOpen(true)}
               className="text-brand text-sm font-bold hover:underline cursor-pointer"
@@ -54,15 +85,15 @@ export function ProfileHeader() {
             </svg>
           </div>
           <div>
-            <h1 className="font-dela-gothic-one text-xl text-black mb-1">John Doe</h1>
+            <h1 className="font-dela-gothic-one text-xl text-black mb-1">{displayName}</h1>
             <div className="flex items-center gap-4 flex-wrap">
               <div className="flex items-center gap-1.5">
                 <Mail size={13} className="text-muted" />
-                <span className="text-muted text-sm">johndoe@gmail.com</span>
+                <span className="text-muted text-sm">{displayEmail}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <MapPin size={13} className="text-muted" />
-                <span className="text-muted text-sm">Jl. Raya Jakarta Besar, Jakarta</span>
+                <span className="text-muted text-sm">{displayAddress}</span>
                 <button
                   onClick={() => setAddressModalOpen(true)}
                   className="text-brand text-sm font-bold hover:underline cursor-pointer"
@@ -76,7 +107,7 @@ export function ProfileHeader() {
 
         {/* Coin balances */}
         <div className="flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] justify-center lg:justify-start">
-          {coinBalances.map((coin, i) => (
+          {balances.map((coin, i) => (
             <div
               key={i}
               className="flex-shrink-0 flex items-center gap-1.5 bg-gray-50 border border-gray-100 rounded-xl px-4 py-2"

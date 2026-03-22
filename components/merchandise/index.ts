@@ -10,3 +10,5 @@ export { ProductInfo } from './ProductInfo';
 export { ProductStickyBar } from './ProductStickyBar';
 export { ShareModal } from './ShareModal';
 export { WaveDivider } from './WaveDivider';
+export { MerchandiseListingClient } from './MerchandiseListingClient';
+export { MerchandiseDetailClient } from './MerchandiseDetailClient';

@@ -1,4 +1,3 @@
-'use client';
 import {
   CreatorChapterSection,
   CreatorHeroSection,
@@ -6,10 +5,39 @@ import {
   CreatorVideosSection,
   Footer,
 } from '@/components';
-import { useState } from 'react';
+import {
+  getCreatorById,
+  getChaptersByCreator,
+  getVideosByCreator,
+  getQuests,
+  getMerchandise,
+} from '@/lib/strapi';
+import CreatorProfileClient from './CreatorProfileClient';
 
-export default function CreatorProfile() {
-  const [infoModalOpen, setInfoModalOpen] = useState(false);
+interface CreatorProfilePageProps {
+  params: Promise<{ id: string }>;
+}
+
+export default async function CreatorProfile({
+  params,
+}: CreatorProfilePageProps) {
+  const { id } = await params;
+
+  // Fetch creator and related data
+  const [creatorData, chaptersData, videosData, questsData, merchandiseData] =
+    await Promise.all([
+      getCreatorById(id),
+      getChaptersByCreator(id),
+      getVideosByCreator(id),
+      getQuests(),
+      getMerchandise(),
+    ]);
+
+  const creator = creatorData.data;
+  const chapters = chaptersData.data || [];
+  const videos = videosData.data || [];
+  const quests = questsData.data || [];
+  const merchandise = merchandiseData.data || [];
 
   return (
     <div
@@ -22,21 +50,12 @@ export default function CreatorProfile() {
     >
       <div className="bg-black/50 h-full w-full absolute px-4" />
 
-      <CreatorHeroSection onNextClick={() => setInfoModalOpen(true)} />
-
-      <div className="-mb-8 -mt-24 lg:mt-0">
-        <CreatorChapterSection />
-      </div>
-
-      <CreatorVideosSection />
-
-      {/* Footer */}
-      <Footer />
-
-      {/* Creator Info Modal */}
-      <CreatorInfoModal
-        open={infoModalOpen}
-        onClose={() => setInfoModalOpen(false)}
+      <CreatorProfileClient
+        creator={creator}
+        chapters={chapters}
+        videos={videos}
+        quests={quests}
+        merchandise={merchandise}
       />
     </div>
   );

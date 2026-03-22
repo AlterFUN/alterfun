@@ -5,15 +5,19 @@
  * overlay that appears from the left side of the screen.
  */
 
-interface MerchandiseFilterDrawerProps {
-  open: boolean;
-  onClose: () => void;
-  creators: string[];
-  chapters: string[];
-  types: string[];
+interface FilterCheckboxGroupProps {
+  title: string;
+  items: string[];
+  selected: string[];
+  onToggle: (item: string) => void;
 }
 
-function FilterCheckboxGroup({ title, items }: { title: string; items: string[] }) {
+function FilterCheckboxGroup({
+  title,
+  items,
+  selected,
+  onToggle,
+}: FilterCheckboxGroupProps) {
   return (
     <div className="mb-5">
       <p className="font-bold text-black text-sm mb-2">{title}</p>
@@ -26,6 +30,8 @@ function FilterCheckboxGroup({ title, items }: { title: string; items: string[] 
             <input
               type="checkbox"
               className="w-4 h-4 rounded accent-brand"
+              checked={selected.includes(item)}
+              onChange={() => onToggle(item)}
             />
             {item}
           </label>
@@ -35,13 +41,39 @@ function FilterCheckboxGroup({ title, items }: { title: string; items: string[] 
   );
 }
 
+interface MerchandiseFilterDrawerProps {
+  open: boolean;
+  onClose: () => void;
+  creators: string[];
+  chapters: string[];
+  types: ('physical' | 'digital')[];
+  selectedCreators: string[];
+  selectedChapters: string[];
+  selectedTypes: ('physical' | 'digital')[];
+  onCreatorToggle: (creator: string) => void;
+  onChapterToggle: (chapter: string) => void;
+  onTypeToggle: (type: 'physical' | 'digital') => void;
+}
+
 export function MerchandiseFilterDrawer({
   open,
   onClose,
   creators,
   chapters,
   types,
+  selectedCreators,
+  selectedChapters,
+  selectedTypes,
+  onCreatorToggle,
+  onChapterToggle,
+  onTypeToggle,
 }: MerchandiseFilterDrawerProps) {
+  const handleReset = () => {
+    selectedCreators.forEach(onCreatorToggle);
+    selectedChapters.forEach(onChapterToggle);
+    selectedTypes.forEach(onTypeToggle);
+  };
+
   if (!open) return null;
 
   return (
@@ -56,13 +88,31 @@ export function MerchandiseFilterDrawer({
             ✕
           </button>
         </div>
-        <button className="text-brand text-sm font-bold cursor-pointer hover:underline mb-4">
+        <button
+          onClick={handleReset}
+          className="text-brand text-sm font-bold cursor-pointer hover:underline mb-4"
+        >
           Reset
         </button>
 
-        <FilterCheckboxGroup title="Creator" items={creators} />
-        <FilterCheckboxGroup title="Chapter" items={chapters} />
-        <FilterCheckboxGroup title="Type" items={types} />
+        <FilterCheckboxGroup
+          title="Creator"
+          items={creators}
+          selected={selectedCreators}
+          onToggle={onCreatorToggle}
+        />
+        <FilterCheckboxGroup
+          title="Chapter"
+          items={chapters}
+          selected={selectedChapters}
+          onToggle={onChapterToggle}
+        />
+        <FilterCheckboxGroup
+          title="Type"
+          items={types}
+          selected={selectedTypes}
+          onToggle={(item) => onTypeToggle(item as 'physical' | 'digital')}
+        />
       </div>
     </div>
   );

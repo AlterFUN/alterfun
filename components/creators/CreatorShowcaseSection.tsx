@@ -1,16 +1,24 @@
 'use client';
 import { DetailTalentCard } from '@/components/molecules/DetailTalentCard';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import type { Creator } from '@/types/strapi';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+
+interface CreatorShowcaseSectionProps {
+  creators: Creator[];
+}
 
 /**
  * Full-page creator showcase with animated talent selection carousel.
  * Users can click talent cards at the bottom to switch the featured
  * creator with enter/exit animations.
  */
-export function CreatorShowcaseSection() {
-  const [selectedTalent, setSelectedTalent] = useState(1);
+export function CreatorShowcaseSection({ creators }: CreatorShowcaseSectionProps) {
+  const [selectedCreator, setSelectedCreator] = useState<Creator | null>(
+    creators.length > 0 ? creators[0] : null
+  );
   const [isCharacterLeaving, setIsCharacterLeaving] = useState(false);
   const [isCharacterEntering, setIsCharacterEntering] = useState(false);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -26,16 +34,6 @@ export function CreatorShowcaseSection() {
     });
   };
 
-  const dataDummy = [
-    { id: 1, name: 'Wanaloka' },
-    { id: 5, name: 'Ryuumei Nymphaea' },
-    { id: 6, name: 'Charlie Brown' },
-    { id: 7, name: 'Diana Prince' },
-    { id: 8, name: 'Ethan Hunt' },
-    { id: 9, name: 'Fiona Gallagher' },
-    { id: 10, name: 'George Martin' },
-  ];
-
   useEffect(() => {
     return () => {
       if (exitTimerRef.current) {
@@ -47,8 +45,8 @@ export function CreatorShowcaseSection() {
     };
   }, []);
 
-  const handleTalentClick = (id: number) => {
-    if (id === selectedTalent) {
+  const handleTalentClick = (creator: Creator) => {
+    if (creator.documentId === selectedCreator?.documentId) {
       return;
     }
 
@@ -63,7 +61,7 @@ export function CreatorShowcaseSection() {
     setIsCharacterLeaving(true);
 
     exitTimerRef.current = setTimeout(() => {
-      setSelectedTalent(id);
+      setSelectedCreator(creator);
       setIsCharacterLeaving(false);
       setIsCharacterEntering(true);
 
@@ -82,17 +80,16 @@ export function CreatorShowcaseSection() {
         <div className="flex flex-1 items-end px-4 sm:px-8 md:items-center md:px-12 z-10">
           <div className="max-w-md flex flex-col gap-3 items-center md:items-start text-center md:text-left w-full">
             <h1 className="font-dela-gothic-one text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-lg">
-              {dataDummy.find((talent) => talent.id === selectedTalent)?.name ||
-                'Choose Talent'}
+              {selectedCreator?.name || 'Choose Talent'}
             </h1>
             <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed drop-shadow-md">
-              IP berbasis Role-Playing Game pertama di Indonesia. Ada
-              petualangan, tarung, teka-teki, dan lucu-lucuan!
+              {selectedCreator?.bio ||
+                'IP berbasis Role-Playing Game pertama di Indonesia. Ada petualangan, tarung, teka-teki, dan lucu-lucuan!'}
             </p>
 
             {/* Detail Talent Button using ButtonFrame.svg */}
             <Link
-              href="/creators/1"
+              href={`/creators/${selectedCreator?.documentId || '1'}`}
               className="relative w-55 h-10 cursor-pointer group mt-1"
             >
               <Image
@@ -150,12 +147,13 @@ export function CreatorShowcaseSection() {
             ref={carouselRef}
             className="flex-1 flex items-center justify-start lg:justify-center gap-x-2 overflow-x-auto scroll-smooth py-6 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
           >
-            {dataDummy.map((talent) => (
+            {creators.map((creator) => (
               <DetailTalentCard
-                key={talent.id}
-                isActive={selectedTalent === talent.id}
-                onClick={() => handleTalentClick(talent.id)}
-                name={talent.name}
+                key={creator.documentId}
+                isActive={selectedCreator?.documentId === creator.documentId}
+                onClick={() => handleTalentClick(creator)}
+                name={creator.name}
+                avatar={creator.avatar ? getStrapiMediaUrl(creator.avatar) : undefined}
               />
             ))}
           </div>

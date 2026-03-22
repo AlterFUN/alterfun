@@ -1,43 +1,53 @@
-'use client';
-import { Footer, MerchandiseCard } from '@/components';
-import { useState } from 'react';
+import { Footer } from '@/components';
 import {
-  merchandiseCreators,
-  merchandiseChapters,
-  merchandiseTypes,
-  sortOptions,
-} from '@/data/dummy';
-import {
-  MerchandiseFilterSidebar,
-  MerchandiseFilterDrawer,
-  MerchandiseSearchBar,
-  MerchandiseSortDropdown,
-  MerchandiseMobileToolbar,
-} from '@/components/merchandise';
-import { Pagination } from '@/components/molecules/Pagination';
+  getMerchandise,
+  getCreators,
+  getChapters,
+  getCategories,
+} from '@/lib/strapi';
+import { sortOptions } from '@/data/dummy';
+import { MerchandiseListingClient } from '@/components/merchandise/MerchandiseListingClient';
 
 /**
- * Merchandise listing page — displays a filterable, sortable grid of
- * merchandise items with desktop sidebar filters, mobile filter drawer,
- * search, sort controls, and pagination.
+ * Merchandise listing page — server component that fetches initial data
+ * from Strapi and passes to client component for interactive filtering,
+ * sorting, and pagination.
  */
-export default function Merchandise() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('Availability');
-  const [sortOpen, setSortOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [filterOpen, setFilterOpen] = useState(false);
-  const totalPages = 16;
-  const itemsPerPage = 7;
+export default async function Merchandise() {
+  // Fetch all merchandise and filter options from Strapi
+  const [merchandiseRes, creatorsRes, chaptersRes, categoriesRes] = await Promise.all(
+    [
+      getMerchandise(),
+      getCreators(),
+      getChapters(),
+      getCategories(),
+    ]
+  );
 
-  const creators = merchandiseCreators;
-  const chapters = merchandiseChapters;
-  const types = merchandiseTypes;
+  const merchandise = merchandiseRes.data || [];
 
-  const handleSortSelect = (option: string) => {
-    setSortBy(option);
-    setSortOpen(false);
-  };
+  // Extract unique creator names from merchandise
+  const creatorNames = Array.from(
+    new Set(
+      merchandise
+        .filter((item) => item.creator?.name)
+        .map((item) => item.creator!.name)
+    )
+  ).sort();
+
+  // Extract unique chapter titles from merchandise
+  const chapterTitles = Array.from(
+    new Set(
+      merchandise
+        .filter((item) => item.chapter?.title)
+        .map((item) => item.chapter!.title)
+    )
+  ).sort();
+
+  // Extract unique types from merchandise
+  const types = Array.from(
+    new Set(merchandise.map((item) => item.type))
+  ).filter(Boolean) as ('physical' | 'digital')[];
 
   return (
     <div className="bg-white font-sans min-h-screen">
@@ -53,61 +63,14 @@ export default function Merchandise() {
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 pb-12 flex gap-8">
-        {/* Desktop Filter Sidebar */}
-        <MerchandiseFilterSidebar
-          creators={creators}
-          chapters={chapters}
+        {/* Client component handles all interactive state */}
+        <MerchandiseListingClient
+          merchandise={merchandise}
+          creators={creatorNames}
+          chapters={chapterTitles}
           types={types}
+          sortOptions={sortOptions}
         />
-
-        {/* Mobile Filter Drawer */}
-        <MerchandiseFilterDrawer
-          open={filterOpen}
-          onClose={() => setFilterOpen(false)}
-          creators={creators}
-          chapters={chapters}
-          types={types}
-        />
-
-        {/* Main Content Area */}
-        <div className="flex-1 min-w-0">
-          {/* Search */}
-          <MerchandiseSearchBar value={searchQuery} onChange={setSearchQuery} />
-
-          {/* Mobile: Inline filter pills + sort icon */}
-          <MerchandiseMobileToolbar
-            onFilterOpen={() => setFilterOpen(true)}
-            sortBy={sortBy}
-            sortOpen={sortOpen}
-            onSortToggle={() => setSortOpen(!sortOpen)}
-            onSortSelect={handleSortSelect}
-            sortOptions={sortOptions}
-          />
-
-          {/* Desktop: Sort dropdown */}
-          <MerchandiseSortDropdown
-            sortBy={sortBy}
-            sortOpen={sortOpen}
-            onToggle={() => setSortOpen(!sortOpen)}
-            onSelect={handleSortSelect}
-            options={sortOptions}
-          />
-
-          {/* Product Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <MerchandiseCard key={i} id={i + 1} />
-            ))}
-          </div>
-
-          {/* Pagination */}
-          <Pagination
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={setCurrentPage}
-            itemsPerPage={itemsPerPage}
-          />
-        </div>
       </div>
 
       {/* Footer */}

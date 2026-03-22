@@ -5,18 +5,24 @@ import {
   MerchandiseCardHorizontal,
   QuestCard,
 } from '@/components';
-import { creatorChapters } from '@/data/dummy';
+import type { Chapter, Quest, Merchandise } from '@/types/strapi';
 import { Clock } from 'lucide-react';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 
-const merchandiseIds = ['1', '2', '3', '4', '5'];
-const questIds = ['1', '2', '3'];
+interface CreatorChapterSectionProps {
+  chapters: Chapter[];
+  quests: Quest[];
+  merchandise: Merchandise[];
+}
 
-export default function CreatorChapterSection() {
+export default function CreatorChapterSection({
+  chapters,
+  quests,
+  merchandise,
+}: CreatorChapterSectionProps) {
   const [selectedChapter, setSelectedChapter] = useState(0);
   const [activeDot, setActiveDot] = useState(0);
-  const chapters = creatorChapters;
   const desktopScrollRef = useRef<HTMLDivElement>(null);
   const mobileScrollRef = useRef<HTMLDivElement>(null);
   const questScrollRef = useRef<HTMLDivElement>(null);
@@ -47,7 +53,7 @@ export default function CreatorChapterSection() {
         <div className="flex gap-4 mb-6 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
           {chapters.map((chapter, i) => (
             <button
-              key={i}
+              key={chapter.documentId}
               onClick={() => setSelectedChapter(i)}
               className={`whitespace-nowrap px-4 py-2 rounded-lg text-sm font-bold cursor-pointer transition-all ${
                 selectedChapter === i
@@ -55,7 +61,7 @@ export default function CreatorChapterSection() {
                   : 'bg-white/20 backdrop-blur-xl text-white hover:bg-gray-200'
               }`}
             >
-              {chapter}
+              {chapter.title}
             </button>
           ))}
         </div>
@@ -74,21 +80,22 @@ export default function CreatorChapterSection() {
 
           {/* Chapter info — bottom left */}
           <div className=" relative">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="flex items-center gap-1 bg-danger-bg rounded px-2 py-1">
-                <Clock className="text-white fill-danger h-3 w-3" />
-                <span className="text-[10px] font-bold text-danger">
-                  6D : 23H : 30M
-                </span>
+            {chapters[selectedChapter]?.deadline && (
+              <div className="flex items-center gap-2 mb-2">
+                <div className="flex items-center gap-1 bg-danger-bg rounded px-2 py-1">
+                  <Clock className="text-white fill-danger h-3 w-3" />
+                  <span className="text-[10px] font-bold text-danger">
+                    {chapters[selectedChapter].deadline}
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
             <h3 className="font-dela-gothic-one font-bold text-white text-[20px] mt-2">
-              Chapter 0: Kargo Misterius
+              {chapters[selectedChapter]?.title || 'Chapter'}
             </h3>
             <p className="text-white/90 text-sm mt-2 leading-relaxed">
-              Kargo misterius mendarat! Wanaloka, hanya sedikit barang berharga
-              dari dunia lain. Cepat, rebut dan tukarkan koinmu sebelum
-              kehabisan!
+              {chapters[selectedChapter]?.description ||
+                'No description available.'}
             </p>
           </div>
 
@@ -118,11 +125,10 @@ export default function CreatorChapterSection() {
                 onScroll={handleDesktopScroll}
                 className="flex overflow-x-auto p-4 gap-x-4 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] snap-x snap-mandatory"
               >
-                {merchandiseIds.map((id) => (
-                  <div key={id} className="snap-center shrink-0">
+                {merchandise.slice(0, 5).map((item) => (
+                  <div key={item.documentId} className="snap-center shrink-0">
                     <MerchandiseCardHorizontal
-                      id={id}
-                      key={id}
+                      id={item.documentId}
                       showAvatar={false}
                     />
                   </div>
@@ -146,7 +152,7 @@ export default function CreatorChapterSection() {
             </div>
 
             <div className="flex justify-center gap-x-1.5">
-              {merchandiseIds.map((_, i) => (
+              {merchandise.slice(0, 5).map((_, i) => (
                 <span
                   key={i}
                   className={`h-2 rounded-full transition-all ${
@@ -168,8 +174,8 @@ export default function CreatorChapterSection() {
               ref={mobileScrollRef}
               className="flex overflow-x-auto gap-x-4 py-4 pl-4"
             >
-              {merchandiseIds.map((id) => (
-                <MerchandiseCard widthMobile={48} key={id} id={id} />
+              {merchandise.slice(0, 5).map((item) => (
+                <MerchandiseCard widthMobile={48} key={item.documentId} id={item.documentId} />
               ))}
             </div>
           </div>
@@ -183,9 +189,8 @@ export default function CreatorChapterSection() {
               ref={questScrollRef}
               className="flex overflow-x-auto relative gap-x-4 pl-4 lg:pl-0 -mr-80 md:mr-0 md:pr-4 md:gap-x-8 py-4 transition-all duration-300"
             >
-              {questIds.map((id) => (
-                // <div key={id} className="flex">
-                <QuestCard id={id} key={id} showAvatar={false} />
+              {quests.slice(0, 3).map((quest) => (
+                <QuestCard id={quest.documentId} key={quest.documentId} showAvatar={false} />
               ))}
             </div>
           </div>

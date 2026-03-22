@@ -1,6 +1,7 @@
 'use client';
 
-import { talents } from '@/data/dummy';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import type { Creator } from '@/types/strapi';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
@@ -21,29 +22,13 @@ const socialIcons = [
   { key: 'discord', icon: FaDiscord, label: 'Discord' },
 ];
 
-const characterOptions = [
-  {
-    id: 1,
-    talentId: 1,
-    avatarImage: '/images/example_quest_character.svg',
-  },
-  {
-    id: 2,
-    talentId: 5,
-    avatarImage: '/images/example_quest_character.svg',
-  },
-  {
-    id: 3,
-    talentId: 6,
-    avatarImage: '/images/example_quest_character.svg',
-  },
-];
-
 type CreatorHeroSectionProps = {
+  creator: Creator;
   onNextClick: () => void;
 };
 
 export default function CreatorHeroSection({
+  creator,
   onNextClick,
 }: CreatorHeroSectionProps) {
   const [selectedTalentId, setSelectedTalentId] = useState(1);
@@ -120,10 +105,10 @@ export default function CreatorHeroSection({
 
         <div className="absolute top-1/3 md:top-2/5 right-4 md:right-8 z-20 flex flex-col bg-white/20 backdrop-blur-sm rounded-xl py-2 gap-y-2">
           {[
-            { value: '5.7k', label: 'Subscriber' },
-            { value: '214k', label: 'Views' },
-            { value: '374', label: 'Contents' },
-            { value: 'Morning', label: 'Active Time' },
+            { value: creator.subscribers || 'N/A', label: 'Subscriber' },
+            { value: creator.views || 'N/A', label: 'Views' },
+            { value: creator.contents || 'N/A', label: 'Contents' },
+            { value: creator.active_since || 'N/A', label: 'Active Since' },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -140,34 +125,29 @@ export default function CreatorHeroSection({
         </div>
 
         <div className="absolute left-4 md:left-6 top-1/3 z-20 flex flex-col items-center">
-          {characterOptions.map((character) => {
-            const isActive = selectedTalentId === character.talentId;
-
-            return (
-              <div key={character.id} className="relative mb-4 last:mb-0">
-                <button
-                  type="button"
-                  onClick={() => handleCharacterClick(character.talentId)}
-                  aria-pressed={isActive}
-                  className={`w-10 h-10 md:w-11 md:h-11 rounded-full overflow-hidden bg-white cursor-pointer transition-all duration-200 shadow-lg border-2 ${
-                    isActive
-                      ? 'border-white scale-110 opacity-100'
-                      : 'border-white/30 opacity-55 grayscale-40 hover:opacity-90 hover:grayscale-0 hover:border-white'
-                  }`}
-                >
-                  <Image
-                    src={character.avatarImage}
-                    alt={`Character ${character.id}`}
-                    width={44}
-                    height={44}
-                    loading="lazy"
-                    quality={80}
-                    className="object-cover w-full h-full"
-                  />
-                </button>
-              </div>
-            );
-          })}
+          {creator.avatar && (
+            <div className="relative mb-4">
+              <button
+                type="button"
+                aria-pressed={selectedTalentId === 1}
+                className={`w-10 h-10 md:w-11 md:h-11 rounded-full overflow-hidden bg-white cursor-pointer transition-all duration-200 shadow-lg border-2 ${
+                  selectedTalentId === 1
+                    ? 'border-white scale-110 opacity-100'
+                    : 'border-white/30 opacity-55 grayscale-40 hover:opacity-90 hover:grayscale-0 hover:border-white'
+                }`}
+              >
+                <Image
+                  src={getStrapiMediaUrl(creator.avatar)}
+                  alt={creator.name}
+                  width={44}
+                  height={44}
+                  loading="lazy"
+                  quality={80}
+                  className="object-cover w-full h-full"
+                />
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="absolute top-1/6 right-4 md:right-8 z-20">
@@ -195,12 +175,11 @@ export default function CreatorHeroSection({
         <div className="relative max-w-7xl mx-auto flex flex-col gap-y-4">
           <div className="">
             <h1 className="font-dela-gothic-one text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-lg text-center">
-              {talents.find((talent) => talent.id === selectedTalentId)?.name ||
-                'Choose Talent'}
+              {creator.name}
             </h1>
             <p className="text-white/80 max-w-md text-center text-xs sm:text-sm md:text-base leading-relaxed  mt-2">
-              IP berbasis Role-Playing Game pertama di Indonesia. Ada
-              petualangan, tarung, teka-teki, dan lucu-lucuan!
+              {creator.bio ||
+                'IP berbasis Role-Playing Game pertama di Indonesia. Ada petualangan, tarung, teka-teki, dan lucu-lucuan!'}
             </p>
           </div>
 

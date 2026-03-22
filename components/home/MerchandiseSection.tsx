@@ -2,17 +2,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MerchandiseCard } from '@/components/molecules';
 import { number } from 'yup';
+import type { Merchandise } from '@/types/strapi';
 
 type MerchandiseSectionProps = {
   title: string;
   description?: string;
   numberOfItems?: number;
+  merchandise?: Merchandise[];
 };
 
 export function MerchandiseSection({
   title,
   description,
   numberOfItems,
+  merchandise = [],
 }: MerchandiseSectionProps) {
   return (
     <section className="px-4 sm:px-8 md:px-16 lg:px-20 py-8 sm:py-12 max-w-7xl mx-auto">
@@ -43,9 +46,13 @@ export function MerchandiseSection({
 
       {/* Merchandise Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-4 gap-4 mt-8">
-        {Array.from({ length: numberOfItems || 4 }).map((_, i) => (
-          <MerchandiseCard key={i} />
-        ))}
+        {merchandise.length > 0
+          ? merchandise.slice(0, numberOfItems || 4).map((item) => (
+              <MerchandiseCard key={item.documentId} merchandise={item} />
+            ))
+          : Array.from({ length: numberOfItems || 4 }).map((_, i) => (
+              <MerchandiseCard key={i} />
+            ))}
       </div>
     </section>
   );

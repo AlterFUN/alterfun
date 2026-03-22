@@ -1,8 +1,6 @@
-'use client';
-import { Footer, MerchandiseSection } from '@/components';
-import { useState } from 'react';
+import { Footer } from '@/components';
 import Link from 'next/link';
-import { productThumbnails } from '@/data/dummy';
+import { getMerchandiseById, getMerchandise, getStrapiMediaUrl, STRAPI_MEDIA_URL } from '@/lib/strapi';
 import { CheckoutModal } from '@/components/organisms/CheckoutModal';
 import {
   ProductImageGallery,
@@ -11,17 +9,45 @@ import {
   ShareModal,
   WaveDivider,
 } from '@/components/merchandise';
+import { MerchandiseDetailClient } from '@/components/merchandise/MerchandiseDetailClient';
+
+interface MerchandiseDetailPageProps {
+  params: Promise<{ id: string }>;
+}
 
 /**
- * Merchandise detail page — displays product images, info, pricing,
- * and related merchandise. Manages checkout modal and share modal
- * state at the page level, delegating UI to extracted components.
+ * Merchandise detail page — server component that fetches product data
+ * and related merchandise from Strapi, passes to client component for
+ * modal state management.
  */
-export default function MerchandiseDetail() {
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [shareModalOpen, setShareModalOpen] = useState(false);
+export default async function MerchandiseDetail({
+  params,
+}: MerchandiseDetailPageProps) {
+  const { id } = await params;
 
-  const thumbnails = productThumbnails;
+  // Fetch the specific merchandise item
+  const merchandiseRes = await getMerchandiseById(id);
+  const merchandise = merchandiseRes.data;
+
+  // Fetch related merchandise (same chapter or creator)
+  const allMerchandiseRes = await getMerchandise();
+  const allMerchandise = allMerchandiseRes.data || [];
+
+  const relatedMerchandise = allMerchandise
+    .filter((item) => item.documentId !== id)
+    .filter(
+      (item) =>
+        item.chapter?.documentId === merchandise?.chapter?.documentId ||
+        item.creator?.documentId === merchandise?.creator?.documentId
+    )
+    .slice(0, 4);
+
+  // Extract image URLs from merchandise using getStrapiMediaUrl
+  const thumbnails = merchandise?.images?.map((img) => getStrapiMediaUrl(img)) || [
+    '/images/placeholder.svg',
+  ];
+
+  const creatorDocumentId = merchandise?.creator?.documentId || '1';
 
   return (
     <section
@@ -40,7 +66,7 @@ export default function MerchandiseDetail() {
       {/* Back to Creator Page */}
       <div className="px-4 py-3 relative md:hidden">
         <Link
-          href="/creators/1"
+          href={`/creators/${creatorDocumentId}`}
           className="flex items-center gap-1 text-sm text-white hover:text-brand transition-colors font-medium"
         >
           <svg
@@ -59,42 +85,15 @@ export default function MerchandiseDetail() {
         </Link>
       </div>
 
-      {/* Product Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-0 py-4 sm:py-8 mt-12">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-          <ProductImageGallery thumbnails={thumbnails} />
-          <ProductInfo
-            onExchangeClick={() => setCheckoutOpen(true)}
-            onShareClick={() => setShareModalOpen(true)}
-          />
-        </div>
-      </section>
-
-      {/* Green Wave Divider */}
-      <WaveDivider />
-
-      {/* Related Merchandise */}
-      <section className="bg-white relative">
-        <MerchandiseSection title="Related Merchandise" numberOfItems={4} />
-      </section>
+      {/* Product Hero Section — Client component handles modal state */}
+      <MerchandiseDetailClient
+        merchandise={merchandise}
+        thumbnails={thumbnails}
+        relatedMerchandise={relatedMerchandise}
+      />
 
       {/* Footer */}
       <Footer />
-
-      {/* Sticky Bottom Action Bar — mobile only */}
-      <ProductStickyBar onExchangeClick={() => setCheckoutOpen(true)} />
-
-      {/* Share Modal — mobile only */}
-      <ShareModal
-        open={shareModalOpen}
-        onClose={() => setShareModalOpen(false)}
-      />
-
-      {/* Checkout Modal */}
-      <CheckoutModal
-        open={checkoutOpen}
-        onClose={() => setCheckoutOpen(false)}
-      />
     </section>
   );
 }
