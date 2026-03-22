@@ -13,19 +13,16 @@ export function JoinAsCreatorSection() {
         <div className="hidden md:block absolute w-3/4 left-0 h-full rounded-2xl">
           <Image
             src="/images/footer_bg.svg"
-            className="object-cover object-right"
+            className="object-cover object-right rounded-2xl"
             alt="Footer Background"
             fill
-            // loading="lazy"
+            loading="lazy"
             quality={80}
-            placeholder="blur"
-            priority
-            blurDataURL={shimmerBlur}
           />
           <div className="absolute h-full top-0 w-full bg-black/40 rounded-2xl" />
         </div>
 
-        <div className="h-96 w-full relative md:hidden -mb-32">
+        <div className="h-96 w-full relative md:hidden -mb-32 rounded-2xl">
           <Image
             src="/images/footer_bg.svg"
             className="object-cover object-left md:hidden w-full h-full rounded-2xl"
@@ -33,9 +30,7 @@ export function JoinAsCreatorSection() {
             fill
             // loading="lazy"
             quality={80}
-            placeholder="blur"
             priority
-            blurDataURL={shimmerBlur}
           />
           <div className="absolute h-full top-0 w-full bg-black/40 rounded-2xl" />
         </div>

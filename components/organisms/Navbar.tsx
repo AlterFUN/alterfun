@@ -1,4 +1,5 @@
 'use client';
+import { ButtonClose } from '@/components/atoms/ButtonClose';
 import { LoginButton } from '@/components/atoms/LoginButton';
 import { Spinner } from '@/components/atoms/Spinner';
 import { WalletTooltip } from '@/components/molecules/WalletTooltip';
@@ -6,7 +7,6 @@ import { CreatorModal } from '@/components/organisms/CreatorModal';
 import { useAccount } from '@/hooks';
 import { shimmerBlur } from '@/utils/image';
 import { shortenAddress } from '@/utils/utils';
-import { ButtonClose } from '@/components/atoms/ButtonClose';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -104,8 +104,6 @@ export const Navbar = () => {
               height={40}
               quality={80}
               priority
-              placeholder="blur"
-              blurDataURL={shimmerBlur}
             />
           </Link>
 

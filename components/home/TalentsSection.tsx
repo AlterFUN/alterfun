@@ -1,10 +1,9 @@
 'use client';
-import Image from 'next/image';
-import { useState } from 'react';
 import { DetailTalentCard } from '@/components/molecules';
-import { shimmerBlur } from '@/utils/image';
-import Link from 'next/link';
 import type { Creator } from '@/types/strapi';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
 
 interface TalentsSectionProps {
   creators?: Creator[];
@@ -12,14 +11,17 @@ interface TalentsSectionProps {
 
 export function TalentsSection({ creators = [] }: TalentsSectionProps) {
   const defaultTalents = [{ id: '1', name: 'Wanaloka' }];
-  const talents = creators.length > 0
-    ? creators.map((creator) => ({
-        id: creator.documentId,
-        name: creator.name,
-      }))
-    : defaultTalents;
+  const talents =
+    creators.length > 0
+      ? creators.map((creator) => ({
+          id: creator.documentId,
+          name: creator.name,
+        }))
+      : defaultTalents;
 
-  const [activeId, setActiveId] = useState<string | null>(talents[0]?.id || '1');
+  const [activeId, setActiveId] = useState<string | null>(
+    talents[0]?.id || '1',
+  );
 
   const handleCardClick = (id: string) => {
     setActiveId((prev) => (prev === id ? null : id));
@@ -37,8 +39,6 @@ export function TalentsSection({ creators = [] }: TalentsSectionProps) {
           height={500}
           loading="lazy"
           quality={80}
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
         />
       </div>
 
