@@ -83,6 +83,7 @@ export interface Creator extends StrapiBaseAttributes {
   views: string | null;
   contents: string | null;
   active_since: string | null;
+  chapters?: Chapter[];
 }
 
 export interface Chapter extends StrapiBaseAttributes {
@@ -91,6 +92,8 @@ export interface Chapter extends StrapiBaseAttributes {
   background: StrapiMedia | null;
   deadline: string | null;
   creator: Creator | null;
+  quests?: Quest[];
+  merchandises?: Merchandise[] | null;
 }
 
 export interface Quest extends StrapiBaseAttributes {
@@ -137,6 +140,7 @@ export interface Video extends StrapiBaseAttributes {
   youtube_url: string | null;
   thumbnail: StrapiMedia | null;
   creator: Creator | null;
+  chapter: Chapter | null;
 }
 
 export interface RegisteredUser extends StrapiBaseAttributes {

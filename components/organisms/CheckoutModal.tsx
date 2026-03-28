@@ -7,6 +7,7 @@ import { LoginButton } from '@/components/atoms/LoginButton';
 import { ButtonClose } from '@/components/atoms/ButtonClose';
 import { ElementFrame } from '@/components/atoms/ElementFrame';
 import { getStrapiMediaUrl } from '@/lib/strapi';
+import { useAccount } from '@/hooks/use-account';
 import type { Merchandise } from '@/types/strapi';
 
 interface CheckoutModalProps {
@@ -25,6 +26,7 @@ export function CheckoutModal({
   coinBalance,
 }: CheckoutModalProps) {
   const router = useRouter();
+  const { login } = useAccount();
   const [provinsi, setProvinsi] = useState('');
   const [kota, setKota] = useState('');
   const [kodePos, setKodePos] = useState('');
@@ -368,7 +370,13 @@ export function CheckoutModal({
 
         {/* ── Fixed Bottom Button ── */}
         <div className="shrink-0 px-6 pb-6 pt-3 md:flex md:justify-center md:items-center">
-          {canSubmit ? (
+          {!isLoggedIn ? (
+            <LoginButton
+              onClick={login}
+              label="Login to Exchange"
+              className="md:w-1/2 h-10 w-full"
+            />
+          ) : canSubmit ? (
             <LoginButton
               onClick={handleExchange}
               label={loading ? 'Processing…' : 'Exchange Now'}
@@ -379,9 +387,7 @@ export function CheckoutModal({
               disabled
               className="md:w-1/2 w-full h-10 rounded-full bg-gray-200 text-gray-400 font-bold text-sm cursor-not-allowed"
             >
-              {!isLoggedIn
-                ? 'Login Required'
-                : !sufficientBalance
+              {!sufficientBalance
                 ? 'Insufficient Balance'
                 : 'Fill All Fields'}
             </button>

@@ -45,7 +45,7 @@ export const DetailTalentCard = ({
           height={80}
           loading="lazy"
           quality={80}
-          className="relative z-10 w-20 h-20 object-contain object-bottom"
+          className="relative z-10 w-28 h-28 object-contain object-bottom"
         />
       </div>
 

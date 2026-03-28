@@ -53,14 +53,17 @@ function buildQueryString(options: FetchOptions = {}): string {
     } else if (Array.isArray(options.populate)) {
       options.populate.forEach((p) => params.append('populate', p));
     } else {
-      // Deep populate: populate[relation][populate]=*
+      // Populate object — always use object-key notation so that
+      // shallow (populate[avatar]=true) and deep
+      // (populate[chapters][populate][quests]=true) are consistent.
+      // Mixing array-index and object-key styles causes Strapi 400.
       const flattenPopulate = (
         obj: Record<string, unknown>,
         prefix = 'populate',
       ) => {
         Object.entries(obj).forEach(([key, value]) => {
           if (value === true || value === '*') {
-            params.append(`${prefix}[${key}][populate]`, '*');
+            params.append(`${prefix}[${key}]`, String(value));
           } else if (typeof value === 'object' && value !== null) {
             flattenPopulate(
               value as Record<string, unknown>,
@@ -182,6 +185,18 @@ export async function getCreatorById(
       populate: {
         avatar: true,
         category: true,
+        merchandises: true,
+        chapters: {
+          populate: {
+            quests: {
+              populate: '*',
+            },
+            merchandises: {
+              populate: '*',
+            },
+          },
+        },
+        videos: true,
       },
     },
     { data: null, meta: {} },
@@ -196,6 +211,21 @@ export async function getQuests(
   return strapiFetchSafe<StrapiResponse<Quest[]>>(
     'quests',
     { populate: '*', ...options },
+    { data: [], meta: {} },
+  );
+}
+
+export async function getQuestsByCreator(
+  creatorDocumentId: string,
+): Promise<StrapiResponse<Quest[]>> {
+  return strapiFetchSafe<StrapiResponse<Quest[]>>(
+    'quests',
+    {
+      populate: ['image', 'chapter', 'creator'],
+      filters: {
+        creator: { documentId: { $eq: creatorDocumentId } },
+      },
+    },
     { data: [], meta: {} },
   );
 }
@@ -224,6 +254,21 @@ export async function getMerchandise(
   return strapiFetchSafe<StrapiResponse<Merchandise[]>>(
     'merchandises',
     { populate: '*', ...options },
+    { data: [], meta: {} },
+  );
+}
+
+export async function getMerchandiseByCreator(
+  creatorDocumentId: string,
+): Promise<StrapiResponse<Merchandise[]>> {
+  return strapiFetchSafe<StrapiResponse<Merchandise[]>>(
+    'merchandises',
+    {
+      populate: '*',
+      filters: {
+        creator: { documentId: { $eq: creatorDocumentId } },
+      },
+    },
     { data: [], meta: {} },
   );
 }
@@ -330,9 +375,13 @@ export async function getBookmarksByUser(
     'bookmarks',
     {
       populate: {
-        quest: true,
+        quest: {
+          populate: '*',
+        },
         user: true,
-        merchandise: true,
+        merchandise: {
+          populate: '*',
+        },
       },
       filters: {
         user: { documentId: { $eq: userDocumentId } },
@@ -431,7 +480,9 @@ export async function getQuestSubmissionsByUser(
     'quest-submissions',
     {
       populate: {
-        quest: true,
+        quest: {
+          populate: '*',
+        },
         user: true,
       },
       filters: {

@@ -32,7 +32,9 @@ export default async function Home() {
 
   return (
     <div className="bg-white font-sans overflow-x-hidden">
-      <HeroSection />
+      <HeroSection
+        creators={creators[2]} // Pass the first creator to HeroSection for dynamic linking
+      />
       <EmpowerCreatorsSection />
       <TalentsSection creators={creators} />
       <QuestsSection quests={quests} />

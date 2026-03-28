@@ -1,7 +1,8 @@
+import { Creator } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
 
-export function HeroSection() {
+export function HeroSection({ creators }: { creators?: Creator | null }) {
   return (
     <div
       className="bg-cover bg-no-repeat relative h-[100svh] lg:h-screen"
@@ -43,7 +44,7 @@ export function HeroSection() {
           </p>
 
           <Link
-            href="/creators/1"
+            href={`/creators/${creators?.documentId || '1'}`}
             className="mt-4 lg:mt-12 inline-block hover:scale-105 transition-transform"
           >
             <Image
@@ -66,7 +67,7 @@ export function HeroSection() {
             width={1000}
             height={1000}
             priority
-            className="max-h-full w-auto object-contain object-bottom lg:object-center"
+            className="max-h-full w-auto object-contain object-bottom lg:object-center -right-6 lg:right-0 relative"
           />
         </div>
       </section>

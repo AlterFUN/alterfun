@@ -1,11 +1,10 @@
-import { shimmerBlur } from '@/utils/image';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import type { Quest } from '@/types/strapi';
+import { Clock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
-import { ElementFrame } from '@/components/atoms/ElementFrame';
-import { Clock } from 'lucide-react';
-import type { Quest } from '@/types/strapi';
-import { getStrapiMediaUrl } from '@/lib/strapi';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
@@ -60,9 +59,6 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
               width={300}
               height={200}
               loading="lazy"
-              quality={80}
-              placeholder="blur"
-              blurDataURL={shimmerBlur}
             />
           </div>
 

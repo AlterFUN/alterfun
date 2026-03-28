@@ -1,16 +1,7 @@
 import {
-  CreatorChapterSection,
-  CreatorHeroSection,
-  CreatorInfoModal,
-  CreatorVideosSection,
-  Footer,
-} from '@/components';
-import {
   getCreatorById,
-  getChaptersByCreator,
+  getMerchandiseByCreator,
   getVideosByCreator,
-  getQuests,
-  getMerchandise,
 } from '@/lib/strapi';
 import CreatorProfileClient from './CreatorProfileClient';
 
@@ -23,20 +14,16 @@ export default async function CreatorProfile({
 }: CreatorProfilePageProps) {
   const { id } = await params;
 
-  // Fetch creator and related data
-  const [creatorData, chaptersData, videosData, questsData, merchandiseData] =
-    await Promise.all([
-      getCreatorById(id),
-      getChaptersByCreator(id),
-      getVideosByCreator(id),
-      getQuests(),
-      getMerchandise(),
-    ]);
+  // Fetch creator (with chapters + quests populated) and related data
+  const [creatorData, videosData, merchandiseData] = await Promise.all([
+    getCreatorById(id),
+    getVideosByCreator(id),
+    getMerchandiseByCreator(id),
+  ]);
 
   const creator = creatorData.data;
-  const chapters = chaptersData.data || [];
+  const chapters = creator?.chapters ?? [];
   const videos = videosData.data || [];
-  const quests = questsData.data || [];
   const merchandise = merchandiseData.data || [];
 
   return (
@@ -54,7 +41,6 @@ export default async function CreatorProfile({
         creator={creator}
         chapters={chapters}
         videos={videos}
-        quests={quests}
         merchandise={merchandise}
       />
     </div>

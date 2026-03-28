@@ -15,9 +15,11 @@ interface CreatorShowcaseSectionProps {
  * Users can click talent cards at the bottom to switch the featured
  * creator with enter/exit animations.
  */
-export function CreatorShowcaseSection({ creators }: CreatorShowcaseSectionProps) {
+export function CreatorShowcaseSection({
+  creators,
+}: CreatorShowcaseSectionProps) {
   const [selectedCreator, setSelectedCreator] = useState<Creator | null>(
-    creators.length > 0 ? creators[0] : null
+    creators.length > 0 ? creators[0] : null,
   );
   const [isCharacterLeaving, setIsCharacterLeaving] = useState(false);
   const [isCharacterEntering, setIsCharacterEntering] = useState(false);
@@ -80,11 +82,10 @@ export function CreatorShowcaseSection({ creators }: CreatorShowcaseSectionProps
         <div className="flex flex-1 items-end px-4 sm:px-8 md:items-center md:px-12 z-10">
           <div className="max-w-md flex flex-col gap-3 items-center md:items-start text-center md:text-left w-full">
             <h1 className="font-dela-gothic-one text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white drop-shadow-lg">
-              {selectedCreator?.name || 'Choose Talent'}
+              {selectedCreator?.name}
             </h1>
             <p className="text-white/80 text-xs sm:text-sm md:text-base leading-relaxed drop-shadow-md">
-              {selectedCreator?.bio ||
-                'IP berbasis Role-Playing Game pertama di Indonesia. Ada petualangan, tarung, teka-teki, dan lucu-lucuan!'}
+              {selectedCreator?.bio}
             </p>
 
             {/* Detail Talent Button using ButtonFrame.svg */}
@@ -109,8 +110,12 @@ export function CreatorShowcaseSection({ creators }: CreatorShowcaseSectionProps
         {/* Character — centered on mobile, right on desktop */}
         <div className="flex justify-center items-center">
           <Image
-            src="/images/talent.svg"
-            alt="Creator Character"
+            src={
+              selectedCreator?.avatar
+                ? getStrapiMediaUrl(selectedCreator.avatar)
+                : '/assets/home/Talent-wanaloka.png'
+            }
+            alt={selectedCreator?.name || 'talent'}
             width={400}
             height={500}
             className={`w-60 sm:w-60 md:w-75 lg:w-87.5 h-auto drop-shadow-2xl transition-all duration-200 ease-out ${
@@ -153,7 +158,7 @@ export function CreatorShowcaseSection({ creators }: CreatorShowcaseSectionProps
                 isActive={selectedCreator?.documentId === creator.documentId}
                 onClick={() => handleTalentClick(creator)}
                 name={creator.name}
-                avatar={creator.avatar ? getStrapiMediaUrl(creator.avatar) : undefined}
+                creator={creator}
               />
             ))}
           </div>
