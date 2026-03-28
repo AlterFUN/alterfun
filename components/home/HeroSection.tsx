@@ -19,15 +19,15 @@ export function HeroSection() {
           </p>
 
           <p className="hidden lg:block font-dela-gothic-one sm:text-3xl lg:text-[32px] text-center lg:text-left leading-tight mt-1 text-2xl text-white ">
-            Selesaikan misinya, Kumpulin
+            Selesaikan <span className="text-accent">misinya</span>, Kumpulin
             <br />
-            koinnya, sikat Merch-nya!
+            <span className="text-accent">koinnya</span>, sikat <span className="text-accent">Merch-nya</span>!
           </p>
 
           <p className="lg:hidden font-dela-gothic-one sm:text-3xl lg:text-[32px] text-center lg:text-left leading-tight mt-1 text-2xl text-white">
-            Selesaikan misinya, Kumpulin koinnya, sikat
+            Selesaikan <span className="text-accent">misinya</span>, Kumpulin <span className="text-accent">koinnya</span>, sikat
             <br />
-            Merch-nya!
+            <span className="text-accent">Merch-nya</span>!
           </p>
 
           <Link
