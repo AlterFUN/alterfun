@@ -15,19 +15,56 @@ interface MerchandiseDetailClientProps {
   merchandise: Merchandise | null;
   thumbnails: string[];
   relatedMerchandise: Merchandise[];
+  userDocumentId: string | null;
+  coinBalance: number;
+  initialWishlisted?: boolean;
 }
 
 /**
- * Client component for merchandise detail page — handles modal state
- * for checkout and share modals.
+ * Client component for merchandise detail page — owns the canonical wishlist
+ * state and distributes it to every child that renders a wishlist button
+ * (ProductInfo, ProductImageGallery, ProductStickyBar).
  */
 export function MerchandiseDetailClient({
   merchandise,
   thumbnails,
   relatedMerchandise,
+  userDocumentId,
+  coinBalance,
+  initialWishlisted = false,
 }: MerchandiseDetailClientProps) {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
+
+  // ── Canonical wishlist state (single source of truth) ──────────────────
+  const [wishlisted, setWishlisted] = useState(initialWishlisted);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+
+  const handleWishlistToggle = async () => {
+    if (!merchandise?.documentId || !userDocumentId || wishlistLoading) return;
+    setWishlisted((prev) => !prev); // optimistic update
+    setWishlistLoading(true);
+    try {
+      const res = await fetch('/api/merchandise-wishlist/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          merchandiseDocumentId: merchandise.documentId,
+          userDocumentId,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setWishlisted(data.wishlisted);
+      } else {
+        setWishlisted((prev) => !prev); // revert on failure
+      }
+    } catch {
+      setWishlisted((prev) => !prev); // revert on error
+    } finally {
+      setWishlistLoading(false);
+    }
+  };
 
   if (!merchandise) {
     return (
@@ -44,11 +81,21 @@ export function MerchandiseDetailClient({
       {/* Product Hero Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-0 py-4 sm:py-8 mt-12">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-          <ProductImageGallery thumbnails={thumbnails} />
+          <ProductImageGallery
+            thumbnails={thumbnails}
+            wishlisted={wishlisted}
+            wishlistLoading={wishlistLoading}
+            wishlistDisabled={!userDocumentId}
+            onWishlistToggle={handleWishlistToggle}
+          />
           <ProductInfo
             merchandise={merchandise}
             onExchangeClick={() => setCheckoutOpen(true)}
             onShareClick={() => setShareModalOpen(true)}
+            wishlisted={wishlisted}
+            wishlistLoading={wishlistLoading}
+            wishlistDisabled={!userDocumentId}
+            onWishlistToggle={handleWishlistToggle}
           />
         </div>
       </section>
@@ -66,7 +113,13 @@ export function MerchandiseDetailClient({
       </section>
 
       {/* Sticky Bottom Action Bar — mobile only */}
-      <ProductStickyBar onExchangeClick={() => setCheckoutOpen(true)} />
+      <ProductStickyBar
+        onExchangeClick={() => setCheckoutOpen(true)}
+        wishlisted={wishlisted}
+        wishlistLoading={wishlistLoading}
+        wishlistDisabled={!userDocumentId}
+        onWishlistToggle={handleWishlistToggle}
+      />
 
       {/* Share Modal — mobile only */}
       <ShareModal
@@ -74,10 +127,13 @@ export function MerchandiseDetailClient({
         onClose={() => setShareModalOpen(false)}
       />
 
-      {/* Checkout Modal */}
+      {/* Checkout Modal — passes real merchandise + user data */}
       <CheckoutModal
         open={checkoutOpen}
         onClose={() => setCheckoutOpen(false)}
+        merchandise={merchandise}
+        userDocumentId={userDocumentId}
+        coinBalance={coinBalance}
       />
     </>
   );

@@ -1,3 +1,5 @@
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import { Creator } from '@/types/strapi';
 import Image from 'next/image';
 
 interface DetailTalentCardProps {
@@ -6,13 +8,14 @@ interface DetailTalentCardProps {
   onClick?: () => void;
   name?: string;
   avatar?: string;
+  creator?: Creator;
 }
 
 export const DetailTalentCard = ({
   isActive = false,
   onClick,
   name,
-  avatar,
+  creator,
 }: DetailTalentCardProps) => {
   return (
     <div
@@ -36,14 +39,13 @@ export const DetailTalentCard = ({
         />
         {/* Avatar — static, always centered */}
         <Image
-          src={avatar || '/images/example_talent.svg'}
+          src={getStrapiMediaUrl(creator?.avatar)}
           alt={name || 'talent'}
           width={80}
           height={80}
           loading="lazy"
           quality={80}
-          // style={{ width: 'auto', height: 'auto' }}
-          className="relative z-10"
+          className="relative z-10 w-28 h-28 object-contain object-bottom"
         />
       </div>
 

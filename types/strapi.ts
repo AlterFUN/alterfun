@@ -73,6 +73,17 @@ export interface Category extends StrapiBaseAttributes {
   slug: string;
 }
 
+export interface Character extends StrapiBaseAttributes {
+  name: string;
+  slug: string | null;
+  avatar: StrapiMedia | null;
+  full_image: StrapiMedia | null;
+  description: string | null;
+  is_default: boolean;
+  sort_order: number;
+  creator?: Creator | null;
+}
+
 export interface Creator extends StrapiBaseAttributes {
   name: string;
   username: string | null;
@@ -83,6 +94,14 @@ export interface Creator extends StrapiBaseAttributes {
   views: string | null;
   contents: string | null;
   active_since: string | null;
+  chapters?: Chapter[];
+  characters?: Character[];
+  active_time?: string | null;
+  instagram?: string | null;
+  x?: string | null;
+  youtube?: string | null;
+  twitch?: string | null;
+  discord?: string | null;
 }
 
 export interface Chapter extends StrapiBaseAttributes {
@@ -91,6 +110,8 @@ export interface Chapter extends StrapiBaseAttributes {
   background: StrapiMedia | null;
   deadline: string | null;
   creator: Creator | null;
+  quests?: Quest[];
+  merchandises?: Merchandise[] | null;
 }
 
 export interface Quest extends StrapiBaseAttributes {
@@ -137,6 +158,7 @@ export interface Video extends StrapiBaseAttributes {
   youtube_url: string | null;
   thumbnail: StrapiMedia | null;
   creator: Creator | null;
+  chapter: Chapter | null;
 }
 
 export interface RegisteredUser extends StrapiBaseAttributes {
@@ -163,6 +185,7 @@ export interface CoinTransaction extends StrapiBaseAttributes {
 export interface Bookmark extends StrapiBaseAttributes {
   user: RegisteredUser | null;
   quest: Quest | null;
+  merchandise: Merchandise | null;
 }
 
 export interface QuestSubmission extends StrapiBaseAttributes {

@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Box, CircleIcon, Minus, PercentCircleIcon, Plus } from 'lucide-react';
+import { Box, CircleIcon, Minus, PercentCircleIcon, Plus, Heart } from 'lucide-react';
 import { Share2 } from 'lucide-react';
 import { FaFireFlameCurved, FaInstagram, FaXTwitter } from 'react-icons/fa6';
 import type { Merchandise } from '@/types/strapi';
@@ -12,18 +12,28 @@ import type { Merchandise } from '@/types/strapi';
  * and action buttons. Displays product metadata (hot/stock/physical badges),
  * title, price with discount, creator link, description, quantity selector,
  * exchange button (desktop), and social share links (desktop).
+ *
+ * Wishlist state is owned by MerchandiseDetailClient and passed in as props.
  */
 
 interface ProductInfoProps {
   merchandise?: Merchandise;
   onExchangeClick: () => void;
   onShareClick: () => void;
+  wishlisted?: boolean;
+  wishlistLoading?: boolean;
+  wishlistDisabled?: boolean;
+  onWishlistToggle?: () => void;
 }
 
 export function ProductInfo({
   merchandise,
   onExchangeClick,
   onShareClick,
+  wishlisted = false,
+  wishlistLoading = false,
+  wishlistDisabled = false,
+  onWishlistToggle,
 }: ProductInfoProps) {
   const [quantity, setQuantity] = useState(1);
 
@@ -72,14 +82,31 @@ export function ProductInfo({
             </span>
           </span>
         </div>
-        <button
-          type="button"
-          onClick={onShareClick}
-          className="lg:hidden w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"
-          aria-label="Open share options"
-        >
-          <Share2 size={16} />
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Wishlist heart button — state from parent */}
+          <button
+            type="button"
+            onClick={onWishlistToggle}
+            disabled={wishlistDisabled || wishlistLoading}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+              wishlisted
+                ? 'bg-red-500 border-red-500 text-white'
+                : 'border-white/30 text-white hover:bg-white/10'
+            }`}
+            aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
+            <Heart size={16} className={wishlisted ? 'fill-white' : ''} />
+          </button>
+          {/* Share button — mobile only */}
+          <button
+            type="button"
+            onClick={onShareClick}
+            className="lg:hidden w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Open share options"
+          >
+            <Share2 size={16} />
+          </button>
+        </div>
       </div>
 
       {/* Title */}

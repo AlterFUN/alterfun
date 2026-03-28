@@ -15,23 +15,32 @@ import type { Quest } from '@/types/strapi';
 interface QuestDetailClientProps {
   quest: Quest | null;
   relatedQuests: Quest[];
+  userDocumentId: string | null;
+  userEmail: string | null;
+  initialBookmarked: boolean;
+  initialSubmitted: boolean;
 }
 
 /**
- * Quest detail client wrapper — manages interactive state (bookmarked,
- * participateOpen, submitted, showToast) and renders all components.
- * Receives quest data as props from the server component.
+ * Quest detail client wrapper — manages interactive state.
+ * Receives initial server-fetched values for bookmarked and submitted state.
+ * Persists bookmarks and submissions to Strapi via API routes.
  */
 export default function QuestDetailClient({
   quest,
   relatedQuests,
+  userDocumentId,
+  userEmail,
+  initialBookmarked,
+  initialSubmitted,
 }: QuestDetailClientProps) {
-  const [bookmarked, setBookmarked] = useState(false);
+  const [bookmarked, setBookmarked] = useState(initialBookmarked);
+  const [bookmarkLoading, setBookmarkLoading] = useState(false);
   const [participateOpen, setParticipateOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState(initialSubmitted);
   const [showToast, setShowToast] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmitSuccess = () => {
     setSubmitted(true);
     setShowToast(true);
   };
@@ -43,13 +52,46 @@ export default function QuestDetailClient({
     }
   }, [showToast]);
 
-  // Determine creator link from quest data
+  const handleBookmarkToggle = async () => {
+    if (!quest?.documentId || !userDocumentId || bookmarkLoading) return;
+
+    // Optimistic update
+    setBookmarked((prev) => !prev);
+    setBookmarkLoading(true);
+
+    try {
+      const res = await fetch('/api/bookmarks/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          questDocumentId: quest.documentId,
+          userDocumentId,
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        setBookmarked(data.bookmarked);
+      } else {
+        // Revert optimistic update on failure
+        setBookmarked((prev) => !prev);
+      }
+    } catch {
+      // Revert on network error
+      setBookmarked((prev) => !prev);
+    } finally {
+      setBookmarkLoading(false);
+    }
+  };
+
   const creatorLink = quest?.creator?.documentId
     ? `/creators/${quest.creator.documentId}`
     : '/creators/1';
 
+  console.log(quest, '<<< quest data in client'); // Debug log to check quest data
+
   return (
-    <div className="bg-white font-sans min-h-screen">
+    <div className="bg-white font-sans min-h-screen md:px-4">
       {/* Spacer for fixed navbar */}
       <div className="h-20" />
 
@@ -68,11 +110,11 @@ export default function QuestDetailClient({
 
       {/* Main Content */}
       <section className="max-w-7xl mx-auto py-8 px-4 lg:px-0">
-        <div className="flex flex-col lg:flex-row gap-8 relative ">
+        <div className="flex flex-col lg:flex-row gap-8 relative">
           <QuestDetailContent
             quest={quest}
             bookmarked={bookmarked}
-            onBookmarkToggle={() => setBookmarked(!bookmarked)}
+            onBookmarkToggle={handleBookmarkToggle}
           />
           <QuestSidebar
             quest={quest}
@@ -85,7 +127,7 @@ export default function QuestDetailClient({
 
       <QuestStickyBar
         bookmarked={bookmarked}
-        onBookmarkToggle={() => setBookmarked(!bookmarked)}
+        onBookmarkToggle={handleBookmarkToggle}
         submitted={submitted}
         onParticipateClick={() => setParticipateOpen(true)}
       />
@@ -97,7 +139,10 @@ export default function QuestDetailClient({
       <ParticipateModal
         open={participateOpen}
         onClose={() => setParticipateOpen(false)}
-        onSubmit={handleSubmit}
+        onSubmit={handleSubmitSuccess}
+        questDocumentId={quest?.documentId ?? null}
+        userDocumentId={userDocumentId}
+        userEmail={userEmail}
       />
 
       {/* Success Toast */}

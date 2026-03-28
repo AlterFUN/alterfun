@@ -1,11 +1,10 @@
-import { shimmerBlur } from '@/utils/image';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import type { Quest } from '@/types/strapi';
+import { Clock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
-import { ElementFrame } from '@/components/atoms/ElementFrame';
-import { Clock } from 'lucide-react';
-import type { Quest } from '@/types/strapi';
-import { getStrapiMediaUrl } from '@/lib/strapi';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
@@ -25,23 +24,24 @@ const statusConfig: Record<
   rejected: { label: '● Rejected', bg: 'bg-danger-bg', text: 'text-danger' },
 };
 
-export const QuestCard = ({
-  id = '1',
-  status,
-  showAvatar = true,
-  quest,
-}: QuestCardProps) => {
+export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
   // Use quest data if provided, otherwise fall back to hardcoded defaults
   const questId = quest?.documentId || id;
   const questTitle = quest?.title || 'Watch 2 Recent Videos';
+
   // example_quest.svg uses an embedded bitmap pattern that renders blank as a
-  // plain <img> tag (Next.js unoptimized mode). Use the character SVG instead
+  // plain <img> tag (Neoxt.js unoptimized mode). Use the character SVG instead
   // as a reliable fallback when no CMS image is set.
-  const questImage = quest?.image ? getStrapiMediaUrl(quest.image) : '/images/example_quest_character.svg';
+  const questImage = quest?.image
+    ? getStrapiMediaUrl(quest.image)
+    : '/images/example_quest_character.svg';
   const creatorName = quest?.creator?.name || 'Ryuumei Nymphaea';
-  const creatorAvatar = quest?.creator?.avatar ? getStrapiMediaUrl(quest.creator.avatar) : '/images/example_quest_character.svg';
+  const creatorAvatar = quest?.creator
+    ? getStrapiMediaUrl(quest.creator.avatar)
+    : '/images/example_quest_character.svg';
   const questReward = quest?.reward || '50 Coin';
   const chapterTitle = quest?.chapter?.title || 'Egghead Island';
+
   return (
     <ElementFrame
       variant="mobile"
@@ -59,9 +59,6 @@ export const QuestCard = ({
               width={300}
               height={200}
               loading="lazy"
-              quality={80}
-              placeholder="blur"
-              blurDataURL={shimmerBlur}
             />
           </div>
 
@@ -104,26 +101,25 @@ export const QuestCard = ({
         {/* Card body */}
         <div className="flex flex-col px-4 pt-4 pb-2">
           {/* Quest Title */}
-          <h2 className="text-black text-xs lg:text-lg font-bold">
+          <h2 className="text-black text-xs lg:text-sm font-bold">
             {questTitle}
           </h2>
 
           {/* Creator Info */}
           <div className="flex gap-x-2 items-center mt-1.5">
-            {showAvatar && (
-              <Image
-                src={creatorAvatar}
-                alt={creatorName}
-                width={32}
-                height={32}
-                loading="lazy"
-                className="hidden lg:block rounded-full shrink-0"
-                quality={80}
-              />
-            )}
+            {/* {showAvatar && ( */}
+            <Image
+              src={creatorAvatar}
+              alt={creatorName}
+              width={32}
+              height={32}
+              loading="lazy"
+              className="hidden lg:block rounded-full shrink-0"
+            />
+            {/* )} */}
             <div className="text-[12px] lg:text-[14px] text-muted">
-              <h4>{creatorName}</h4>
-              <p>{chapterTitle}</p>
+              <h4 className="text-xs">{creatorName}</h4>
+              <p className="text-xs">{chapterTitle}</p>
             </div>
           </div>
         </div>

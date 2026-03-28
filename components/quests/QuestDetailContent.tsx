@@ -3,6 +3,7 @@ import { Circle, Clock } from 'lucide-react';
 import Image from 'next/image';
 import { SaveIcon } from '@/components/atoms/SaveIcon';
 import type { Quest } from '@/types/strapi';
+import ReactMarkdown from 'react-markdown';
 
 /**
  * Main quest detail content with title, metadata, status badges,
@@ -106,14 +107,23 @@ export function QuestDetailContent({
           className="shrink-0 flex items-center justify-center cursor-pointer transition-all duration-300"
           aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark quest'}
         >
-          <SaveIcon
-            size={44}
-            saved={bookmarked}
-            color={bookmarked ? '#A080FF' : '#C4B5FD'}
-            accentColor={bookmarked ? '#03EC86' : '#A7F3D0'}
-            iconColor="#A080FF"
-            bgColor={bookmarked ? 'white' : '#F5F3FF'}
-          />
+          {bookmarked ? (
+            <Image
+              src={'/assets/global/btn_save_on.svg'}
+              alt="Save quest"
+              width={44}
+              height={44}
+              loading="lazy"
+            />
+          ) : (
+            <Image
+              src={'/assets/global/btn_save_off.svg'}
+              alt="Save quest"
+              width={44}
+              height={44}
+              loading="lazy"
+            />
+          )}
         </button>
       </div>
 
@@ -133,10 +143,9 @@ export function QuestDetailContent({
           <h3 className=" text-base text-black mb-3">Mission</h3>
           <div className="text-muted text-sm leading-relaxed space-y-4">
             {description ? (
-              <div
-                dangerouslySetInnerHTML={{ __html: description }}
-                className="prose prose-sm max-w-none"
-              />
+              <div className="prose prose-sm max-w-none">
+                <ReactMarkdown>{description}</ReactMarkdown>
+              </div>
             ) : (
               <p>No description available for this quest.</p>
             )}

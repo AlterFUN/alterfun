@@ -12,9 +12,19 @@ import { WishlistButton } from '@/components/atoms/WishlistButton';
 
 interface ProductImageGalleryProps {
   thumbnails: string[];
+  wishlisted?: boolean;
+  wishlistLoading?: boolean;
+  wishlistDisabled?: boolean;
+  onWishlistToggle?: () => void;
 }
 
-export function ProductImageGallery({ thumbnails }: ProductImageGalleryProps) {
+export function ProductImageGallery({
+  thumbnails,
+  wishlisted = false,
+  wishlistLoading = false,
+  wishlistDisabled = false,
+  onWishlistToggle,
+}: ProductImageGalleryProps) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [isImageLeaving, setIsImageLeaving] = useState(false);
   const [isImageEntering, setIsImageEntering] = useState(false);
@@ -78,8 +88,15 @@ export function ProductImageGallery({ thumbnails }: ProductImageGalleryProps) {
             } ${isImageEntering ? 'character-enter-right' : ''}`}
           />
         </div>
-        {/* 3D icon love */}
-        <WishlistButton size={55} className="absolute top-4 right-4 z-20" />
+        {/* 3D icon love — connected to real wishlist state */}
+        <WishlistButton
+          size={55}
+          className="absolute top-4 right-4 z-20"
+          wishlisted={wishlisted}
+          loading={wishlistLoading}
+          disabled={wishlistDisabled}
+          onToggle={onWishlistToggle}
+        />
       </div>
 
       {/* Thumbnails */}

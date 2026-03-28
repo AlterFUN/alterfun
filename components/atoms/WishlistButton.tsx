@@ -1,22 +1,32 @@
 'use client';
 
-import { useState } from 'react';
-
 interface WishlistButtonProps {
   size?: number;
   className?: string;
+  wishlisted?: boolean;
+  loading?: boolean;
+  disabled?: boolean;
+  onToggle?: () => void;
 }
 
+/**
+ * Wishlist heart button with 3D-style SVG icon.
+ * Accepts external state via props so it stays in sync with the
+ * actual wishlist API state managed by a parent component.
+ */
 export function WishlistButton({
   size = 55,
   className = '',
+  wishlisted = false,
+  loading = false,
+  disabled = false,
+  onToggle,
 }: WishlistButtonProps) {
-  const [wishlisted, setWishlisted] = useState(false);
-
   return (
     <button
-      onClick={() => setWishlisted((v) => !v)}
-      className={`hover:scale-105 transition-all duration-300 cursor-pointer ${className}`}
+      onClick={onToggle}
+      disabled={disabled || loading}
+      className={`hover:scale-105 transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${className}`}
       aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
     >
       <svg
@@ -27,7 +37,7 @@ export function WishlistButton({
         xmlns="http://www.w3.org/2000/svg"
       >
         <rect x="3.14062" width="40" height="40" rx="6" fill="#A080FF" />
-        {/* Background: white (default) → red (wishlisted) */}
+        {/* Background: white (default) → dark purple (wishlisted) */}
         <rect
           x="5.78906"
           y="3"

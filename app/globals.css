@@ -61,15 +61,14 @@ body {
 }
 
 .bg-creators {
-  background: url('../public/images/creators_mobile.png') no-repeat center
-    center;
+  background: url('../public/assets/home/Section-2.png') no-repeat center center;
   background-size: cover;
 }
 
 .bg-talents {
   background:
     #17171799,
-    url('../public/images/talent_bg_mobile.png') no-repeat center center;
+    url('../public/assets/home/Talent-background.png') no-repeat center center;
   background-size: cover;
 }
 
@@ -131,14 +130,15 @@ body {
   }
 
   .bg-creators {
-    background: url('../public/images/creators.svg') no-repeat center center;
+    background: url('../public/assets/home/Section-2.png') no-repeat center
+      center;
     background-size: cover;
   }
 
   .bg-talents {
     background:
       #17171799,
-      url('../public/images/talent_bg.png') no-repeat center center;
+      url('../public/assets/home/Talent-background.png') no-repeat center center;
     background-size: cover;
   }
 
