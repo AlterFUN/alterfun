@@ -11,6 +11,7 @@ import type {
   StrapiResponse,
   StrapiSingleResponse,
   Creator,
+  Character,
   Quest,
   Merchandise,
   Chapter,
@@ -186,6 +187,12 @@ export async function getCreatorById(
         avatar: true,
         category: true,
         merchandises: true,
+        characters: {
+          populate: {
+            avatar: true,
+            full_image: true,
+          },
+        },
         chapters: {
           populate: {
             quests: {
@@ -203,6 +210,40 @@ export async function getCreatorById(
   );
 }
 
+// ─── Characters ─────────────────────────────────────────────────────────────
+
+export async function getCharactersByCreator(
+  creatorDocumentId: string,
+): Promise<StrapiResponse<Character[]>> {
+  return strapiFetchSafe<StrapiResponse<Character[]>>(
+    'characters',
+    {
+      populate: '*',
+      filters: {
+        creator: { documentId: { $eq: creatorDocumentId } },
+      },
+      // sort: ['is_default:desc', 'sort_order:asc'],
+    },
+    { data: [], meta: {} },
+  );
+}
+
+/**
+ * Returns the creator's characters sorted so the default character is first.
+ * Falls back to the creator's legacy avatar if no characters exist.
+ */
+export function getSortedCharacters(creator: Creator): Character[] {
+  if (!creator.characters || creator.characters.length === 0) return [];
+
+  return [...creator.characters].sort((a, b) => {
+    // Default character always first
+    if (a.is_default && !b.is_default) return -1;
+    if (!a.is_default && b.is_default) return 1;
+    // Then by sort_order
+    return (a.sort_order ?? 0) - (b.sort_order ?? 0);
+  });
+}
+
 // ─── Quests ──────────────────────────────────────────────────────────────────
 
 export async function getQuests(
@@ -210,7 +251,16 @@ export async function getQuests(
 ): Promise<StrapiResponse<Quest[]>> {
   return strapiFetchSafe<StrapiResponse<Quest[]>>(
     'quests',
-    { populate: '*', ...options },
+    {
+      populate: {
+        image: true,
+        chapter: true,
+        creator: {
+          populate: '*',
+        },
+      },
+      ...options,
+    },
     { data: [], meta: {} },
   );
 }
@@ -221,7 +271,13 @@ export async function getQuestsByCreator(
   return strapiFetchSafe<StrapiResponse<Quest[]>>(
     'quests',
     {
-      populate: ['image', 'chapter', 'creator'],
+      populate: {
+        image: true,
+        chapter: true,
+        creator: {
+          populate: '*',
+        },
+      },
       filters: {
         creator: { documentId: { $eq: creatorDocumentId } },
       },
@@ -239,7 +295,9 @@ export async function getQuestById(
       populate: {
         image: true,
         chapter: true,
-        creator: true,
+        creator: {
+          populate: '*',
+        },
       },
     },
     { data: null, meta: {} },

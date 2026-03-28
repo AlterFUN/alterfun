@@ -52,14 +52,19 @@ export default async function QuestDetail({ params }: QuestDetailPageProps) {
       ]);
 
       initialBookmarked = (bookmarksRes.data || []).some(
-        (b) => b.quest?.documentId === id
+        (b) => b.quest?.documentId === id,
       );
 
       initialSubmitted = (submissionsRes.data || []).some(
-        (s) => s.quest?.documentId === id
+        (s) => s.quest?.documentId === id,
       );
     }
   }
+
+  console.log(
+    { questResponse, relatedQuestsResponse },
+    '<<< quest and related quests data',
+  ); // Debug log to check fetched data
 
   return (
     <QuestDetailClient

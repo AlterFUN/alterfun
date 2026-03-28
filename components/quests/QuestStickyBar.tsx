@@ -1,6 +1,7 @@
 'use client';
 
 import { LoginButton } from '@/components/atoms/LoginButton';
+import Image from 'next/image';
 
 /**
  * Mobile-only sticky bottom bar with bookmark and participate actions.
@@ -28,16 +29,23 @@ export function QuestStickyBar({
           onClick={onBookmarkToggle}
           className="shrink-0 w-12 h-12 border border-gray-200 rounded-xl flex items-center justify-center hover:bg-gray-50 transition-colors cursor-pointer"
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill={bookmarked ? '#844DFF' : 'none'}
-            stroke={bookmarked ? '#844DFF' : '#5C5C5C'}
-            strokeWidth="2"
-          >
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-          </svg>
+          {bookmarked ? (
+            <Image
+              src={'/assets/global/btn_save_on.svg'}
+              alt="Save quest"
+              width={44}
+              height={44}
+              loading="lazy"
+            />
+          ) : (
+            <Image
+              src={'/assets/global/btn_save_off.svg'}
+              alt="Save quest"
+              width={44}
+              height={44}
+              loading="lazy"
+            />
+          )}
         </button>
         {submitted ? (
           <button

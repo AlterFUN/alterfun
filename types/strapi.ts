@@ -73,6 +73,17 @@ export interface Category extends StrapiBaseAttributes {
   slug: string;
 }
 
+export interface Character extends StrapiBaseAttributes {
+  name: string;
+  slug: string | null;
+  avatar: StrapiMedia | null;
+  full_image: StrapiMedia | null;
+  description: string | null;
+  is_default: boolean;
+  sort_order: number;
+  creator?: Creator | null;
+}
+
 export interface Creator extends StrapiBaseAttributes {
   name: string;
   username: string | null;
@@ -84,6 +95,13 @@ export interface Creator extends StrapiBaseAttributes {
   contents: string | null;
   active_since: string | null;
   chapters?: Chapter[];
+  characters?: Character[];
+  active_time?: string | null;
+  instagram?: string | null;
+  x?: string | null;
+  youtube?: string | null;
+  twitch?: string | null;
+  discord?: string | null;
 }
 
 export interface Chapter extends StrapiBaseAttributes {

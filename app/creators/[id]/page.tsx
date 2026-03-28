@@ -1,5 +1,6 @@
 import {
   getCreatorById,
+  getCharactersByCreator,
   getMerchandiseByCreator,
   getVideosByCreator,
 } from '@/lib/strapi';
@@ -15,16 +16,27 @@ export default async function CreatorProfile({
   const { id } = await params;
 
   // Fetch creator (with chapters + quests populated) and related data
-  const [creatorData, videosData, merchandiseData] = await Promise.all([
-    getCreatorById(id),
-    getVideosByCreator(id),
-    getMerchandiseByCreator(id),
-  ]);
+  const [creatorData, videosData, merchandiseData, charactersData] =
+    await Promise.all([
+      getCreatorById(id),
+      getVideosByCreator(id),
+      getMerchandiseByCreator(id),
+      getCharactersByCreator(id),
+    ]);
 
   const creator = creatorData.data;
   const chapters = creator?.chapters ?? [];
   const videos = videosData.data || [];
   const merchandise = merchandiseData.data || [];
+
+  // Merge characters: prefer dedicated fetch (more reliable than nested populate)
+  const characters = charactersData.data || [];
+  if (creator && characters.length > 0) {
+    creator.characters = characters;
+  }
+
+  // DEBUG: check characters data from Strapi
+  console.log(charactersData, '<<< characters data for creator');
 
   return (
     <div
