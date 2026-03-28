@@ -437,12 +437,10 @@ export async function getBookmarksByUser(
           populate: '*',
         },
         user: true,
-        merchandise: {
-          populate: '*',
-        },
       },
       filters: {
         user: { documentId: { $eq: userDocumentId } },
+        quest: { documentId: { $notNull: true } },
       },
     },
     { data: [], meta: {} },

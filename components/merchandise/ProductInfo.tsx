@@ -12,52 +12,30 @@ import type { Merchandise } from '@/types/strapi';
  * and action buttons. Displays product metadata (hot/stock/physical badges),
  * title, price with discount, creator link, description, quantity selector,
  * exchange button (desktop), and social share links (desktop).
+ *
+ * Wishlist state is owned by MerchandiseDetailClient and passed in as props.
  */
 
 interface ProductInfoProps {
   merchandise?: Merchandise;
   onExchangeClick: () => void;
   onShareClick: () => void;
-  userDocumentId?: string | null;
-  initialWishlisted?: boolean;
+  wishlisted?: boolean;
+  wishlistLoading?: boolean;
+  wishlistDisabled?: boolean;
+  onWishlistToggle?: () => void;
 }
 
 export function ProductInfo({
   merchandise,
   onExchangeClick,
   onShareClick,
-  userDocumentId,
-  initialWishlisted = false,
+  wishlisted = false,
+  wishlistLoading = false,
+  wishlistDisabled = false,
+  onWishlistToggle,
 }: ProductInfoProps) {
   const [quantity, setQuantity] = useState(1);
-  const [wishlisted, setWishlisted] = useState(initialWishlisted);
-  const [wishlistLoading, setWishlistLoading] = useState(false);
-
-  const handleWishlistToggle = async () => {
-    if (!merchandise?.documentId || !userDocumentId || wishlistLoading) return;
-    setWishlisted((prev) => !prev); // optimistic update
-    setWishlistLoading(true);
-    try {
-      const res = await fetch('/api/merchandise-wishlist/toggle', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          merchandiseDocumentId: merchandise.documentId,
-          userDocumentId,
-        }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setWishlisted(data.wishlisted);
-      } else {
-        setWishlisted((prev) => !prev); // revert on failure
-      }
-    } catch {
-      setWishlisted((prev) => !prev); // revert on error
-    } finally {
-      setWishlistLoading(false);
-    }
-  };
 
   // Use merchandise data if provided, otherwise fall back to defaults
   const title = merchandise?.title || 'Jacket Exclusive';
@@ -105,11 +83,11 @@ export function ProductInfo({
           </span>
         </div>
         <div className="flex items-center gap-2">
-          {/* Wishlist heart button */}
+          {/* Wishlist heart button — state from parent */}
           <button
             type="button"
-            onClick={handleWishlistToggle}
-            disabled={!userDocumentId || wishlistLoading}
+            onClick={onWishlistToggle}
+            disabled={wishlistDisabled || wishlistLoading}
             className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
               wishlisted
                 ? 'bg-red-500 border-red-500 text-white'
