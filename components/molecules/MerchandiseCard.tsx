@@ -1,11 +1,10 @@
-import { shimmerBlur } from '@/utils/image';
+import { ElementFrame } from '@/components/atoms/ElementFrame';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import type { Merchandise } from '@/types/strapi';
 import { Box, CircleIcon, PercentCircleIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaFireFlameCurved } from 'react-icons/fa6';
-import { ElementFrame } from '@/components/atoms/ElementFrame';
-import type { Merchandise } from '@/types/strapi';
-import { getStrapiMediaUrl } from '@/lib/strapi';
 
 interface MerchandiseCardProps {
   id?: string | number;
@@ -21,11 +20,13 @@ export const MerchandiseCard = ({
   // Use merchandise data if provided, otherwise fall back to hardcoded defaults
   const merchandiseId = merchandise?.documentId || id;
   const merchandiseTitle = merchandise?.title || 'Merchandise Name';
-  const merchandiseImage = merchandise?.images && merchandise.images.length > 0
+  const merchandiseImage = merchandise?.images
     ? getStrapiMediaUrl(merchandise.images[0])
     : '/images/example_product.svg';
   const creatorName = merchandise?.creator?.name || 'Ryuumei Nymphaea';
-  const creatorAvatar = merchandise?.creator?.avatar ? getStrapiMediaUrl(merchandise.creator.avatar) : '/images/example_quest_character.svg';
+  const creatorAvatar = merchandise?.creator?.avatar
+    ? getStrapiMediaUrl(merchandise.creator.avatar)
+    : '/images/example_quest_character.svg';
   const chapterTitle = merchandise?.chapter?.title || 'Chapter Egghead Island';
   const price = merchandise?.price || 550000;
   const originalPrice = merchandise?.original_price || 700000;
@@ -59,9 +60,6 @@ export const MerchandiseCard = ({
             height={200}
             className="w-full rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
             loading="lazy"
-            quality={80}
-            placeholder="blur"
-            blurDataURL={shimmerBlur}
           />
 
           {/* Discount badge — top right on image */}
@@ -77,7 +75,9 @@ export const MerchandiseCard = ({
             {/* Physical/Digital badge */}
             <div className="w-fit bg-info-bg rounded-md py-1 pr-2 pl-1 flex items-center gap-x-1">
               <Box className="text-white fill-info" size={16} />
-              <p className="text-info text-xs font-bold">{merchandiseType === 'physical' ? 'Physical' : 'Digital'}</p>
+              <p className="text-info text-xs font-bold">
+                {merchandiseType === 'physical' ? 'Physical' : 'Digital'}
+              </p>
             </div>
 
             {/* Hot + Stock badges */}
@@ -90,7 +90,7 @@ export const MerchandiseCard = ({
               )}
               {stock && (
                 <div className="bg-warning-bg py-1 pr-2 pl-1 w-fit rounded-md flex items-center gap-x-1">
-                  <CircleIcon className="text-warning fill-warning" size={12} />
+                  <CircleIcon className="text-warning fill-warning" size={6} />
                   <p className="text-warning text-xs font-bold">{stock} Left</p>
                 </div>
               )}
@@ -129,10 +129,10 @@ export const MerchandiseCard = ({
               quality={80}
             />
             <div className="min-w-0">
-              <h4 className="text-[10px] md:text-xs text-muted truncate lg:whitespace-normal">
+              <h4 className="text-xs lg:text-sm text-muted truncate lg:whitespace-normal">
                 {creatorName}
               </h4>
-              <p className="text-[10px] md:text-xs text-muted/70 truncate lg:whitespace-normal">
+              <p className="text-xs lg:text-sm text-muted/70 truncate lg:whitespace-normal">
                 {chapterTitle}
               </p>
             </div>

@@ -12,19 +12,19 @@ export function JoinAsCreatorSection() {
         {/* Full-width background image — left to right */}
         <div className="hidden md:block absolute w-3/4 left-0 h-full rounded-2xl">
           <Image
-            src="/images/footer_bg.svg"
+            src="/assets/home/join-us.png"
             className="object-cover object-right rounded-2xl"
             alt="Footer Background"
             fill
             loading="lazy"
             quality={80}
           />
-          <div className="absolute h-full top-0 w-full bg-black/40 rounded-2xl" />
+          <div className="absolute h-full top-0 w-full bg-black/10 rounded-2xl" />
         </div>
 
         <div className="h-96 w-full relative md:hidden -mb-32 rounded-2xl">
           <Image
-            src="/images/footer_bg.svg"
+            src="/assets/home/join-us.png"
             className="object-cover object-left md:hidden w-full h-full rounded-2xl"
             alt="Footer Background"
             fill

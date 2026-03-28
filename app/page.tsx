@@ -28,6 +28,8 @@ export default async function Home() {
   // Home page shows up to 8 merchandise items
   const merchandise = merchandiseResponse.data ?? [];
 
+  console.log(merchandise, '<<< merchandise data'); // Debug log to check merchandise data
+
   return (
     <div className="bg-white font-sans overflow-x-hidden">
       <HeroSection />
@@ -36,7 +38,7 @@ export default async function Home() {
       <QuestsSection quests={quests} />
       <LearnMoreSection />
       <MerchandiseSection
-        title="Merchandise"
+        title="Tukar Sebelum Kehabisan"
         merchandise={merchandise}
         numberOfItems={4}
       />
