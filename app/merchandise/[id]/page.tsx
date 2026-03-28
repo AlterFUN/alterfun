@@ -1,36 +1,38 @@
 import { Footer } from '@/components';
 import Link from 'next/link';
-import { getMerchandiseById, getMerchandise, getStrapiMediaUrl, STRAPI_MEDIA_URL } from '@/lib/strapi';
-import { CheckoutModal } from '@/components/organisms/CheckoutModal';
 import {
-  ProductImageGallery,
-  ProductInfo,
-  ProductStickyBar,
-  ShareModal,
-  WaveDivider,
-} from '@/components/merchandise';
+  getMerchandiseById,
+  getMerchandise,
+  getStrapiMediaUrl,
+  getRegisteredUserByEmail,
+  getCoinBalancesByUser,
+  getMerchandiseWishlistByUser,
+} from '@/lib/strapi';
 import { MerchandiseDetailClient } from '@/components/merchandise/MerchandiseDetailClient';
+import { auth } from '@/server/auth';
 
 interface MerchandiseDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
 /**
- * Merchandise detail page — server component that fetches product data
- * and related merchandise from Strapi, passes to client component for
- * modal state management.
+ * Merchandise detail page — server component that fetches product data,
+ * the authenticated user's documentId, and their coin balance from Strapi.
+ * Passes all data to MerchandiseDetailClient for modal state management.
  */
 export default async function MerchandiseDetail({
   params,
 }: MerchandiseDetailPageProps) {
   const { id } = await params;
 
-  // Fetch the specific merchandise item
-  const merchandiseRes = await getMerchandiseById(id);
-  const merchandise = merchandiseRes.data;
+  // Fetch product + related in parallel with user session
+  const [session, merchandiseRes, allMerchandiseRes] = await Promise.all([
+    auth(),
+    getMerchandiseById(id),
+    getMerchandise(),
+  ]);
 
-  // Fetch related merchandise (same chapter or creator)
-  const allMerchandiseRes = await getMerchandise();
+  const merchandise = merchandiseRes.data;
   const allMerchandise = allMerchandiseRes.data || [];
 
   const relatedMerchandise = allMerchandise
@@ -42,12 +44,37 @@ export default async function MerchandiseDetail({
     )
     .slice(0, 4);
 
-  // Extract image URLs from merchandise using getStrapiMediaUrl
-  const thumbnails = merchandise?.images?.map((img) => getStrapiMediaUrl(img)) || [
-    '/images/placeholder.svg',
-  ];
+  const thumbnails =
+    merchandise?.images?.map((img) => getStrapiMediaUrl(img)) || [
+      '/images/placeholder.svg',
+    ];
 
   const creatorDocumentId = merchandise?.creator?.documentId || '1';
+
+  // ── User auth data ──────────────────────────────────────────────────────
+  let userDocumentId: string | null = null;
+  let coinBalance = 0;
+  let initialWishlisted = false;
+
+  if (session?.user?.email) {
+    const usersRes = await getRegisteredUserByEmail(session.user.email);
+    const registeredUser = usersRes.data?.[0];
+    userDocumentId = registeredUser?.documentId ?? null;
+
+    if (userDocumentId) {
+      const [balancesRes, wishlistRes] = await Promise.all([
+        getCoinBalancesByUser(userDocumentId),
+        getMerchandiseWishlistByUser(userDocumentId),
+      ]);
+      const balanceEntry = balancesRes.data?.[0];
+      coinBalance = balanceEntry?.amount ?? 0;
+
+      // Check if this specific merchandise is in the user's wishlist
+      initialWishlisted = (wishlistRes.data ?? []).some(
+        (b) => b.merchandise?.documentId === id
+      );
+    }
+  }
 
   return (
     <section
@@ -85,11 +112,14 @@ export default async function MerchandiseDetail({
         </Link>
       </div>
 
-      {/* Product Hero Section — Client component handles modal state */}
+      {/* Product Hero — client component handles modal state */}
       <MerchandiseDetailClient
         merchandise={merchandise}
         thumbnails={thumbnails}
         relatedMerchandise={relatedMerchandise}
+        userDocumentId={userDocumentId}
+        coinBalance={coinBalance}
+        initialWishlisted={initialWishlisted}
       />
 
       {/* Footer */}

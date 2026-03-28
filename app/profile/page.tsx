@@ -3,6 +3,7 @@ import {
   getCoinBalancesByUser,
   getOrderItemsByUser,
   getBookmarksByUser,
+  getMerchandiseWishlistByUser,
   getQuestSubmissionsByUser,
   getRegisteredUserByEmail,
 } from '@/lib/strapi';
@@ -30,20 +31,27 @@ export default async function ProfilePage() {
   const userDocId = registeredUser?.documentId;
 
   // Fetch user-specific data in parallel (only if we have a documentId)
-  const [coinBalancesRes, orderItemsRes, bookmarksRes, submissionsRes] =
+  const [coinBalancesRes, orderItemsRes, bookmarksRes, submissionsRes, merchandiseWishlistRes] =
     userDocId
       ? await Promise.all([
           getCoinBalancesByUser(userDocId),
           getOrderItemsByUser(userDocId),
           getBookmarksByUser(userDocId),
           getQuestSubmissionsByUser(userDocId),
+          getMerchandiseWishlistByUser(userDocId),
         ])
       : [
           { data: [], meta: {} },
           { data: [], meta: {} },
           { data: [], meta: {} },
           { data: [], meta: {} },
+          { data: [], meta: {} },
         ];
+
+  // Extract Merchandise objects from wishlist bookmarks
+  const wishlistMerchandise = (merchandiseWishlistRes.data ?? [])
+    .map((b) => b.merchandise)
+    .filter(Boolean);
 
   return (
     <ProfileClient
@@ -54,6 +62,7 @@ export default async function ProfilePage() {
       orderItems={orderItemsRes.data}
       bookmarkedQuests={bookmarksRes.data}
       questSubmissions={submissionsRes.data}
+      wishlistMerchandise={wishlistMerchandise as import('@/types/strapi').Merchandise[]}
     />
   );
 }

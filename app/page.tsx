@@ -13,24 +13,28 @@ import { getCreators, getMerchandise, getQuests } from '@/lib/strapi';
 
 export default async function Home() {
   const [creatorsResponse, questsResponse, merchandiseResponse] =
-    await Promise.all([getCreators(), getQuests(), getMerchandise()]);
+    await Promise.all([
+      getCreators({ pagination: { pageSize: 100 } }),
+      getQuests({ pagination: { pageSize: 100 } }),
+      getMerchandise({ pagination: { pageSize: 100 } }),
+    ]);
 
-  // Home page shows the first 6 creators — the full list lives at /creators.
-  // Slicing here prevents TalentsSection's overflow-hidden container from
-  // clipping rows of cards that exceed the viewport width.
-  const creators = (creatorsResponse.data ?? []).slice(0, 6);
-  const quests = questsResponse.data;
-  const merchandise = merchandiseResponse.data;
+  // Pass all creators — TalentsSection handles scrolling internally
+  const creators = creatorsResponse.data ?? [];
+
+  // Home page shows up to 8 quests; full list lives at the creator pages
+  const quests = (questsResponse.data ?? []).slice(0, 8);
+
+  // Home page shows up to 8 merchandise items
+  const merchandise = merchandiseResponse.data ?? [];
+
   return (
     <div className="bg-white font-sans overflow-x-hidden">
       <HeroSection />
-
       <EmpowerCreatorsSection />
       <TalentsSection creators={creators} />
       <QuestsSection quests={quests} />
-
       <LearnMoreSection />
-
       <MerchandiseSection
         title="Merchandise"
         merchandise={merchandise}

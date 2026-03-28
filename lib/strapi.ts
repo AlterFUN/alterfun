@@ -329,12 +329,34 @@ export async function getBookmarksByUser(
       populate: {
         quest: true,
         user: true,
+        merchandise: true,
       },
       filters: {
         user: { documentId: { $eq: userDocumentId } },
       },
     },
-    { data: [], meta: {} }
+    { data: [], meta: {} },
+    0 // no-cache: user-specific data must always be fresh
+  );
+}
+
+export async function getMerchandiseWishlistByUser(
+  userDocumentId: string
+): Promise<StrapiResponse<Bookmark[]>> {
+  return strapiFetchSafe<StrapiResponse<Bookmark[]>>(
+    'bookmarks',
+    {
+      populate: {
+        merchandise: true,
+        user: true,
+      },
+      filters: {
+        user: { documentId: { $eq: userDocumentId } },
+        merchandise: { documentId: { $notNull: true } },
+      },
+    },
+    { data: [], meta: {} },
+    0 // no-cache: user-specific data must always be fresh
   );
 }
 
@@ -351,7 +373,8 @@ export async function getCoinBalancesByUser(
         user: { documentId: { $eq: userDocumentId } },
       },
     },
-    { data: [], meta: {} }
+    { data: [], meta: {} },
+    0 // no-cache: user-specific data must always be fresh
   );
 }
 
@@ -373,7 +396,8 @@ export async function getOrderItemsByUser(
       },
       ...options,
     },
-    { data: [], meta: {} }
+    { data: [], meta: {} },
+    0 // no-cache: user-specific data must always be fresh
   );
 }
 
@@ -389,7 +413,8 @@ export async function getRegisteredUserByEmail(
         email: { $eq: email },
       },
     },
-    { data: [], meta: {} }
+    { data: [], meta: {} },
+    0 // no-cache: user-specific data must always be fresh
   );
 }
 
@@ -411,7 +436,8 @@ export async function getQuestSubmissionsByUser(
       },
       ...options,
     },
-    { data: [], meta: {} }
+    { data: [], meta: {} },
+    0 // no-cache: user-specific data must always be fresh
   );
 }
 

@@ -163,6 +163,7 @@ export interface CoinTransaction extends StrapiBaseAttributes {
 export interface Bookmark extends StrapiBaseAttributes {
   user: RegisteredUser | null;
   quest: Quest | null;
+  merchandise: Merchandise | null;
 }
 
 export interface QuestSubmission extends StrapiBaseAttributes {

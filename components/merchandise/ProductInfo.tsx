@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Box, CircleIcon, Minus, PercentCircleIcon, Plus } from 'lucide-react';
+import { Box, CircleIcon, Minus, PercentCircleIcon, Plus, Heart } from 'lucide-react';
 import { Share2 } from 'lucide-react';
 import { FaFireFlameCurved, FaInstagram, FaXTwitter } from 'react-icons/fa6';
 import type { Merchandise } from '@/types/strapi';
@@ -18,14 +18,46 @@ interface ProductInfoProps {
   merchandise?: Merchandise;
   onExchangeClick: () => void;
   onShareClick: () => void;
+  userDocumentId?: string | null;
+  initialWishlisted?: boolean;
 }
 
 export function ProductInfo({
   merchandise,
   onExchangeClick,
   onShareClick,
+  userDocumentId,
+  initialWishlisted = false,
 }: ProductInfoProps) {
   const [quantity, setQuantity] = useState(1);
+  const [wishlisted, setWishlisted] = useState(initialWishlisted);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+
+  const handleWishlistToggle = async () => {
+    if (!merchandise?.documentId || !userDocumentId || wishlistLoading) return;
+    setWishlisted((prev) => !prev); // optimistic update
+    setWishlistLoading(true);
+    try {
+      const res = await fetch('/api/merchandise-wishlist/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          merchandiseDocumentId: merchandise.documentId,
+          userDocumentId,
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setWishlisted(data.wishlisted);
+      } else {
+        setWishlisted((prev) => !prev); // revert on failure
+      }
+    } catch {
+      setWishlisted((prev) => !prev); // revert on error
+    } finally {
+      setWishlistLoading(false);
+    }
+  };
 
   // Use merchandise data if provided, otherwise fall back to defaults
   const title = merchandise?.title || 'Jacket Exclusive';
@@ -72,14 +104,31 @@ export function ProductInfo({
             </span>
           </span>
         </div>
-        <button
-          type="button"
-          onClick={onShareClick}
-          className="lg:hidden w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"
-          aria-label="Open share options"
-        >
-          <Share2 size={16} />
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Wishlist heart button */}
+          <button
+            type="button"
+            onClick={handleWishlistToggle}
+            disabled={!userDocumentId || wishlistLoading}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+              wishlisted
+                ? 'bg-red-500 border-red-500 text-white'
+                : 'border-white/30 text-white hover:bg-white/10'
+            }`}
+            aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
+            <Heart size={16} className={wishlisted ? 'fill-white' : ''} />
+          </button>
+          {/* Share button — mobile only */}
+          <button
+            type="button"
+            onClick={onShareClick}
+            className="lg:hidden w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Open share options"
+          >
+            <Share2 size={16} />
+          </button>
+        </div>
       </div>
 
       {/* Title */}

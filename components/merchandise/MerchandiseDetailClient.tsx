@@ -15,16 +15,22 @@ interface MerchandiseDetailClientProps {
   merchandise: Merchandise | null;
   thumbnails: string[];
   relatedMerchandise: Merchandise[];
+  userDocumentId: string | null;
+  coinBalance: number;
+  initialWishlisted?: boolean;
 }
 
 /**
  * Client component for merchandise detail page — handles modal state
- * for checkout and share modals.
+ * for checkout and share modals. Receives user auth data as props.
  */
 export function MerchandiseDetailClient({
   merchandise,
   thumbnails,
   relatedMerchandise,
+  userDocumentId,
+  coinBalance,
+  initialWishlisted = false,
 }: MerchandiseDetailClientProps) {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
@@ -49,6 +55,8 @@ export function MerchandiseDetailClient({
             merchandise={merchandise}
             onExchangeClick={() => setCheckoutOpen(true)}
             onShareClick={() => setShareModalOpen(true)}
+            userDocumentId={userDocumentId}
+            initialWishlisted={initialWishlisted}
           />
         </div>
       </section>
@@ -74,10 +82,13 @@ export function MerchandiseDetailClient({
         onClose={() => setShareModalOpen(false)}
       />
 
-      {/* Checkout Modal */}
+      {/* Checkout Modal — passes real merchandise + user data */}
       <CheckoutModal
         open={checkoutOpen}
         onClose={() => setCheckoutOpen(false)}
+        merchandise={merchandise}
+        userDocumentId={userDocumentId}
+        coinBalance={coinBalance}
       />
     </>
   );
