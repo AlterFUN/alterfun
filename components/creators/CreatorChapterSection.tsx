@@ -195,7 +195,9 @@ export default function CreatorChapterSection({
               Dapatkan merch spesial chapter ini!
             </h2>
             <div className="py-8 bg-black/40 rounded-2xl border border-white/20 text-center">
-              <p className="text-white/60 text-sm">Merchandise belum tersedia saat ini.</p>
+              <p className="text-white/60 text-sm">
+                Merchandise belum tersedia saat ini.
+              </p>
             </div>
           </div>
         )}
