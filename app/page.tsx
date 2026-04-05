@@ -14,8 +14,8 @@ export default async function Home() {
   const [creatorsResponse, questsResponse, merchandiseResponse] =
     await Promise.all([
       getCreators({ pagination: { pageSize: 100 } }),
-      getQuests({ pagination: { pageSize: 100 } }),
-      getMerchandise({ pagination: { pageSize: 100 } }),
+      getQuests({ pagination: { pageSize: 4 } }),
+      getMerchandise({ pagination: { pageSize: 4 } }),
     ]);
 
   // Pass all creators — TalentsSection handles scrolling internally
@@ -27,19 +27,16 @@ export default async function Home() {
   // Home page shows up to 8 merchandise items
   const merchandise = merchandiseResponse?.data ?? [];
 
-  console.log(creators[0], '<<< data');
-
   return (
     <div className="bg-white font-sans overflow-x-hidden">
       <HeroSection />
       <EmpowerCreatorsSection />
-      <TalentsSection creators={[creators[0]]} />
+      <TalentsSection creators={creators.length > 0 ? [creators[0]] : []} />
       <QuestsSection quests={quests} />
       <LearnMoreSection />
       <MerchandiseSection
         title="Tukar Sebelum Kehabisan"
         merchandise={merchandise}
-        numberOfItems={4}
       />
       <FAQSection />
       <JoinAsCreatorSection />

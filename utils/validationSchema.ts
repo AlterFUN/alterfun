@@ -31,6 +31,7 @@ export const registerCreatorSchema = Yup.object({
     .oneOf([true], "Please agree on the terms and conditions")
     .required("Please agree on the terms and conditions"),
   image: Yup.mixed<File>()
+    .nullable()
     .optional()
     .test(
       "fileSize",

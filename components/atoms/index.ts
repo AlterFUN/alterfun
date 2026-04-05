@@ -6,3 +6,4 @@ export * from './LoginButton';
 export * from './SubmitButton';
 export * from './CardFrame';
 export * from './LabeledTextInput';
+export * from './RenderIf';

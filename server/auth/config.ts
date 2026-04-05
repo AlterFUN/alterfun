@@ -1,4 +1,3 @@
-import { strapiClient } from "@/utils";
 import type { DefaultSession, NextAuthConfig } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
@@ -65,29 +64,18 @@ export const authConfig = {
   callbacks: {
     signIn: async ({ user }) => {
       try {
-        const registeredUsers = strapiClient.collection("registered-users");
-        const existing = await registeredUsers.find({
-          filters: {
+        // Delegate entirely to /api/users/create which is idempotent:
+        // it checks for an existing user THEN creates one if absent.
+        // Doing the check here too would create a race window → duplicate rows.
+        await fetch(`${process.env.NEXTAUTH_URL}/api/users/create`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            did: user.did,
             email: user.email,
-          },
+            wallet_address: user.wallet_address,
+          }),
         });
-        
-        // Check if user already exists
-        const userExists = existing?.data && existing.data.length > 0;
-        
-        if (!userExists) {
-          await fetch(`${process.env.NEXTAUTH_URL}/api/users/create`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              did: user.did,
-              email: user.email,
-              wallet_address: user.wallet_address,
-            }),
-          });
-        }
       } catch (e) {
         console.log("Error in signIn callback:", e);
       }

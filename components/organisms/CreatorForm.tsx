@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { shimmerBlur } from '@/utils/image';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useFormik } from 'formik';
 import { registerCreatorInitialValues, registerCreatorSchema } from '@/utils';
 import { AvatarUpload } from '@/components/molecules';
@@ -22,27 +22,64 @@ export function CreatorForm({
   const isDark = variant === 'dark';
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
+
+  // Hold the selected avatar file — lifted from AvatarUpload
+  const selectedImageRef = useRef<File | null>(null);
 
   const formik = useFormik({
     initialValues: registerCreatorInitialValues,
     validationSchema: registerCreatorSchema,
     onSubmit: async (values, { setSubmitting, resetForm }) => {
+      setSubmissionError(null);
       try {
+        // Build FormData so we can include the optional image file
+        const formData = new FormData();
+        formData.append('currentName', values.currentName);
+        formData.append('username', values.username);
+        formData.append('email', values.email);
+        formData.append('youtube', values.youtube || '');
+        formData.append('twitch', values.twitch || '');
+        formData.append('twitter', values.twitter || '');
+        formData.append('shortBio', values.shortBio);
+        formData.append('category', values.category);
+        if (selectedImageRef.current) {
+          formData.append('image', selectedImageRef.current);
+        }
+
         const res = await fetch('/api/creator-applications/create', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(values),
+          body: formData,
+          // Note: do NOT set Content-Type header — browser sets it with boundary
         });
 
         const data = await res.json();
-        console.log('Signup response:', data);
 
+        if (!res.ok) {
+          // Server returned a structured error message
+          setSubmissionError(
+            data?.error || 'Terjadi kesalahan. Silakan coba lagi.',
+          );
+          return;
+        }
+
+        // Success
         resetForm();
+        selectedImageRef.current = null;
+        setCurrentStep(1); // Explicitly reset to step 1
         setIsSubmitted(true);
 
+        // Show success screen for 2 seconds, then reset back to blank form
+        setTimeout(() => {
+          setIsSubmitted(false);
+          if (onSuccess) onSuccess();
+        }, 2000);
+
         return data;
-      } catch (err) {
-        console.error(err);
+      } catch {
+        setSubmissionError(
+          'Tidak dapat terhubung ke server. Periksa koneksi internet Anda dan coba lagi.',
+        );
       } finally {
         setSubmitting(false);
       }
@@ -135,15 +172,21 @@ export function CreatorForm({
         e.preventDefault();
         setCurrentStep((prev) => prev + 1);
       }
+      // Step 3: let the form's onSubmit fire naturally (button type="submit")
     },
     [currentStep, formik],
   );
 
   const handleClose = useCallback(() => {
-    setIsSubmitted(false);
-    setCurrentStep(1);
     if (onSuccess) {
+      // Modal context — call onClose immediately.
+      // The modal will unmount the form, so no need to reset local state
+      // (resetting before close causes a visible flash of the blank form).
       onSuccess();
+    } else {
+      // Inline form (no modal) — keep the success message visible so the
+      // user doesn't see a jarring reset. They can refresh if they want to
+      // submit again.
     }
   }, [onSuccess]);
 
@@ -236,7 +279,7 @@ export function CreatorForm({
               </div>
             )}
             <p
-              className={`text-ellipsis w-24 sm:text-sm hidden md:inline-block ${isDark ? 'text-white' : 'text-black'}`}
+              className={`text-ellipsis w-auto sm:text-sm hidden md:inline-block ${isDark ? 'text-white' : 'text-black'}`}
             >
               {stepLabels[step - 1]}
             </p>
@@ -254,7 +297,7 @@ export function CreatorForm({
         ))}
       </div>
 
-      {/* Success State — shown inline after submission */}
+      {/* ── Success State ──────────────────────────────────────────────────── */}
       {isSubmitted ? (
         <div className="w-full mt-6 flex flex-col items-center gap-4 py-8">
           <div className="w-16 h-16 rounded-full bg-accent flex items-center justify-center">
@@ -276,35 +319,16 @@ export function CreatorForm({
           <h3
             className={`font-dela-gothic-one text-lg ${isDark ? 'text-white' : 'text-black'}`}
           >
-            Pengajuan Diterima
+            Pengajuan Dikirim!
           </h3>
           <p
             className={`text-sm text-center ${isDark ? 'text-white/70' : 'text-muted'}`}
           >
             Terima kasih telah mendaftar. Kami akan meninjau pengajuanmu segera.
           </p>
-
-          <div className="flex justify-center mt-4">
-            <button
-              type="button"
-              className="cursor-pointer"
-              onClick={handleClose}
-            >
-              <Image
-                src="/images/next_button.svg"
-                alt="Selesai"
-                width={isDark ? 400 : 200}
-                height={isDark ? 88 : 48}
-                loading="lazy"
-                quality={80}
-                placeholder="blur"
-                blurDataURL={shimmerBlur}
-              />
-            </button>
-          </div>
         </div>
       ) : (
-        /* Form Steps */
+        /* ── Form Steps ──────────────────────────────────────────────────── */
         <form
           onSubmit={formik.handleSubmit}
           className="w-full mt-4 flex flex-col gap-4"
@@ -343,9 +367,15 @@ export function CreatorForm({
           )}
 
           {currentStep === 3 && (
-            <div className="flex flex-col gap-4">
-              {/* Avatar Upload */}
-              <AvatarUpload variant={variant} />
+            <div className="flex flex-col gap-4 -mt-2">
+              {/* Avatar Upload — notifies this form when a file is chosen */}
+              <AvatarUpload
+                variant={variant}
+                onFileChange={(file) => {
+                  selectedImageRef.current = file;
+                  formik.setFieldValue('image', file);
+                }}
+              />
 
               {/* Bio & Category */}
               {stepThreeFields.map((field) => (
@@ -387,6 +417,26 @@ export function CreatorForm({
                     )}
                 </div>
               </div>
+
+              {/* ── API Error Banner ────────────────────────────────────── */}
+              {submissionError && (
+                <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 flex items-start gap-2">
+                  <svg
+                    className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M12 9v2m0 4h.01M12 3a9 9 0 100 18A9 9 0 0012 3z"
+                    />
+                  </svg>
+                  <p className="text-sm text-red-700">{submissionError}</p>
+                </div>
+              )}
             </div>
           )}
 
@@ -394,19 +444,45 @@ export function CreatorForm({
           <div className="flex justify-center mt-6 sm:mt-8">
             <button
               type={currentStep === 3 ? 'submit' : 'button'}
-              className="cursor-pointer"
+              disabled={formik.isSubmitting}
+              className="cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               onClick={handleNextButton}
             >
-              <Image
-                src="/images/next_button.svg"
-                alt={currentStep === 3 ? 'Ajukan Permohonan' : 'Selanjutnya'}
-                width={400}
-                height={88}
-                loading="lazy"
-                quality={80}
-                placeholder="blur"
-                blurDataURL={shimmerBlur}
-              />
+              {formik.isSubmitting ? (
+                <div className="flex items-center justify-center gap-2 px-8 py-3 bg-brand rounded-full text-white font-bold text-sm min-w-[160px]">
+                  <svg
+                    className="animate-spin w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    />
+                  </svg>
+                  Mengirim...
+                </div>
+              ) : (
+                <Image
+                  src="/images/next_button.svg"
+                  alt={currentStep === 3 ? 'Ajukan Permohonan' : 'Selanjutnya'}
+                  width={400}
+                  height={88}
+                  loading="lazy"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={shimmerBlur}
+                />
+              )}
             </button>
           </div>
         </form>

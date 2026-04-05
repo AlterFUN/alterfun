@@ -4,6 +4,7 @@ import { LoginButton } from '@/components/atoms/LoginButton';
 import { Spinner } from '@/components/atoms/Spinner';
 import { WalletTooltip } from '@/components/molecules/WalletTooltip';
 import { CreatorModal } from '@/components/organisms/CreatorModal';
+import { LogoutConfirmModal } from '@/components/organisms/LogoutConfirmModal';
 import { useAccount } from '@/hooks';
 import { shimmerBlur } from '@/utils/image';
 import { shortenAddress } from '@/utils/utils';
@@ -17,6 +18,7 @@ export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileMenuVisible, setMobileMenuVisible] = useState(false);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
   const openMobileMenu = () => {
     setMobileMenuOpen(true);
@@ -37,6 +39,16 @@ export const Navbar = () => {
     }
   }, [mobileMenuOpen]);
   const { login, logout, session, status } = useAccount();
+
+  const handleLogoutRequest = () => {
+    closeMobileMenu();
+    setLogoutModalOpen(true);
+  };
+
+  const handleLogoutConfirm = () => {
+    setLogoutModalOpen(false);
+    logout();
+  };
   const walletAddress = session?.user?.wallet_address ?? '';
   const formattedWallet = shortenAddress(walletAddress);
   const pathname = usePathname();
@@ -152,7 +164,7 @@ export const Navbar = () => {
                   walletAddress={walletAddress}
                   formattedWallet={formattedWallet}
                   balance={0}
-                  onDisconnect={logout}
+                  onDisconnect={handleLogoutRequest}
                   email={session?.user?.email || ''}
                 />
               </>
@@ -255,10 +267,7 @@ export const Navbar = () => {
 
                   {/* Disconnect Button */}
                   <button
-                    onClick={() => {
-                      closeMobileMenu();
-                      logout();
-                    }}
+                    onClick={handleLogoutRequest}
                   >
                     <Image
                       src="/assets/global/button_logout.png"
@@ -305,10 +314,7 @@ export const Navbar = () => {
                     walletAddress={walletAddress}
                     formattedWallet={formattedWallet}
                     balance={0}
-                    onDisconnect={() => {
-                      closeMobileMenu();
-                      logout();
-                    }}
+                    onDisconnect={handleLogoutRequest}
                     email={session?.user?.email || ''}
                   />
                 </div>
@@ -320,6 +326,13 @@ export const Navbar = () => {
 
       {/* Creator Modal */}
       <CreatorModal open={open} onClose={() => setOpen(false)} />
+
+      {/* Logout Confirmation Modal */}
+      <LogoutConfirmModal
+        open={logoutModalOpen}
+        onConfirm={handleLogoutConfirm}
+        onCancel={() => setLogoutModalOpen(false)}
+      />
     </div>
   );
 };

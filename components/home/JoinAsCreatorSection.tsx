@@ -1,7 +1,6 @@
 'use client';
 
 import { CreatorForm } from '@/components/organisms/CreatorForm';
-import { shimmerBlur } from '@/utils/image';
 import Image from 'next/image';
 
 export function JoinAsCreatorSection() {
@@ -36,7 +35,7 @@ export function JoinAsCreatorSection() {
         </div>
 
         {/* Creator Card — overlaid on the right */}
-        <div className="relative z-10 border border-brand p-4 sm:p-6 md:py-8 rounded-[20px] flex flex-col gap-4 mx-4 my-8 bg-brand-bg/80 w-full md:w-auto md:min-w-95 md:max-w-115">
+        <div className="relative z-10 border border-brand p-4 sm:p-6 md:py-8 rounded-[20px] flex flex-col gap-4 mx-4 my-8 bg-brand-bg/80 w-full md:w-auto md:min-w-95 md:max-w-115 h-165 overflow-y-auto">
           <CreatorForm textLeft variant="dark" />
         </div>
       </div>

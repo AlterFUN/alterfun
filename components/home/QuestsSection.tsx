@@ -1,6 +1,7 @@
 import { QuestCard } from '@/components/molecules';
 import type { Quest } from '@/types/strapi';
 import Image from 'next/image';
+import RenderIf from '../atoms/RenderIf';
 
 interface QuestsSectionProps {
   quests?: Quest[];
@@ -30,11 +31,20 @@ export function QuestsSection({ quests = [] }: QuestsSectionProps) {
         style={{ height: 'auto' }}
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-4 w-full max-w-300">
-        {quests.slice(0, 4).map((quest) => (
-          <QuestCard key={quest.id} quest={quest} />
-        ))}
-      </div>
+      {/* Showing data when quest is available, otherwise show empty state */}
+      <RenderIf condition={quests.length > 0}>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-4 w-full max-w-300">
+          {quests.slice(0, 4).map((quest) => (
+            <QuestCard key={quest.id} quest={quest} />
+          ))}
+        </div>
+      </RenderIf>
+
+      <RenderIf condition={quests.length === 0}>
+        <div className="flex flex-col items-center gap-4">
+          <p className="text-muted text-sm">Belum ada misi saat ini.</p>
+        </div>
+      </RenderIf>
     </section>
   );
 }

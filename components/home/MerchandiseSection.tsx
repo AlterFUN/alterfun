@@ -2,6 +2,7 @@ import { MerchandiseCard } from '@/components/molecules';
 import type { Merchandise } from '@/types/strapi';
 import Image from 'next/image';
 import Link from 'next/link';
+import RenderIf from '../atoms/RenderIf';
 
 type MerchandiseSectionProps = {
   title: string;
@@ -12,7 +13,6 @@ type MerchandiseSectionProps = {
 
 export function MerchandiseSection({
   title,
-  numberOfItems,
   merchandise = [],
 }: MerchandiseSectionProps) {
   return (
@@ -43,21 +43,25 @@ export function MerchandiseSection({
       />
 
       {/* Merchandise Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-4 gap-4 mt-8">
-        {merchandise.length > 0
-          ? merchandise
-              .slice(0, numberOfItems || 4)
-              .map((item, index) => (
-                <MerchandiseCard
-                  key={item.documentId}
-                  merchandise={item}
-                  priority={index < 4}
-                />
-              ))
-          : Array.from({ length: numberOfItems || 4 }).map((_, i) => (
-              <MerchandiseCard key={i} priority={i < 4} />
-            ))}
-      </div>
+      <RenderIf condition={merchandise.length > 0}>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 md:gap-4 gap-4 mt-8">
+          {merchandise.map((item, index) => (
+            <MerchandiseCard
+              key={item.documentId}
+              merchandise={item}
+              priority={index < 4}
+            />
+          ))}
+        </div>
+      </RenderIf>
+
+      <RenderIf condition={merchandise.length === 0}>
+        <div className="flex flex-col items-center gap-4">
+          <p className="text-muted text-sm">
+            Merchandise belum tersedia saat ini.
+          </p>
+        </div>
+      </RenderIf>
     </section>
   );
 }

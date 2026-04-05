@@ -7,6 +7,14 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
+  // Use cheaper source maps in dev — full source maps balloon memory by ~1 GB
+  ...(isDev && {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    webpack: (config: any) => {
+      config.devtool = 'eval-cheap-source-map';
+      return config;
+    },
+  }),
   images: {
     // Skip the /_next/image proxy in development to avoid the
     // "resolved to private ip" error for localhost:1337 Strapi uploads.

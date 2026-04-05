@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { shimmerBlur } from '@/utils/image';
 
 interface AboutUsHeroSectionProps {
   onJoinClick: () => void;

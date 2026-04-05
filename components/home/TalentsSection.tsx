@@ -55,12 +55,14 @@ export function TalentsSection({ creators = [] }: TalentsSectionProps) {
   if (talents.length === 0) {
     return (
       <div className="bg-talents min-h-200 relative overflow-hidden flex flex-col items-center justify-center">
-        <Spinner />
+        <p className="text-white text-center mx-auto px-12">
+          Belum ada talent yang tersedia. Harap kembali lagi nanti.
+        </p>
       </div>
     );
   }
 
-  const activeTalent = talents.find((t) => t.documentId === activeId);
+  const activeTalent = talents?.find((t) => t?.documentId === activeId);
   const activeName = activeTalent?.name || '';
   const activeLink = `/creators/${activeTalent?.documentId || ''}`;
   const activeAvatarUrl = getStrapiMediaUrl(activeTalent?.avatar);
@@ -114,11 +116,11 @@ export function TalentsSection({ creators = [] }: TalentsSectionProps) {
               className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [scrollbar-width:none] flex-1 justify-center"
             >
               {talents.map((talent) => (
-                <div key={talent.documentId} className="shrink-0">
+                <div key={talent?.documentId} className="shrink-0">
                   <DetailTalentCard
-                    isActive={activeId === talent.documentId}
-                    onClick={() => handleCardClick(talent.documentId)}
-                    name={talent.name}
+                    isActive={activeId === talent?.documentId}
+                    onClick={() => handleCardClick(talent?.documentId)}
+                    name={talent?.name}
                     creator={talent}
                   />
                 </div>
