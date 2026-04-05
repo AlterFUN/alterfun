@@ -1,19 +1,18 @@
 'use client';
-import { Footer } from '@/components';
 import {
+  CollectionTab,
   ProfileHeader,
   ProfileTabNavigation,
-  CollectionTab,
   QuestTab,
 } from '@/components/profile';
-import { useState } from 'react';
 import type {
+  Bookmark,
   CoinBalance,
   Merchandise,
   OrderItem,
-  Bookmark,
   QuestSubmission,
 } from '@/types/strapi';
+import { useState } from 'react';
 
 type Tab = 'koleksi' | 'misi';
 
@@ -71,8 +70,6 @@ export default function ProfileClient({
           />
         )}
       </section>
-
-      <Footer />
     </div>
   );
 }

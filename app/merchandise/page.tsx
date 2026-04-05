@@ -15,14 +15,13 @@ import { MerchandiseListingClient } from '@/components/merchandise/MerchandiseLi
  */
 export default async function Merchandise() {
   // Fetch all merchandise and filter options from Strapi
-  const [merchandiseRes, creatorsRes, chaptersRes, categoriesRes] = await Promise.all(
-    [
+  const [merchandiseRes, creatorsRes, chaptersRes, categoriesRes] =
+    await Promise.all([
       getMerchandise(),
       getCreators(),
       getChapters(),
       getCategories(),
-    ]
-  );
+    ]);
 
   const merchandise = merchandiseRes.data || [];
 
@@ -31,8 +30,8 @@ export default async function Merchandise() {
     new Set(
       merchandise
         .filter((item) => item.creator?.name)
-        .map((item) => item.creator!.name)
-    )
+        .map((item) => item.creator!.name),
+    ),
   ).sort();
 
   // Extract unique chapter titles from merchandise
@@ -40,13 +39,13 @@ export default async function Merchandise() {
     new Set(
       merchandise
         .filter((item) => item.chapter?.title)
-        .map((item) => item.chapter!.title)
-    )
+        .map((item) => item.chapter!.title),
+    ),
   ).sort();
 
   // Extract unique types from merchandise
   const types = Array.from(
-    new Set(merchandise.map((item) => item.type))
+    new Set(merchandise.map((item) => item.type)),
   ).filter(Boolean) as ('physical' | 'digital')[];
 
   return (
@@ -72,9 +71,6 @@ export default async function Merchandise() {
           sortOptions={sortOptions}
         />
       </div>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }

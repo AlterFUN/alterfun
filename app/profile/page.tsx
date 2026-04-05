@@ -58,7 +58,7 @@ export default async function ProfilePage() {
     .map((b) => b.merchandise)
     .filter(Boolean);
 
-  console.log(bookmarksRes.data, '<<< bookmarked quests data'); // Debug log to check bookmarks data
+  // console.log(bookmarksRes.data, '<<< bookmarked quests data'); // Debug log to check bookmarks data
 
   return (
     <ProfileClient

@@ -10,12 +10,14 @@ interface MerchandiseCardProps {
   id?: string | number;
   widthMobile?: number;
   merchandise?: Merchandise;
+  priority?: boolean;
 }
 
 export const MerchandiseCard = ({
   id = '1',
   widthMobile = 44,
   merchandise,
+  priority = false,
 }: MerchandiseCardProps) => {
   // Use merchandise data if provided, otherwise fall back to hardcoded defaults
   const merchandiseId = merchandise?.documentId || id;
@@ -52,14 +54,16 @@ export const MerchandiseCard = ({
     >
       <Link href={`/merchandise/${merchandiseId}`} className="block">
         {/* Product image */}
-        <div className="relative rounded-2xl overflow-hidden">
+        <div className="relative rounded-2xl overflow-hidden flex flex-col">
           <Image
             src={merchandiseImage}
             alt={merchandiseTitle}
             width={300}
             height={200}
-            className="w-full rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
-            loading="lazy"
+            className="w-full h-auto rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
+            priority={priority}
+            loading={priority ? undefined : 'lazy'}
+            style={{ width: '100%', height: 'auto' }}
           />
 
           {/* Discount badge — top right on image */}

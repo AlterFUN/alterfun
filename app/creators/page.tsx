@@ -1,4 +1,3 @@
-import { Footer } from '@/components';
 import { CreatorShowcaseSection } from '@/components/creators';
 import { getCreators } from '@/lib/strapi';
 
@@ -22,7 +21,6 @@ export default async function Creators() {
     >
       <div className="bg-black/40 h-full w-full absolute" />
       <CreatorShowcaseSection creators={creators} />
-      <Footer />
     </div>
   );
 }

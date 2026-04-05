@@ -71,7 +71,11 @@ export const authConfig = {
             email: user.email,
           },
         });
-        if (existing?.data?.length === 0) {
+        
+        // Check if user already exists
+        const userExists = existing?.data && existing.data.length > 0;
+        
+        if (!userExists) {
           await fetch(`${process.env.NEXTAUTH_URL}/api/users/create`, {
             method: "POST",
             headers: {
@@ -85,7 +89,7 @@ export const authConfig = {
           });
         }
       } catch (e) {
-        console.log(e);
+        console.log("Error in signIn callback:", e);
       }
       return true;
     },

@@ -61,10 +61,10 @@ export default async function QuestDetail({ params }: QuestDetailPageProps) {
     }
   }
 
-  console.log(
-    { questResponse, relatedQuestsResponse },
-    '<<< quest and related quests data',
-  ); // Debug log to check fetched data
+  // console.log(
+  //   { questResponse, relatedQuestsResponse },
+  //   '<<< quest and related quests data',
+  // ); // Debug log to check fetched data
 
   return (
     <QuestDetailClient

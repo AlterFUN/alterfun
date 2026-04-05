@@ -118,9 +118,10 @@ export const Footer = () => {
             <Image
               src="/assets/home/button_up.png"
               alt="Scroll to top"
+              className="w-10 h-auto"
               width={40}
               height={40}
-              style={{ width: '40px', height: 'auto' }}
+              // style={{ width: 'auto', height: 'auto' }}
             />
           </button>
         </div>

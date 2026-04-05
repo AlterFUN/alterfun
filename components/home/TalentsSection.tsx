@@ -63,9 +63,7 @@ export function TalentsSection({ creators = [] }: TalentsSectionProps) {
   const activeTalent = talents.find((t) => t.documentId === activeId);
   const activeName = activeTalent?.name || '';
   const activeLink = `/creators/${activeTalent?.documentId || ''}`;
-  const activeAvatarUrl = activeTalent?.avatar
-    ? getStrapiMediaUrl(activeTalent.avatar)
-    : '/assets/home/Talent-wanaloka.png';
+  const activeAvatarUrl = getStrapiMediaUrl(activeTalent?.avatar);
 
   return (
     <div className="bg-talents min-h-200 relative overflow-hidden flex flex-col">
@@ -102,6 +100,7 @@ export function TalentsSection({ creators = [] }: TalentsSectionProps) {
               width={340}
               height={60}
               loading="lazy"
+              className="h-auto w-full"
             />
           </Link>
         </div>

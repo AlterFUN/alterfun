@@ -32,7 +32,7 @@ export const DetailTalentCard = ({
           height={110}
           loading="lazy"
           // quality={80}
-          // style={{ width: 'auto', height: 'auto' }}
+          style={{ width: ' ', height: 'auto' }}
           className={`absolute  -top-4.5 transition-all duration-300 ease-out pointer-events-none ${
             isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-75'
           }`}

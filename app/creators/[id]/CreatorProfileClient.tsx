@@ -5,9 +5,8 @@ import {
   CreatorHeroSection,
   CreatorInfoModal,
   CreatorVideosSection,
-  Footer,
 } from '@/components';
-import type { Creator, Chapter, Video, Merchandise } from '@/types/strapi';
+import type { Chapter, Creator, Merchandise, Video } from '@/types/strapi';
 import { useState } from 'react';
 
 interface CreatorProfileClientProps {
@@ -65,15 +64,12 @@ export default function CreatorProfileClient({
       <div className="-mb-8 -mt-4 lg:mt-0">
         <CreatorChapterSection
           chapter={selectedChapter}
-          merchandise={selectedChapter.merchandises || []}
-          quests={selectedChapter.quests || []}
+          merchandise={selectedChapter?.merchandises || []}
+          quests={selectedChapter?.quests || []}
         />
       </div>
 
       <CreatorVideosSection videos={videos} />
-
-      {/* Footer */}
-      <Footer />
 
       {/* Creator Info Modal */}
       <CreatorInfoModal

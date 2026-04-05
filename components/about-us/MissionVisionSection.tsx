@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { shimmerBlur } from '@/utils/image';
 
 /**
  * Mission & Vision section — shows responsive mission icon images
@@ -12,26 +11,20 @@ export function MissionVisionSection() {
       <div className="flex flex-col justify-center items-center gap-y-6 w-full max-w-4xl px-4 sm:px-8">
         {/* Icon/Image */}
         <Image
-          className="md:block hidden"
+          className="md:block hidden h-auto w-full"
           src="/images/mission.svg"
           alt="Mission Icon"
           width={600}
           height={200}
-          loading="lazy"
-          quality={80}
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
+          loading="eager"
         />
         <Image
-          className="md:hidden block"
+          className="md:hidden block h-auto w-full"
           src="/images/mission_mobile.svg"
           alt="Mission Icon"
           width={300}
           height={150}
           loading="lazy"
-          quality={80}
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
         />
 
         {/* Title */}

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useLogin, useLogout, usePrivy } from "@privy-io/react-auth";
-import { useRouter } from "next/navigation";
-import { signIn, signOut, useSession } from "next-auth/react";
+import { useLogin, useLogout, usePrivy } from '@privy-io/react-auth';
+import { useRouter } from 'next/navigation';
+import { signIn, signOut, useSession } from 'next-auth/react';
 
 export function useAccount() {
   const router = useRouter();
@@ -20,17 +20,18 @@ export function useAccount() {
         wallet_address: user.wallet?.address,
       };
 
-      await signIn("privy", {
+      await signIn('privy', {
         ...loginData,
         redirect: false,
       });
+      router.refresh();
     },
   });
 
   const { logout } = useLogout({
     onSuccess: async () => {
       await signOut({ redirect: false });
-      router.push("/");
+      router.push('/');
     },
   });
 

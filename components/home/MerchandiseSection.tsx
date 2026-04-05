@@ -47,11 +47,15 @@ export function MerchandiseSection({
         {merchandise.length > 0
           ? merchandise
               .slice(0, numberOfItems || 4)
-              .map((item) => (
-                <MerchandiseCard key={item.documentId} merchandise={item} />
+              .map((item, index) => (
+                <MerchandiseCard
+                  key={item.documentId}
+                  merchandise={item}
+                  priority={index < 4}
+                />
               ))
           : Array.from({ length: numberOfItems || 4 }).map((_, i) => (
-              <MerchandiseCard key={i} />
+              <MerchandiseCard key={i} priority={i < 4} />
             ))}
       </div>
     </section>

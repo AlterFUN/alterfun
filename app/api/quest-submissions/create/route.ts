@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/server/auth';
 
-const STRAPI_BASE = (process.env.STRAPI_URL || 'http://localhost:1337/api').replace(/\/api$/, '');
+const STRAPI_BASE = (
+  process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337/api'
+).replace(/\/api$/, '');
 const STRAPI_URL = `${STRAPI_BASE}/api`;
-const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN || '';
+const STRAPI_TOKEN = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN || '';
 
 export async function POST(req: Request) {
   try {
@@ -22,7 +24,10 @@ export async function POST(req: Request) {
     const file = formData.get('file') as File | null;
 
     if (!questDocumentId || !userDocumentId || !submission_link || !email) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Missing required fields' },
+        { status: 400 },
+      );
     }
 
     // ── 1. Upload file to Strapi (optional) ───────────────────────────────
@@ -42,7 +47,9 @@ export async function POST(req: Request) {
         const uploaded = await uploadRes.json();
         fileId = Array.isArray(uploaded) ? (uploaded[0]?.id ?? null) : null;
       } else {
-        console.warn('[Quest Submissions] File upload failed, continuing without file');
+        console.warn(
+          '[Quest Submissions] File upload failed, continuing without file',
+        );
       }
     }
 
@@ -78,6 +85,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true, submission: subData.data });
   } catch (error) {
     console.error('[Quest Submissions] Create failed:', error);
-    return NextResponse.json({ error: 'Failed to submit quest' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Failed to submit quest' },
+      { status: 500 },
+    );
   }
 }

@@ -36,7 +36,7 @@ export default async function CreatorProfile({
   }
 
   // DEBUG: check characters data from Strapi
-  console.log(charactersData, '<<< characters data for creator');
+  // console.log(charactersData, '<<< characters data for creator');
 
   return (
     <div

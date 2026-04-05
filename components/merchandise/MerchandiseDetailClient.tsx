@@ -13,7 +13,7 @@ import {
 
 interface MerchandiseDetailClientProps {
   merchandise: Merchandise | null;
-  thumbnails: string[];
+  thumbnails?: string[];
   relatedMerchandise: Merchandise[];
   userDocumentId: string | null;
   coinBalance: number;
@@ -107,7 +107,7 @@ export function MerchandiseDetailClient({
       <section className="bg-white relative">
         <MerchandiseSection
           title="Related Merchandise"
-          numberOfItems={4}
+          // numberOfItems={4}
           merchandise={relatedMerchandise}
         />
       </section>

@@ -13,18 +13,15 @@ interface AboutUsHeroSectionProps {
 export function AboutUsHeroSection({ onJoinClick }: AboutUsHeroSectionProps) {
   return (
     <section className="pt-32 lg:pt-44 w-full px-4 sm:px-8 md:px-12 flex flex-col justify-center items-center">
-      <div className="flex flex-col justify-center items-center gap-y-6 w-full max-w-4xl px-4 sm:px-8">
+      <div className="relative flex flex-col justify-center items-center gap-y-6 w-full max-w-4xl px-4 sm:px-8">
         {/* Logo */}
         <Image
           src="/images/logo_purple.svg"
-          className="w-32 sm:w-40 md:w-48"
+          className="w-32 sm:w-40 md:w-48 h-auto"
           alt="AlterFUN Logo"
           width={192}
           height={56}
-          priority
-          quality={80}
-          placeholder="blur"
-          blurDataURL={shimmerBlur}
+          loading="eager"
         />
 
         {/* Title */}
@@ -41,16 +38,14 @@ export function AboutUsHeroSection({ onJoinClick }: AboutUsHeroSectionProps) {
         </p>
 
         {/* Join Button */}
-        <button onClick={onJoinClick} className="mt-4 cursor-pointer">
+        <button onClick={onJoinClick} className="mt-4 cursor-pointer relative">
           <Image
             src="/images/join_button.svg"
             alt="Join Button"
             width={320}
             height={48}
-            loading="lazy"
-            quality={80}
-            placeholder="blur"
-            blurDataURL={shimmerBlur}
+            loading="eager"
+            className="w-full h-auto"
           />
         </button>
       </div>

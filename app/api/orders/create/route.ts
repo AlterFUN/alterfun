@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/server/auth';
 
-const STRAPI_URL = process.env.STRAPI_URL || 'http://localhost:1337/api';
-const STRAPI_TOKEN = process.env.STRAPI_API_TOKEN || '';
+const STRAPI_URL =
+  process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337/api';
+const STRAPI_TOKEN = process.env.NEXT_PUBLIC_STRAPI_API_TOKEN || '';
 
 const HEADERS = {
   Authorization: `Bearer ${STRAPI_TOKEN}`,
@@ -30,13 +31,16 @@ export async function POST(req: Request) {
     } = body;
 
     if (!merchandiseDocumentId || !userDocumentId) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Missing required fields' },
+        { status: 400 },
+      );
     }
 
     // ── 1. Fetch merchandise to get price ──────────────────────────────────
     const merRes = await fetch(
       `${STRAPI_URL}/merchandises/${merchandiseDocumentId}`,
-      { headers: HEADERS }
+      { headers: HEADERS },
     );
     if (!merRes.ok) throw new Error('Merchandise not found');
     const merData = await merRes.json();
@@ -46,7 +50,7 @@ export async function POST(req: Request) {
     // ── 2. Fetch user's coin balance ───────────────────────────────────────
     const balRes = await fetch(
       `${STRAPI_URL}/coin-balances?filters[user][documentId][$eq]=${userDocumentId}&populate=user`,
-      { headers: HEADERS }
+      { headers: HEADERS },
     );
     const balData = await balRes.json();
     const coinBalance = balData.data?.[0] ?? null;
@@ -54,8 +58,12 @@ export async function POST(req: Request) {
 
     if (currentAmount < merchandisePrice) {
       return NextResponse.json(
-        { error: 'Insufficient coin balance', currentAmount, required: merchandisePrice },
-        { status: 400 }
+        {
+          error: 'Insufficient coin balance',
+          currentAmount,
+          required: merchandisePrice,
+        },
+        { status: 400 },
       );
     }
 
@@ -122,6 +130,9 @@ export async function POST(req: Request) {
     });
   } catch (error) {
     console.error('[Orders] Create failed:', error);
-    return NextResponse.json({ error: 'Failed to create order' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Failed to create order' },
+      { status: 500 },
+    );
   }
 }

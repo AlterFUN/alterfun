@@ -28,8 +28,8 @@ function formatDate(dateString: string): string {
 
 export default function CreatorChapterSection({
   chapter,
-  merchandise,
-  quests,
+  merchandise = [],
+  quests = [],
 }: CreatorChapterSectionProps) {
   const [activeDot, setActiveDot] = useState(0);
 
@@ -92,7 +92,7 @@ export default function CreatorChapterSection({
           </div>
 
           {/* Desktop: merchandise carousel — overlay on right side */}
-          {merchandise.length > 0 && (
+          {merchandise?.length > 0 ? (
             <div className="hidden md:flex flex-col bg-black/80 border border-white rounded-2xl p-4 pb-0 h-56 w-120 relative">
               <p className="font-dela-gothic-one text-lg text-white mb-3">
                 Dapatkan merch spesial chapter ini!
@@ -156,11 +156,20 @@ export default function CreatorChapterSection({
                 ))}
               </div>
             </div>
+          ) : (
+            <div className="hidden md:flex flex-col bg-black/80 border border-white rounded-2xl p-4 h-56 w-120 items-center justify-center relative">
+              <p className="font-dela-gothic-one text-lg text-white mb-3 text-center">
+                Dapatkan merch spesial chapter ini!
+              </p>
+              <p className="text-white/60 text-sm text-center">
+                Merchandise belum tersedia saat ini.
+              </p>
+            </div>
           )}
         </div>
 
         {/* Mobile: merchandise scrollable section below chapter card */}
-        {merchandise.length > 0 && (
+        {merchandise?.length > 0 ? (
           <div className="mt-6 md:hidden">
             <h2 className="font-dela-gothic-one text-lg text-white mb-4">
               Dapatkan merch spesial chapter ini!
@@ -180,10 +189,19 @@ export default function CreatorChapterSection({
               </div>
             </div>
           </div>
+        ) : (
+          <div className="mt-6 md:hidden">
+            <h2 className="font-dela-gothic-one text-lg text-white mb-4">
+              Dapatkan merch spesial chapter ini!
+            </h2>
+            <div className="py-8 bg-black/40 rounded-2xl border border-white/20 text-center">
+              <p className="text-white/60 text-sm">Merchandise belum tersedia saat ini.</p>
+            </div>
+          </div>
         )}
 
         {/* Misi — quests for this chapter */}
-        {quests.length > 0 && (
+        {quests?.length > 0 && (
           <div className="md:-mt-8 md:bg-black/80 md:mx-8 relative rounded-2xl md:py-8 md:px-4 transition-all duration-300">
             <h2 className="font-dela-gothic-one text-lg text-white mb-2">
               Misi

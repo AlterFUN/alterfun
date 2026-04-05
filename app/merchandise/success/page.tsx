@@ -1,7 +1,6 @@
 'use client';
 import {
   ExchangeSuccessHeroSection,
-  Footer,
   NewQuestsAvailableSection,
 } from '@/components';
 
@@ -27,8 +26,6 @@ export default function ExchangeSuccessPage() {
       </div>
 
       <NewQuestsAvailableSection />
-
-      <Footer />
     </div>
   );
 }

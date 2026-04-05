@@ -1,15 +1,14 @@
-import { Footer } from '@/components';
-import Link from 'next/link';
-import {
-  getMerchandiseById,
-  getMerchandise,
-  getStrapiMediaUrl,
-  getRegisteredUserByEmail,
-  getCoinBalancesByUser,
-  getMerchandiseWishlistByUser,
-} from '@/lib/strapi';
 import { MerchandiseDetailClient } from '@/components/merchandise/MerchandiseDetailClient';
+import {
+  getCoinBalancesByUser,
+  getMerchandise,
+  getMerchandiseById,
+  getMerchandiseWishlistByUser,
+  getRegisteredUserByEmail,
+  getStrapiMediaUrl,
+} from '@/lib/strapi';
 import { auth } from '@/server/auth';
+import Link from 'next/link';
 
 interface MerchandiseDetailPageProps {
   params: Promise<{ id: string }>;
@@ -35,20 +34,7 @@ export default async function MerchandiseDetail({
   const merchandise = merchandiseRes.data;
   const allMerchandise = allMerchandiseRes.data || [];
 
-  const relatedMerchandise = allMerchandise
-    .filter((item) => item.documentId !== id)
-    .filter(
-      (item) =>
-        item.chapter?.documentId === merchandise?.chapter?.documentId ||
-        item.creator?.documentId === merchandise?.creator?.documentId
-    )
-    .slice(0, 4);
-
-  const thumbnails =
-    merchandise?.images?.map((img) => getStrapiMediaUrl(img)) || [
-      '/images/placeholder.svg',
-    ];
-
+  const thumbnails = merchandise?.images?.map((img) => getStrapiMediaUrl(img));
   const creatorDocumentId = merchandise?.creator?.documentId || '1';
 
   // ── User auth data ──────────────────────────────────────────────────────
@@ -71,7 +57,7 @@ export default async function MerchandiseDetail({
 
       // Check if this specific merchandise is in the user's wishlist
       initialWishlisted = (wishlistRes.data ?? []).some(
-        (b) => b.merchandise?.documentId === id
+        (b) => b.merchandise?.documentId === id,
       );
     }
   }
@@ -116,14 +102,11 @@ export default async function MerchandiseDetail({
       <MerchandiseDetailClient
         merchandise={merchandise}
         thumbnails={thumbnails}
-        relatedMerchandise={relatedMerchandise}
+        relatedMerchandise={allMerchandise}
         userDocumentId={userDocumentId}
         coinBalance={coinBalance}
         initialWishlisted={initialWishlisted}
       />
-
-      {/* Footer */}
-      <Footer />
     </section>
   );
 }

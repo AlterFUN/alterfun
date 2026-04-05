@@ -1,4 +1,3 @@
-import { Footer } from '@/components';
 import {
   EmpowerCreatorsSection,
   FAQSection,
@@ -20,23 +19,21 @@ export default async function Home() {
     ]);
 
   // Pass all creators — TalentsSection handles scrolling internally
-  const creators = creatorsResponse.data ?? [];
+  const creators = creatorsResponse?.data ?? [];
 
   // Home page shows up to 8 quests; full list lives at the creator pages
-  const quests = (questsResponse.data ?? []).slice(0, 8);
+  const quests = (questsResponse?.data ?? []).slice(0, 8);
 
   // Home page shows up to 8 merchandise items
-  const merchandise = merchandiseResponse.data ?? [];
+  const merchandise = merchandiseResponse?.data ?? [];
 
-  console.log(merchandise, '<<< merchandise data'); // Debug log to check merchandise data
+  console.log(creators[0], '<<< data');
 
   return (
     <div className="bg-white font-sans overflow-x-hidden">
-      <HeroSection
-        creators={creators[2]} // Pass the first creator to HeroSection for dynamic linking
-      />
+      <HeroSection />
       <EmpowerCreatorsSection />
-      <TalentsSection creators={creators} />
+      <TalentsSection creators={[creators[0]]} />
       <QuestsSection quests={quests} />
       <LearnMoreSection />
       <MerchandiseSection
@@ -46,7 +43,6 @@ export default async function Home() {
       />
       <FAQSection />
       <JoinAsCreatorSection />
-      <Footer />
     </div>
   );
 }

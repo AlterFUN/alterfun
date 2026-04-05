@@ -11,7 +11,7 @@ import { WishlistButton } from '@/components/atoms/WishlistButton';
  */
 
 interface ProductImageGalleryProps {
-  thumbnails: string[];
+  thumbnails?: string[];
   wishlisted?: boolean;
   wishlistLoading?: boolean;
   wishlistDisabled?: boolean;
@@ -19,7 +19,7 @@ interface ProductImageGalleryProps {
 }
 
 export function ProductImageGallery({
-  thumbnails,
+  thumbnails = [],
   wishlisted = false,
   wishlistLoading = false,
   wishlistDisabled = false,
@@ -75,7 +75,7 @@ export function ProductImageGallery({
         {/* Product overlay */}
         <div className="relative z-10 w-[70%] h-[70%]">
           <Image
-            src={thumbnails[selectedImage]}
+            src={thumbnails?.[selectedImage]}
             alt="Product"
             width={400}
             height={400}
@@ -94,7 +94,7 @@ export function ProductImageGallery({
           className="absolute top-4 right-4 z-20"
           wishlisted={wishlisted}
           loading={wishlistLoading}
-          disabled={wishlistDisabled}
+          disabled={wishlistDisabled} //when user is not logged in, disable the button and show tooltip on hover
           onToggle={onWishlistToggle}
         />
       </div>

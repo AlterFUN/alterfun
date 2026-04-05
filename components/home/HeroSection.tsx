@@ -1,8 +1,7 @@
-import { Creator } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
 
-export function HeroSection({ creators }: { creators?: Creator | null }) {
+export function HeroSection() {
   return (
     <div
       className="bg-cover bg-no-repeat relative h-[100svh] lg:h-screen"
@@ -19,11 +18,10 @@ export function HeroSection({ creators }: { creators?: Creator | null }) {
           <Image
             src="/images/logo.svg"
             alt="Logo alterfun"
-            className="w-36 md:w-52 mb-3 lg:mb-12"
+            className="w-36 md:w-52 mb-3 lg:mb-12 h-auto"
             width={200}
             height={100}
-            quality={80}
-            priority
+            loading="eager"
           />
           <p className="font-bold text-sm sm:text-lg text-center text-white">
             Cara Baru Dukung Creator Favoritmu:
@@ -44,7 +42,7 @@ export function HeroSection({ creators }: { creators?: Creator | null }) {
           </p>
 
           <Link
-            href={`/creators/${creators?.documentId || '1'}`}
+            href={`/creators`}
             className="mt-4 lg:mt-12 inline-block hover:scale-105 transition-transform"
           >
             <Image
@@ -52,8 +50,7 @@ export function HeroSection({ creators }: { creators?: Creator | null }) {
               alt="Claim Now"
               width={240}
               height={100}
-              priority
-              quality={80}
+              loading="eager"
               className="w-48 sm:w-60 lg:w-auto h-auto"
             />
           </Link>
@@ -66,7 +63,7 @@ export function HeroSection({ creators }: { creators?: Creator | null }) {
             alt="Hero Character"
             width={1000}
             height={1000}
-            priority
+            loading="eager"
             className="max-h-full w-auto object-contain object-bottom lg:object-center -right-6 lg:right-0 relative"
           />
         </div>

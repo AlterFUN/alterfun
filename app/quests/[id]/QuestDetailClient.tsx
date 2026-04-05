@@ -88,10 +88,8 @@ export default function QuestDetailClient({
     ? `/creators/${quest.creator.documentId}`
     : '/creators/1';
 
-  console.log(quest, '<<< quest data in client'); // Debug log to check quest data
-
   return (
-    <div className="bg-white font-sans min-h-screen md:px-4">
+    <div className="bg-white font-sans min-h-screen">
       {/* Spacer for fixed navbar */}
       <div className="h-20" />
 

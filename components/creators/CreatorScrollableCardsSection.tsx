@@ -33,11 +33,11 @@ export default function CreatorScrollableCardsSection({
     });
   };
 
-  const renderCard = (id: string) => {
+  const renderCard = (id: string, index: number) => {
     if (type === 'quest') return <QuestCard key={`quest-${id}`} id={id} />;
     if (merchandiseVariant === 'horizontal')
       return <MerchandiseCardHorizontal key={`merch-${id}`} id={id} />;
-    return <MerchandiseCard key={`merch-${id}`} id={id} />;
+    return <MerchandiseCard key={`merch-${id}`} id={id} priority={index < 4} />;
   };
 
   return (
@@ -72,9 +72,9 @@ export default function CreatorScrollableCardsSection({
             ref={scrollRef}
             className="flex overflow-x-auto shrink-0 gap-x-4 px-10 py-8 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]"
           >
-            {ids.map((id) => (
+            {ids.map((id, index) => (
               <div key={id} className="shrink-0 w-44 lg:w-72">
-                {renderCard(id)}
+                {renderCard(id, index)}
               </div>
             ))}
           </div>

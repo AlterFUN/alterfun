@@ -8,6 +8,7 @@ type CreatorFeaturedMerchandiseCardProps = {
   title?: string;
   creatorName?: string;
   chapterName?: string;
+  priority?: boolean;
 };
 
 export default function CreatorFeaturedMerchandiseCard({
@@ -15,6 +16,7 @@ export default function CreatorFeaturedMerchandiseCard({
   title = 'Merchandise Name',
   creatorName = 'Ryuumei Nymphaea',
   chapterName = 'Chapter Egghead Island',
+  priority = false,
 }: CreatorFeaturedMerchandiseCardProps) {
   return (
     <Link
@@ -30,9 +32,11 @@ export default function CreatorFeaturedMerchandiseCard({
           alt="Product"
           width={60}
           height={60}
-          loading="lazy"
+          priority={priority}
+          loading={priority ? undefined : 'lazy'}
           quality={80}
-          className="rounded"
+          className="rounded w-[60px] h-auto"
+          style={{ width: '100%', height: 'auto', maxWidth: '60px' }}
         />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1 mb-1">

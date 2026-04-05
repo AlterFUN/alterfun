@@ -60,9 +60,7 @@ export function CheckoutModal({
 
   if (!open) return null;
 
-  const thumbnailUrl = merchandise?.images?.[0]
-    ? getStrapiMediaUrl(merchandise.images[0])
-    : '/images/placeholder.svg';
+  const thumbnailUrl = getStrapiMediaUrl(merchandise?.images?.[0]);
 
   const discountPct = merchandise?.discount ?? 0;
   const originalPrice = merchandise?.original_price ?? price;
@@ -131,7 +129,11 @@ export function CheckoutModal({
         <div className="shrink-0">
           <div className="relative flex items-center justify-center px-6 pt-6 pb-4">
             <h2 className="font-bold text-lg text-black">Checkout</h2>
-            <ButtonClose onClick={onClose} size={44} className="absolute right-8 top-5" />
+            <ButtonClose
+              onClick={onClose}
+              size={44}
+              className="absolute right-8 top-5"
+            />
           </div>
           <div className="h-px bg-gray-200 mx-6" />
         </div>
@@ -139,7 +141,6 @@ export function CheckoutModal({
         {/* ── Scrollable Content ── */}
         <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
           <div className="px-6 py-4 lg:grid lg:grid-cols-2 lg:gap-10 lg:items-start">
-
             {/* Right column: Item + Exchange Detail */}
             <div className="order-1 lg:order-2">
               <div className="pb-4 border-b border-gray-200">
@@ -235,7 +236,9 @@ export function CheckoutModal({
 
               {/* Exchange detail */}
               <div className="pt-4">
-                <p className="text-sm font-bold text-black mb-3">Exchange Detail</p>
+                <p className="text-sm font-bold text-black mb-3">
+                  Exchange Detail
+                </p>
                 <div className="pt-3 border-t border-gray-200 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted">Your Coin</span>
@@ -245,12 +248,16 @@ export function CheckoutModal({
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted">Item Price</span>
-                    <span className="text-sm font-bold text-danger">- {price} COIN</span>
+                    <span className="text-sm font-bold text-danger">
+                      - {price} COIN
+                    </span>
                   </div>
                   {isLoggedIn && (
                     <div className="flex items-center justify-between pt-1 border-t border-gray-100">
                       <span className="text-sm text-muted">Remaining</span>
-                      <span className={`text-sm font-bold ${sufficientBalance ? 'text-black' : 'text-danger'}`}>
+                      <span
+                        className={`text-sm font-bold ${sufficientBalance ? 'text-black' : 'text-danger'}`}
+                      >
                         {coinBalance - price} COIN
                       </span>
                     </div>
@@ -267,13 +274,17 @@ export function CheckoutModal({
                   !isLoggedIn
                     ? 'bg-gray-100'
                     : sufficientBalance
-                    ? 'bg-info-bg'
-                    : 'bg-danger-bg'
+                      ? 'bg-info-bg'
+                      : 'bg-danger-bg'
                 }`}
               >
                 <div
                   className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                    !isLoggedIn ? 'bg-gray-400' : sufficientBalance ? 'bg-info' : 'bg-danger'
+                    !isLoggedIn
+                      ? 'bg-gray-400'
+                      : sufficientBalance
+                        ? 'bg-info'
+                        : 'bg-danger'
                   }`}
                 >
                   <span className="text-white text-[9px] font-bold">
@@ -285,15 +296,15 @@ export function CheckoutModal({
                     !isLoggedIn
                       ? 'text-gray-600'
                       : sufficientBalance
-                      ? 'text-info'
-                      : 'text-danger'
+                        ? 'text-info'
+                        : 'text-danger'
                   }`}
                 >
                   {!isLoggedIn
                     ? 'Please log in to exchange merchandise.'
                     : sufficientBalance
-                    ? 'Alamat diperlukan untuk pengiriman merchandise fisik.'
-                    : `Insufficient balance. You need ${price} COIN but only have ${coinBalance} COIN.`}
+                      ? 'Alamat diperlukan untuk pengiriman merchandise fisik.'
+                      : `Insufficient balance. You need ${price} COIN but only have ${coinBalance} COIN.`}
                 </p>
               </div>
 
@@ -307,7 +318,9 @@ export function CheckoutModal({
               {/* Address form — only show when logged in and sufficient balance */}
               {isLoggedIn && sufficientBalance && (
                 <div>
-                  <p className="text-sm font-bold text-black mb-4">Alamat Pengiriman</p>
+                  <p className="text-sm font-bold text-black mb-4">
+                    Alamat Pengiriman
+                  </p>
                   <div className="pt-3 border-t border-gray-200 space-y-3">
                     <div>
                       <label className="block text-sm font-medium text-black mb-1">
@@ -387,9 +400,7 @@ export function CheckoutModal({
               disabled
               className="md:w-1/2 w-full h-10 rounded-full bg-gray-200 text-gray-400 font-bold text-sm cursor-not-allowed"
             >
-              {!sufficientBalance
-                ? 'Insufficient Balance'
-                : 'Fill All Fields'}
+              {!sufficientBalance ? 'Insufficient Balance' : 'Fill All Fields'}
             </button>
           )}
         </div>
