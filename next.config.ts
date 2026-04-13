@@ -5,6 +5,16 @@ import type { NextConfig } from "next";
 // browser load images directly from the source URL instead of going through
 // /_next/image. Production uses a real domain so optimization applies normally.
 const isDev = process.env.NODE_ENV === "development";
+const strapiPublicUrl = process.env.NEXT_PUBLIC_STRAPI_URL;
+
+const strapiHostname = (() => {
+  if (!strapiPublicUrl) return undefined;
+  try {
+    return new URL(strapiPublicUrl).hostname;
+  } catch {
+    return undefined;
+  }
+})();
 
 const nextConfig: NextConfig = {
   // Use cheaper source maps in dev — full source maps balloon memory by ~1 GB
@@ -27,9 +37,23 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
     remotePatterns: [
+      ...(strapiHostname
+        ? [
+            {
+              protocol: "https" as const,
+              hostname: strapiHostname,
+              pathname: "/uploads/**",
+            },
+          ]
+        : []),
       {
         protocol: "https",
         hostname: "alterfun-cms-server-production.up.railway.app",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
+        hostname: "**.up.railway.app",
         pathname: "/uploads/**",
       },
       {
