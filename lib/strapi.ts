@@ -27,17 +27,20 @@ import type {
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
-const STRAPI_BASE_URL = process.env.STRAPI_URL || 'http://localhost:1337/api';
+const STRAPI_BASE_URL = (
+  process.env.STRAPI_URL ||
+  `${process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337'}/api`
+).replace(/\/$/, '');
 
 const STRAPI_API_TOKEN = process.env.STRAPI_API_TOKEN || '';
 
 // Base URL for media (without /api).
 // Use NEXT_PUBLIC_STRAPI_URL if available so client and server components use the exact same URL
 export const STRAPI_MEDIA_URL = (
-  process.env.STRAPI_URL ||
+  process.env.NEXT_PUBLIC_STRAPI_URL ||
   process.env.STRAPI_URL ||
   'http://localhost:1337/api'
-).replace('/api', '');
+).replace(/\/api\/?$/, '');
 
 // ─── Generic fetcher ─────────────────────────────────────────────────────────
 
@@ -568,10 +571,5 @@ export function getStrapiMediaUrl(
   if (!media?.url) return '/images/placeholder.png';
   if (media.url.startsWith('http')) return media.url;
 
-  // Use NEXT_PUBLIC_STRAPI_URL as the primary client-exposed path if available
-  const baseUrl = process.env.STRAPI_URL
-    ? process.env.STRAPI_URL.replace('/api', '')
-    : STRAPI_MEDIA_URL;
-
-  return `${baseUrl}${media.url}`;
+  return `${STRAPI_MEDIA_URL}${media.url}`;
 }
