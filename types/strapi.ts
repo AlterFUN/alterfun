@@ -117,7 +117,6 @@ export interface Chapter extends StrapiBaseAttributes {
 export interface Quest extends StrapiBaseAttributes {
   title: string;
   description: string | null;
-  image: StrapiMedia | null;
   reward: string | null;
   deadline: string | null;
   quest_status: 'active' | 'ended';
@@ -127,6 +126,8 @@ export interface Quest extends StrapiBaseAttributes {
   prize_4th: string | null;
   chapter: Chapter | null;
   creator: Creator | null;
+  thumbnail: StrapiMedia | null; // New field for thumbnail image
+  background: StrapiMedia | null; // New field for background image
 }
 
 export interface Merchandise extends StrapiBaseAttributes {

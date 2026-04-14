@@ -1,6 +1,13 @@
 import type { DefaultSession, NextAuthConfig } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
+function resolveAppBaseUrl() {
+  if (process.env.NEXTAUTH_URL) return process.env.NEXTAUTH_URL;
+  if (process.env.AUTH_URL) return process.env.AUTH_URL;
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return "http://localhost:3000";
+}
+
 /**
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
  * object and keep type safety.
@@ -67,7 +74,8 @@ export const authConfig = {
         // Delegate entirely to /api/users/create which is idempotent:
         // it checks for an existing user THEN creates one if absent.
         // Doing the check here too would create a race window → duplicate rows.
-        await fetch(`${process.env.NEXTAUTH_URL}/api/users/create`, {
+        const baseUrl = resolveAppBaseUrl();
+        const createUserRes = await fetch(`${baseUrl}/api/users/create`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -76,8 +84,16 @@ export const authConfig = {
             wallet_address: user.wallet_address,
           }),
         });
+
+        if (!createUserRes.ok) {
+          const errText = await createUserRes.text().catch(() => "");
+          console.error("[Auth/signIn] Failed to create or fetch registered user:", {
+            status: createUserRes.status,
+            body: errText,
+          });
+        }
       } catch (e) {
-        console.log("Error in signIn callback:", e);
+        console.error("[Auth/signIn] Error while creating registered user:", e);
       }
       return true;
     },

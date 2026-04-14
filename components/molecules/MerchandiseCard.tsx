@@ -54,16 +54,15 @@ export const MerchandiseCard = ({
     >
       <Link href={`/merchandise/${merchandiseId}`} className="block">
         {/* Product image */}
-        <div className="relative rounded-2xl overflow-hidden flex flex-col">
+        <div className="relative rounded-2xl overflow-hidden flex flex-col h-[220px]">
           <Image
             src={merchandiseImage}
             alt={merchandiseTitle}
-            width={300}
-            height={200}
-            className="w-full h-auto rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
+            fill
+            sizes="(max-width: 640px) 240px, (max-width: 1024px) 260px, 280px"
+            className="rounded-t-2xl object-cover group-hover:scale-105 transition-transform duration-300"
             priority={priority}
             loading={priority ? undefined : 'lazy'}
-            style={{ width: '100%', height: 'auto' }}
           />
 
           {/* Discount badge — top right on image */}

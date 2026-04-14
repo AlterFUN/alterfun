@@ -9,6 +9,7 @@ import type { Chapter, Merchandise, Quest } from '@/types/strapi';
 import { Clock } from 'lucide-react';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
+import RenderIf from '../atoms/RenderIf';
 
 interface CreatorChapterSectionProps {
   chapter: Chapter | null;
@@ -181,7 +182,6 @@ export default function CreatorChapterSection({
               >
                 {merchandise.slice(0, 5).map((item) => (
                   <MerchandiseCard
-                    widthMobile={48}
                     merchandise={item}
                     key={item.documentId}
                   />
@@ -203,15 +203,15 @@ export default function CreatorChapterSection({
         )}
 
         {/* Misi — quests for this chapter */}
-        {quests?.length > 0 && (
-          <div className="md:-mt-8 md:bg-black/80 md:mx-8 relative rounded-2xl md:py-8 md:px-4 transition-all duration-300">
+        <div className="md:-mt-8 md:bg-black/80 md:mx-8 relative rounded-2xl md:py-8 md:px-4 transition-all duration-300">
             <h2 className="font-dela-gothic-one text-lg text-white mb-2">
               Misi
             </h2>
-            <div className="relative overflow-x-auto transition-all duration-300 -mx-4  rounded-lg md:bg-black/80">
+            <RenderIf condition={quests.length > 0}>
+              <div className="relative overflow-x-auto transition-all duration-300 -mx-4  rounded-lg md:bg-black/80">
               <div
                 ref={questScrollRef}
-                className="flex overflow-x-auto relative gap-x-4 px-4 lg:pl-10 lg:pr-8 -mr-80 md:mr-0 md:pr-4 md:gap-x-8 py-4 transition-all duration-300"
+                className="flex flex-wrap overflow-x-auto relative gap-x-4 px-4 lg:pl-10 lg:pr-8 -mr-80 md:mr-0 md:pr-4 md:gap-x-8 py-4 transition-all duration-300"
               >
                 {quests.map((quest) => (
                   <QuestCard
@@ -223,8 +223,8 @@ export default function CreatorChapterSection({
                 ))}
               </div>
             </div>
+            </RenderIf>
           </div>
-        )}
       </div>
     </section>
   );

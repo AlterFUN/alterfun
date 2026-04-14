@@ -32,8 +32,8 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
   // example_quest.svg uses an embedded bitmap pattern that renders blank as a
   // plain <img> tag (Neoxt.js unoptimized mode). Use the character SVG instead
   // as a reliable fallback when no CMS image is set.
-  const questImage = quest?.image
-    ? getStrapiMediaUrl(quest.image)
+  const questImage = quest?.thumbnail
+    ? getStrapiMediaUrl(quest.thumbnail)
     : '/images/example_quest_character.svg';
   const creatorName = quest?.creator?.name || 'Ryuumei Nymphaea';
   const creatorAvatar = quest?.creator
@@ -46,19 +46,19 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
     <ElementFrame
       variant="mobile"
       withOverlay
-      className="relative shrink-0 block w-auto group"
+      className="relative shrink-0 block  lg:w-[280px] group"
     >
       <Link href={`/quests/${questId}`} className="block">
         {/* Quest image */}
         <div className="relative ">
-          <div className="relative overflow-hidden rounded-t-2xl">
+          <div className="relative h-[220px] overflow-hidden rounded-t-2xl">
             <Image
               src={questImage}
-              className="w-full rounded-t-2xl group-hover:scale-105 transition-transform duration-300"
               alt={questTitle}
-              width={300}
-              height={200}
-              loading="lazy"
+              fill
+              sizes="(max-width: 640px) 240px, (max-width: 1024px) 260px, 280px"
+              className="rounded-t-2xl object-cover group-hover:scale-105 transition-transform duration-300"
+              loading={'lazy'}
             />
           </div>
 

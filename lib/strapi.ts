@@ -261,7 +261,7 @@ export async function getQuests(
     'quests',
     {
       populate: {
-        image: true,
+        thumbnail: true,
         chapter: true,
         creator: {
           populate: '*',
@@ -280,7 +280,7 @@ export async function getQuestsByCreator(
     'quests',
     {
       populate: {
-        image: true,
+        thumbnail: true,
         chapter: true,
         creator: {
           populate: '*',
@@ -301,7 +301,8 @@ export async function getQuestById(
     `quests/${documentId}`,
     {
       populate: {
-        image: true,
+        thumbnail: true,
+        background: true,
         chapter: true,
         creator: {
           populate: '*',

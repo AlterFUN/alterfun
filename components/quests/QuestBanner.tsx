@@ -13,8 +13,8 @@ interface QuestBannerProps {
  * Falls back to default image if no quest or image provided.
  */
 export function QuestBanner({ quest }: QuestBannerProps) {
-  const bannerUrl = quest?.image
-    ? getStrapiMediaUrl(quest.image)
+  const bannerUrl = quest?.background
+    ? getStrapiMediaUrl(quest.background)
     : '/images/quest_banner.png';
 
   return (
