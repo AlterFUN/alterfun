@@ -160,8 +160,8 @@ export function QuestSidebar({
               <div className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0">
                 <Image
                   src={
-                    relatedQuest.image
-                      ? getStrapiMediaUrl(relatedQuest.image)
+                    relatedQuest.thumbnail
+                      ? getStrapiMediaUrl(relatedQuest.thumbnail)
                       : '/images/example_quest.svg'
                   }
                   alt={relatedQuest.title || 'Related Quest'}
