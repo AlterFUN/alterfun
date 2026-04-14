@@ -143,7 +143,7 @@ export function QuestDetailContent({
           <h3 className=" text-base text-black mb-3">Mission</h3>
           <div className="text-muted text-sm leading-relaxed space-y-4">
             {description ? (
-              <div className="prose prose-sm max-w-none">
+              <div className="af-richtext max-w-none">
                 <ReactMarkdown>{description}</ReactMarkdown>
               </div>
             ) : (

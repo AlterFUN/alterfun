@@ -45,6 +45,42 @@ body {
   font-family: 'Nunito Sans', sans-serif;
 }
 
+/* Shared markdown/rich-text baseline for Strapi content */
+.af-richtext {
+  line-height: 1.7;
+}
+
+.af-richtext p + p,
+.af-richtext p + ol,
+.af-richtext p + ul,
+.af-richtext ol + p,
+.af-richtext ul + p,
+.af-richtext ol + ul,
+.af-richtext ul + ol {
+  margin-top: 0.75rem;
+}
+
+.af-richtext ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding-left: 1.5rem;
+}
+
+.af-richtext ul {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 1.5rem;
+}
+
+.af-richtext li + li {
+  margin-top: 0.25rem;
+}
+
+.af-richtext a {
+  color: #844dff;
+  text-decoration: underline;
+}
+
 .navbar-css {
   background: linear-gradient(90deg, #2b076e 28%, #844dff 118%);
 }

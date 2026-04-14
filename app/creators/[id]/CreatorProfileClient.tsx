@@ -75,6 +75,7 @@ export default function CreatorProfileClient({
       <CreatorInfoModal
         open={infoModalOpen}
         onClose={() => setInfoModalOpen(false)}
+        creator={creator}
       />
     </>
   );

@@ -2,34 +2,17 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { shimmerBlur } from '@/utils/image';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import type { Creator } from '@/types/strapi';
 import { FaXTwitter, FaInstagram, FaYoutube, FaTwitch, FaDiscord } from 'react-icons/fa6';
-
-const socialIcons = [
-  { key: 'twitter', icon: FaXTwitter, label: 'X / Twitter' },
-  { key: 'instagram', icon: FaInstagram, label: 'Instagram' },
-  { key: 'youtube', icon: FaYoutube, label: 'YouTube' },
-  { key: 'twitch', icon: FaTwitch, label: 'Twitch' },
-  { key: 'discord', icon: FaDiscord, label: 'Discord' },
-];
 
 interface CreatorInfoModalProps {
   open: boolean;
   onClose: () => void;
+  creator: Creator;
 }
 
 const timeFilters = ["7D", "30D", "Quarterly", "Yearly"];
-
-const statsData = [
-  { label: "Total Videos", value: "1.2K" },
-  { label: "Total Shorts", value: "1.2K" },
-  { label: "Total Livestreams", value: "5 Days" },
-  { label: "Total likes", value: "1.2 M" },
-  { label: "All content duration", value: "12 Days" },
-  { label: "Longest content", value: "13:21:34" },
-  { label: "Shortest content", value: "11:34" },
-  { label: "Livestream ratio", value: "1:4" },
-  { label: "Avg. live duration", value: "3:21:34" },
-];
 
 const ChartArea = ({
   title,
@@ -134,7 +117,32 @@ const ChartArea = ({
   );
 };
 
-export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
+export const CreatorInfoModal = ({ open, onClose, creator }: CreatorInfoModalProps) => {
+  const displayUsername = creator.username || creator.name;
+  const avatarUrl = creator.avatar
+    ? getStrapiMediaUrl(creator.avatar)
+    : '/images/example_talent.svg';
+
+  const socialIcons = [
+    { key: 'twitter', icon: FaXTwitter, label: 'X / Twitter', link: creator.x },
+    { key: 'instagram', icon: FaInstagram, label: 'Instagram', link: creator.instagram },
+    { key: 'youtube', icon: FaYoutube, label: 'YouTube', link: creator.youtube },
+    { key: 'twitch', icon: FaTwitch, label: 'Twitch', link: creator.twitch },
+    { key: 'discord', icon: FaDiscord, label: 'Discord', link: creator.discord },
+  ];
+
+  const statsData = [
+    { label: 'Name', value: creator.name || 'N/A' },
+    { label: 'Username', value: displayUsername ? `@${displayUsername}` : 'N/A' },
+    { label: 'Category', value: creator.category?.name || 'N/A' },
+    { label: 'Active Since', value: creator.active_since || 'N/A' },
+    { label: 'Instagram', value: creator.instagram || 'N/A' },
+    { label: 'X / Twitter', value: creator.x || 'N/A' },
+    { label: 'YouTube', value: creator.youtube || 'N/A' },
+    { label: 'Twitch', value: creator.twitch || 'N/A' },
+    { label: 'Discord', value: creator.discord || 'N/A' },
+  ];
+
   useEffect(() => {
     if (open) {
       document.body.style.overflow = 'hidden';
@@ -174,16 +182,15 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
           <div className="flex items-start justify-between mb-4">
             <div>
               <h3 className="font-dela-gothic-one text-xl text-black">
-                Wanaloka
+                {creator.name}
               </h3>
-              <p className="text-muted-light text-sm">@Wanaloka</p>
+              <p className="text-muted-light text-sm">@{displayUsername}</p>
               <p className="text-muted text-sm mt-2 max-w-[400px]">
-                IP berbasis Role-Playing Game pertama di Indonesia. Ada
-                petualangan, tarung, teka-teki, dan lucu-lucuan!
+                {creator.bio || 'No creator description available.'}
               </p>
             </div>
             <Image
-              src="/images/example_talent.svg"
+              src={avatarUrl}
               alt="Creator"
               width={64}
               height={64}
@@ -197,24 +204,32 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
 
           {/* Social Icons */}
           <div className="flex items-center gap-3 mb-6">
-            {socialIcons.map(({ key, icon: Icon, label }) => (
-              <div
+            {socialIcons.map(({ key, icon: Icon, label, link }) => (
+              <a
                 key={key}
                 title={label}
-                className="w-8 h-8 rounded-full bg-black flex items-center justify-center cursor-pointer hover:bg-gray-800 transition-colors"
+                href={link || undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={!link}
+                className={`w-8 h-8 rounded-full bg-black flex items-center justify-center transition-colors ${
+                  link
+                    ? 'cursor-pointer hover:bg-gray-800'
+                    : 'opacity-40 cursor-not-allowed pointer-events-none'
+                }`}
               >
                 <Icon className="text-white text-sm" />
-              </div>
+              </a>
             ))}
           </div>
 
           {/* Stats Row */}
           <div className="grid grid-cols-4 gap-4 mb-6 border-t border-b border-gray-100 py-4">
             {[
-              { value: "5,7k", label: "Subscriber" },
-              { value: "214k", label: "Views" },
-              { value: "374", label: "Contents" },
-              { value: "Morning", label: "Active Time" },
+              { value: creator.subscribers || 'N/A', label: 'Subscriber' },
+              { value: creator.views || 'N/A', label: 'Views' },
+              { value: creator.contents || 'N/A', label: 'Contents' },
+              { value: creator.active_time || 'N/A', label: 'Active Time' },
             ].map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="font-bold text-black text-lg">{stat.value}</p>
@@ -245,17 +260,17 @@ export const CreatorInfoModal = ({ open, onClose }: CreatorInfoModalProps) => {
               <ChartArea
                 title="Views Growth"
                 tooltipLabel="views"
-                tooltipValue="50k"
+                tooltipValue={creator.views || 'N/A'}
               />
               <ChartArea
                 title="Subscriber Growth"
                 tooltipLabel="new subscribers"
-                tooltipValue="500"
+                tooltipValue={creator.subscribers || 'N/A'}
               />
               <ChartArea
                 title="Content Activity"
                 tooltipLabel="content"
-                tooltipValue="50"
+                tooltipValue={creator.contents || 'N/A'}
               />
             </div>
           </div>

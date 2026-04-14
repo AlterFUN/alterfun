@@ -15,7 +15,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
       <PrivyBaseProvider
         appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID || ''}
-        clientId={process.env.PRIVY_CLIENT_ID || ''}
+        clientId={process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID || ''}
         config={{
           appearance: {
             logo: '/images/logo_purple.svg',

@@ -19,7 +19,6 @@ export default function AboutUs() {
       <AboutUsHeroSection onJoinClick={() => setOpen(true)} />
       <MissionVisionSection />
       <HowEmpowerSection />
-      <Footer />
       <CreatorModal open={open} onClose={() => setOpen(false)} />
     </div>
   );

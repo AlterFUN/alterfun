@@ -130,8 +130,6 @@ export default function QuestDetailClient({
         onParticipateClick={() => setParticipateOpen(true)}
       />
 
-      {/* Footer */}
-      <Footer />
 
       {/* Participate Modal */}
       <ParticipateModal
