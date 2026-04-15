@@ -1,10 +1,19 @@
-'use client';
 import {
   ExchangeSuccessHeroSection,
-  NewQuestsAvailableSection,
+  QuestsSection
 } from '@/components';
+import { getQuests } from '@/lib/strapi';
 
-export default function ExchangeSuccessPage() {
+export default async function ExchangeSuccessPage() {
+
+  const [questsResponse] =
+      await Promise.all([
+        getQuests({ pagination: { pageSize: 4 } }),
+      ]);
+
+  // Home page shows up to 8 quests; full list lives at the creator pages
+  const quests = (questsResponse?.data ?? []).slice(0, 8);
+
   return (
     <div className="bg-white font-sans min-h-screen">
       <div className="h-20" />
@@ -25,7 +34,9 @@ export default function ExchangeSuccessPage() {
         </svg>
       </div>
 
-      <NewQuestsAvailableSection />
+      {/* <NewQuestsAvailableSection /> */}
+
+      <QuestsSection quests={quests} />
     </div>
   );
 }

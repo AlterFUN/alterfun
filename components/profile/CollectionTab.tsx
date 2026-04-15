@@ -22,6 +22,12 @@ interface CollectionTabProps {
   orderItems?: OrderItem[];
 }
 
+interface OwnedMerchandiseItem {
+  orderItemDocumentId: string;
+  merchandise: Merchandise;
+  size: string | null;
+}
+
 export function CollectionTab({
   wishlistMerchandise = [],
   orderItems = [],
@@ -33,10 +39,14 @@ export function CollectionTab({
   const itemsPerPage = 16;
 
   // Extract owned merchandise from order items
-  const ownedMerchandise = useMemo(() => {
+  const ownedMerchandise = useMemo<OwnedMerchandiseItem[]>(() => {
     return orderItems
       .filter((oi) => oi.merchandise)
-      .map((oi) => oi.merchandise as Merchandise);
+      .map((oi) => ({
+        orderItemDocumentId: oi.documentId,
+        merchandise: oi.merchandise as Merchandise,
+        size: oi.size ?? null,
+      }));
   }, [orderItems]);
 
   // Filter by search
@@ -45,21 +55,23 @@ export function CollectionTab({
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       items = items.filter(
-        (m) =>
-          m.title?.toLowerCase().includes(q) ||
-          m.creator?.name?.toLowerCase().includes(q)
+        (item) =>
+          item.merchandise.title?.toLowerCase().includes(q) ||
+          item.merchandise.creator?.name?.toLowerCase().includes(q)
       );
     }
     // Sort
     if (sortBy === 'Oldest') {
       items = [...items].sort(
         (a, b) =>
-          new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+          new Date(a.merchandise.createdAt).getTime() -
+          new Date(b.merchandise.createdAt).getTime()
       );
     } else {
       items = [...items].sort(
         (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          new Date(b.merchandise.createdAt).getTime() -
+          new Date(a.merchandise.createdAt).getTime()
       );
     }
     return items;
@@ -126,9 +138,9 @@ export function CollectionTab({
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {wishlistMerchandise.length > 0 ? (
-            wishlistMerchandise.map((m) => (
+            wishlistMerchandise.map((m, i) => (
               <MerchandiseCard
-                key={m.documentId}
+                key={`${m.documentId || 'wishlist'}-${i}`}
                 id={m.documentId}
                 merchandise={m}
               />
@@ -146,11 +158,12 @@ export function CollectionTab({
         </h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {paginatedOwned.length > 0 ? (
-            paginatedOwned.map((m, i) => (
+            paginatedOwned.map((item, i) => (
               <MerchandiseCard
-                key={m.documentId || i}
-                id={m.documentId}
-                merchandise={m}
+                key={`${item.orderItemDocumentId || item.merchandise.documentId || 'owned'}-${i}`}
+                id={item.merchandise.documentId}
+                merchandise={item.merchandise}
+                selectedSize={item.size}
               />
             ))
           ) : (

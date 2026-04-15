@@ -1,7 +1,6 @@
 'use client';
 import { Circle, Clock } from 'lucide-react';
 import Image from 'next/image';
-import { SaveIcon } from '@/components/atoms/SaveIcon';
 import type { Quest } from '@/types/strapi';
 import ReactMarkdown from 'react-markdown';
 
@@ -13,8 +12,19 @@ import ReactMarkdown from 'react-markdown';
 
 interface QuestDetailContentProps {
   quest?: Quest | null;
+  questSubmissionCount: number;
   bookmarked: boolean;
   onBookmarkToggle: () => void;
+}
+
+function formatSubmissionCount(count: number): string {
+  if (count >= 1000000) {
+    return `${(count / 1000000).toFixed(1).replace(/\.0$/, '')}M`;
+  }
+  if (count >= 1000) {
+    return `${(count / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  }
+  return String(count);
 }
 
 // Helper to format countdown/deadline
@@ -35,6 +45,7 @@ function formatDeadline(deadline: string | null | undefined): string {
 
 export function QuestDetailContent({
   quest,
+  questSubmissionCount,
   bookmarked,
   onBookmarkToggle,
 }: QuestDetailContentProps) {
@@ -45,6 +56,7 @@ export function QuestDetailContent({
   const description = quest?.description || '';
   const reward = quest?.reward || '';
   const deadlineStr = formatDeadline(quest?.deadline);
+  const submissionLabel = `${formatSubmissionCount(questSubmissionCount)} Submission${questSubmissionCount === 1 ? '' : 's'}`;
 
   return (
     <div className="flex-1 min-w-0">
@@ -86,7 +98,7 @@ export function QuestDetailContent({
             )}
             <span className="bg-warning-bg text-warning text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shrink-0">
               <Circle size={8} fill="currentColor" />
-              12k Submission
+              {submissionLabel}
             </span>
             <span className="bg-info-bg text-brand text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shrink-0">
               <Image
