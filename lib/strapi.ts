@@ -327,7 +327,19 @@ export async function getMerchandise(
 ): Promise<StrapiResponse<Merchandise[]>> {
   return strapiFetchSafe<StrapiResponse<Merchandise[]>>(
     'merchandises',
-    { populate: '*', ...options },
+    {
+      populate: {
+        images: true,
+        chapter: true,
+        creator: {
+          populate: {
+            avatar: true,
+          },
+        },
+        category: true,
+      },
+      ...options,
+    },
     { data: [], meta: {} },
   );
 }
@@ -338,7 +350,16 @@ export async function getMerchandiseByCreator(
   return strapiFetchSafe<StrapiResponse<Merchandise[]>>(
     'merchandises',
     {
-      populate: '*',
+      populate: {
+        images: true,
+        chapter: true,
+        creator: {
+          populate: {
+            avatar: true,
+          },
+        },
+        category: true,
+      },
       filters: {
         creator: { documentId: { $eq: creatorDocumentId } },
       },
@@ -356,7 +377,11 @@ export async function getMerchandiseById(
       populate: {
         images: true,
         chapter: true,
-        creator: true,
+        creator: {
+          populate: {
+            avatar: true,
+          },
+        },
         category: true,
       },
     },

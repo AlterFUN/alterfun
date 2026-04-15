@@ -138,8 +138,8 @@ export const MerchandiseCard = ({
               width={32}
               height={32}
               loading="lazy"
-              className="hidden lg:block rounded-full"
-              quality={80}
+              className="rounded-full shrink-0"
+              quality={40}
             />
             <div className="min-w-0">
               <h4 className="text-xs lg:text-sm text-muted truncate lg:whitespace-normal">

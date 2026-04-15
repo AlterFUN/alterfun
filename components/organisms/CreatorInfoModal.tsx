@@ -122,13 +122,109 @@ export const CreatorInfoModal = ({ open, onClose, creator }: CreatorInfoModalPro
   const avatarUrl = creator.avatar
     ? getStrapiMediaUrl(creator.avatar)
     : '/images/example_talent.svg';
+  const creatorHandle = displayUsername ? `@${displayUsername.replace(/^@/, '')}` : 'Creator';
+
+  const buildSocialUrl = (
+    platform: 'instagram' | 'twitter' | 'youtube' | 'twitch' | 'discord',
+    rawLink?: string | null,
+  ): string | null => {
+    const value = rawLink?.trim();
+    if (!value) return null;
+
+    if (/^https?:\/\//i.test(value)) return value;
+    if (value.startsWith('//')) return `https:${value}`;
+
+    const normalized = value.replace(/^@/, '').replace(/^\/+/, '').trim();
+    if (!normalized) return null;
+
+    if (normalized.includes('.')) return `https://${normalized}`;
+
+    if (platform === 'instagram') return `https://instagram.com/${normalized}`;
+    if (platform === 'twitter') return `https://x.com/${normalized}`;
+    if (platform === 'twitch') return `https://twitch.tv/${normalized}`;
+    if (platform === 'youtube') {
+      if (/^(channel\/|c\/|user\/)/i.test(normalized)) {
+        return `https://youtube.com/${normalized}`;
+      }
+      return `https://youtube.com/@${normalized}`;
+    }
+
+    return `https://discord.gg/${normalized}`;
+  };
+
+  const extractSocialHandle = (
+    platform: 'instagram' | 'twitter' | 'youtube' | 'twitch' | 'discord',
+    rawLink?: string | null,
+  ): string | null => {
+    const value = rawLink?.trim();
+    if (!value) return null;
+
+    // Direct username/handle input
+    if (!/^https?:\/\//i.test(value) && !value.startsWith('//')) {
+      const clean = value.replace(/^@/, '').replace(/^\/+/, '').trim();
+      return clean ? `@${clean}` : null;
+    }
+
+    const href = buildSocialUrl(platform, value);
+    if (!href) return null;
+
+    try {
+      const url = new URL(href);
+      const segments = url.pathname.split('/').filter(Boolean);
+
+      if (platform === 'youtube') {
+        const first = segments[0] || '';
+        const second = segments[1] || '';
+
+        if (first.startsWith('@')) return first;
+        if (first === 'c' || first === 'user') return second ? `@${second}` : null;
+        return null;
+      }
+
+      const first = segments[0] || '';
+      if (!first) return null;
+      return `@${first.replace(/^@/, '')}`;
+    } catch {
+      return null;
+    }
+  };
 
   const socialIcons = [
-    { key: 'twitter', icon: FaXTwitter, label: 'X / Twitter', link: creator.x },
-    { key: 'instagram', icon: FaInstagram, label: 'Instagram', link: creator.instagram },
-    { key: 'youtube', icon: FaYoutube, label: 'YouTube', link: creator.youtube },
-    { key: 'twitch', icon: FaTwitch, label: 'Twitch', link: creator.twitch },
-    { key: 'discord', icon: FaDiscord, label: 'Discord', link: creator.discord },
+    {
+      key: 'twitter',
+      platform: 'twitter' as const,
+      icon: FaXTwitter,
+      label: 'X / Twitter',
+      link: creator.x,
+    },
+    {
+      key: 'instagram',
+      platform: 'instagram' as const,
+      icon: FaInstagram,
+      label: 'Instagram',
+      link: creator.instagram,
+    },
+    {
+      key: 'youtube',
+      platform: 'youtube' as const,
+      icon: FaYoutube,
+      label: 'YouTube',
+      link: creator.youtube,
+    },
+    {
+      key: 'twitch',
+      platform: 'twitch' as const,
+      icon: FaTwitch,
+      label: 'Twitch',
+      link: creator.twitch,
+    },
+    {
+      key: 'discord',
+      platform: 'discord' as const,
+      icon: FaDiscord,
+      label: 'Discord',
+      link: creator.discord,
+    },
   ];
 
   const statsData = [
@@ -136,11 +232,52 @@ export const CreatorInfoModal = ({ open, onClose, creator }: CreatorInfoModalPro
     { label: 'Username', value: displayUsername ? `@${displayUsername}` : 'N/A' },
     { label: 'Category', value: creator.category?.name || 'N/A' },
     { label: 'Active Since', value: creator.active_since || 'N/A' },
-    { label: 'Instagram', value: creator.instagram || 'N/A' },
-    { label: 'X / Twitter', value: creator.x || 'N/A' },
-    { label: 'YouTube', value: creator.youtube || 'N/A' },
-    { label: 'Twitch', value: creator.twitch || 'N/A' },
-    { label: 'Discord', value: creator.discord || 'N/A' },
+    {
+      label: 'Instagram',
+      value: buildSocialUrl('instagram', creator.instagram)
+        ? {
+            href: buildSocialUrl('instagram', creator.instagram),
+            text:
+              extractSocialHandle('instagram', creator.instagram) || creatorHandle,
+          }
+        : 'N/A',
+    },
+    {
+      label: 'X / Twitter',
+      value: buildSocialUrl('twitter', creator.x)
+        ? {
+            href: buildSocialUrl('twitter', creator.x),
+            text: extractSocialHandle('twitter', creator.x) || creatorHandle,
+          }
+        : 'N/A',
+    },
+    {
+      label: 'YouTube',
+      value: buildSocialUrl('youtube', creator.youtube)
+        ? {
+            href: buildSocialUrl('youtube', creator.youtube),
+            text: extractSocialHandle('youtube', creator.youtube) || creatorHandle,
+          }
+        : 'N/A',
+    },
+    {
+      label: 'Twitch',
+      value: buildSocialUrl('twitch', creator.twitch)
+        ? {
+            href: buildSocialUrl('twitch', creator.twitch),
+            text: extractSocialHandle('twitch', creator.twitch) || creatorHandle,
+          }
+        : 'N/A',
+    },
+    {
+      label: 'Discord',
+      value: buildSocialUrl('discord', creator.discord)
+        ? {
+            href: buildSocialUrl('discord', creator.discord),
+            text: extractSocialHandle('discord', creator.discord) || creatorHandle,
+          }
+        : 'N/A',
+    },
   ];
 
   useEffect(() => {
@@ -204,16 +341,16 @@ export const CreatorInfoModal = ({ open, onClose, creator }: CreatorInfoModalPro
 
           {/* Social Icons */}
           <div className="flex items-center gap-3 mb-6">
-            {socialIcons.map(({ key, icon: Icon, label, link }) => (
+            {socialIcons.map(({ key, platform, icon: Icon, label, link }) => (
               <a
                 key={key}
                 title={label}
-                href={link || undefined}
+                href={buildSocialUrl(platform, link) || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-disabled={!link}
+                aria-disabled={!buildSocialUrl(platform, link)}
                 className={`w-8 h-8 rounded-full bg-black flex items-center justify-center transition-colors ${
-                  link
+                  buildSocialUrl(platform, link)
                     ? 'cursor-pointer hover:bg-gray-800'
                     : 'opacity-40 cursor-not-allowed pointer-events-none'
                 }`}
@@ -243,13 +380,26 @@ export const CreatorInfoModal = ({ open, onClose, creator }: CreatorInfoModalPro
             {/* Stats Sidebar */}
             <div className="w-[180px] flex-shrink-0 hidden sm:block">
               <div className="flex flex-col gap-3">
-                {statsData.map((stat) => (
+                {statsData
+                  .filter((stat) => stat.value !== 'N/A')
+                  .map((stat) => (
                   <div
                     key={stat.label}
                     className="flex items-center justify-between text-sm"
                   >
                     <span className="text-muted">{stat.label}</span>
-                    <span className="font-bold text-black">{stat.value}</span>
+                    {typeof stat.value === 'string' ? (
+                      <span className="font-bold text-black">{stat.value}</span>
+                    ) : (
+                      <a
+                        href={stat.value.href || undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-brand hover:underline"
+                      >
+                        {stat.value.text}
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>

@@ -25,7 +25,7 @@ export function QuestBanner({ quest }: QuestBannerProps) {
           alt={quest?.title || 'Quest Banner'}
           fill
           priority
-          quality={80}
+          quality={50}
           placeholder="blur"
           blurDataURL={shimmerBlur}
           className="object-cover"

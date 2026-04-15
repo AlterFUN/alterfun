@@ -83,7 +83,7 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
               sizes="(max-width: 640px) 240px, (max-width: 1024px) 260px, 280px"
               className="rounded-t-2xl object-cover group-hover:scale-105 transition-transform duration-300"
               loading={'eager'}
-              quality={70}
+              quality={40}
 
             />
           </div>

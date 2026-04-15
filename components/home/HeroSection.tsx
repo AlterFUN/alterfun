@@ -48,10 +48,11 @@ export function HeroSection() {
             <Image
               src="/assets/home/btn-lihat-creator.png"
               alt="Claim Now"
-              width={240}
-              height={100}
+              width={40}
+              height={40}
               loading="eager"
-              className="w-48 sm:w-60 lg:w-auto h-auto"
+              quality={100}
+              className="w-48 sm:w-52 h-auto object-contain"
             />
           </Link>
         </div>
