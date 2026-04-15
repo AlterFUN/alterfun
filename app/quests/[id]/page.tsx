@@ -27,6 +27,8 @@ export default async function QuestDetail({ params }: QuestDetailPageProps) {
     getQuests(),
   ]);
 
+  console.log(questResponse, '<<< fetched quest data'); // Debug log to check fetched quest data
+
   const quest = questResponse.data;
   const relatedQuests = (relatedQuestsResponse.data || [])
     .filter((q) => q.documentId !== id)

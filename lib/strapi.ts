@@ -204,7 +204,12 @@ export async function getCreatorById(
         chapters: {
           populate: {
             quests: {
-              populate: '*',
+              populate : {
+                  thumbnail: true,
+                creator: {
+                  populate: '*',
+                },
+              }
             },
             merchandises: {
               populate: '*',
@@ -306,6 +311,7 @@ export async function getQuestById(
         chapter: true,
         creator: {
           populate: '*',
+          avatar: true,
         },
       },
     },
@@ -464,7 +470,17 @@ export async function getMerchandiseWishlistByUser(
     'bookmarks',
     {
       populate: {
-        merchandise: true,
+        merchandise: {
+          populate: {
+            images: true,
+            creator: {
+              populate: {
+                avatar: true,
+              },
+            },
+            chapter: true,
+          },
+        },
         user: true,
       },
       filters: {
@@ -505,7 +521,17 @@ export async function getOrderItemsByUser(
     'order-items',
     {
       populate: {
-        merchandise: true,
+        merchandise: {
+          populate: {
+            images: true,
+            creator: {
+              populate: {
+                avatar: true,
+              },
+            },
+            chapter: true,
+          },
+        },
         user: true,
       },
       filters: {

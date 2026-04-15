@@ -20,6 +20,8 @@ interface ProductInfoProps {
   merchandise?: Merchandise;
   onExchangeClick: () => void;
   onShareClick: () => void;
+  selectedSize?: string;
+  onSizeChange?: (size: string) => void;
   wishlisted?: boolean;
   wishlistLoading?: boolean;
   wishlistDisabled?: boolean;
@@ -30,6 +32,8 @@ export function ProductInfo({
   merchandise,
   onExchangeClick,
   onShareClick,
+  selectedSize = '',
+  onSizeChange,
   wishlisted = false,
   wishlistLoading = false,
   wishlistDisabled = false,
@@ -48,6 +52,7 @@ export function ProductInfo({
   const creatorName = merchandise?.creator?.name || 'Ryuu Nagato';
   const creatorDocumentId = merchandise?.creator?.documentId || '1';
   const chapterTitle = merchandise?.chapter?.title || 'Egghead Island';
+  const availableSizes = merchandise?.sizes?.filter(Boolean) ?? [];
   const description =
     merchandise?.description ||
     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and sc...";
@@ -152,6 +157,33 @@ export function ProductInfo({
         {description}
       </p>
 
+      {/* Sizes */}
+      {availableSizes.length > 0 && (
+        <div className="mb-6">
+          <p className="text-sm font-semibold text-white mb-3">Size</p>
+          <div className="flex flex-wrap items-center gap-2">
+            {availableSizes.map((size) => {
+              const isSelected = selectedSize === size;
+              return (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => onSizeChange?.(size)}
+                  className={`min-w-12 h-12 px-4 rounded-2xl text-lg font-bold border transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-white text-black border-brand shadow-[0_0_0_2px_rgba(115,76,255,0.6)]'
+                      : 'bg-gray-100/90 text-black border-transparent hover:bg-white'
+                  }`}
+                  aria-pressed={isSelected}
+                >
+                  {size}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Quantity */}
       <div className="flex items-center gap-4 mb-6">
         <div className="flex items-center border border-gray-200 rounded-full overflow-hidden">
@@ -175,7 +207,8 @@ export function ProductInfo({
         {/* Desktop Exchange button (hidden on mobile — shown in sticky bar) */}
         <button
           onClick={onExchangeClick}
-          className="cursor-pointer hover:scale-105 transition-all duration-300 hidden md:inline-flex"
+          disabled={availableSizes.length > 0 && !selectedSize}
+          className="cursor-pointer hover:scale-105 transition-all duration-300 hidden md:inline-flex disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
         >
           <Image
             src={'/assets/merchandise/exchange_button.svg'}

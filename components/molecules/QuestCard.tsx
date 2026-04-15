@@ -58,7 +58,9 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
               fill
               sizes="(max-width: 640px) 240px, (max-width: 1024px) 260px, 280px"
               className="rounded-t-2xl object-cover group-hover:scale-105 transition-transform duration-300"
-              loading={'lazy'}
+              loading={'eager'}
+              quality={70}
+
             />
           </div>
 
@@ -116,7 +118,7 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
               loading="lazy"
               className="hidden lg:block rounded-full shrink-0"
             />
-            {/* )} */}
+            
             <div className="text-[12px] lg:text-[14px] text-muted">
               <h4 className="text-xs">{creatorName}</h4>
               <p className="text-xs">{chapterTitle}</p>

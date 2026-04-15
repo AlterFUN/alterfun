@@ -1,6 +1,6 @@
 'use client';
 import { MerchandiseSection } from '@/components';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Merchandise } from '@/types/strapi';
 import { CheckoutModal } from '@/components/organisms/CheckoutModal';
 import {
@@ -35,10 +35,21 @@ export function MerchandiseDetailClient({
 }: MerchandiseDetailClientProps) {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [selectedSize, setSelectedSize] = useState('');
 
   // ── Canonical wishlist state (single source of truth) ──────────────────
   const [wishlisted, setWishlisted] = useState(initialWishlisted);
   const [wishlistLoading, setWishlistLoading] = useState(false);
+
+  useEffect(() => {
+    const sizes = merchandise?.sizes?.filter(Boolean) ?? [];
+    if (!sizes.length) {
+      setSelectedSize('');
+      return;
+    }
+
+    setSelectedSize((prev) => (prev && sizes.includes(prev) ? prev : sizes[0]));
+  }, [merchandise]);
 
   const handleWishlistToggle = async () => {
     if (!merchandise?.documentId || !userDocumentId || wishlistLoading) return;
@@ -92,6 +103,8 @@ export function MerchandiseDetailClient({
             merchandise={merchandise}
             onExchangeClick={() => setCheckoutOpen(true)}
             onShareClick={() => setShareModalOpen(true)}
+            selectedSize={selectedSize}
+            onSizeChange={setSelectedSize}
             wishlisted={wishlisted}
             wishlistLoading={wishlistLoading}
             wishlistDisabled={!userDocumentId}
@@ -134,6 +147,8 @@ export function MerchandiseDetailClient({
         merchandise={merchandise}
         userDocumentId={userDocumentId}
         coinBalance={coinBalance}
+        selectedSize={selectedSize}
+        onSelectedSizeChange={setSelectedSize}
       />
     </>
   );

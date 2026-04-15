@@ -16,6 +16,8 @@ interface CheckoutModalProps {
   merchandise: Merchandise | null;
   userDocumentId: string | null;
   coinBalance: number;
+  selectedSize: string;
+  onSelectedSizeChange: (size: string) => void;
 }
 
 export function CheckoutModal({
@@ -24,6 +26,8 @@ export function CheckoutModal({
   merchandise,
   userDocumentId,
   coinBalance,
+  selectedSize,
+  onSelectedSizeChange,
 }: CheckoutModalProps) {
   const router = useRouter();
   const { login } = useAccount();
@@ -31,20 +35,12 @@ export function CheckoutModal({
   const [kota, setKota] = useState('');
   const [kodePos, setKodePos] = useState('');
   const [alamatLengkap, setAlamatLengkap] = useState('');
-  const [selectedSize, setSelectedSize] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const price = merchandise?.price ?? 0;
   const sufficientBalance = !!userDocumentId && coinBalance >= price;
   const isLoggedIn = !!userDocumentId;
-
-  // Pre-select first available size
-  useEffect(() => {
-    if (merchandise?.sizes?.length) {
-      setSelectedSize(merchandise.sizes[0]);
-    }
-  }, [merchandise]);
 
   useEffect(() => {
     if (open) {
@@ -64,6 +60,8 @@ export function CheckoutModal({
 
   const discountPct = merchandise?.discount ?? 0;
   const originalPrice = merchandise?.original_price ?? price;
+  const hasSizeOptions = !!merchandise?.sizes?.length;
+  const isSizeValid = !hasSizeOptions || !!selectedSize;
 
   const handleExchange = async () => {
     if (!merchandise || !userDocumentId) return;
@@ -78,7 +76,7 @@ export function CheckoutModal({
           merchandiseDocumentId: merchandise.documentId,
           userDocumentId,
           quantity: 1,
-          size: selectedSize || null,
+          size: hasSizeOptions ? selectedSize : null,
           province: provinsi,
           city: kota,
           postal_code: kodePos,
@@ -105,6 +103,7 @@ export function CheckoutModal({
   const canSubmit =
     isLoggedIn &&
     sufficientBalance &&
+    isSizeValid &&
     provinsi.trim() &&
     kota.trim() &&
     kodePos.trim() &&
@@ -220,7 +219,8 @@ export function CheckoutModal({
                     {merchandise.sizes.map((s) => (
                       <button
                         key={s}
-                        onClick={() => setSelectedSize(s)}
+                        onClick={() => onSelectedSizeChange(s)}
+                        type="button"
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
                           selectedSize === s
                             ? 'border-brand bg-brand/10 text-brand'

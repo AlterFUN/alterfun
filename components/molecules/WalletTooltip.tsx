@@ -66,10 +66,10 @@ export const WalletTooltip = ({
           </div>
 
           {/* Balance */}
-          <div>
+          {/* <div>
             <p className="text-xs text-gray-500">Balance (SOL)</p>
             <p className="text-sm font-semibold text-black">{balance}</p>
-          </div>
+          </div> */}
 
           {/* goto dashboard */}
           <Link
