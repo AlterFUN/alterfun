@@ -310,8 +310,9 @@ export async function getQuestById(
         background: true,
         chapter: true,
         creator: {
-          populate: '*',
-          avatar: true,
+          populate: {
+            avatar: true,
+          },
         },
       },
     },
@@ -449,7 +450,15 @@ export async function getBookmarksByUser(
     {
       populate: {
         quest: {
-          populate: '*',
+          populate: {
+            thumbnail: true,
+            chapter: true,
+            creator: {
+              populate: {
+                avatar: true,
+              },
+            },
+          },
         },
         user: true,
       },
@@ -572,7 +581,15 @@ export async function getQuestSubmissionsByUser(
     {
       populate: {
         quest: {
-          populate: '*',
+          populate: {
+            thumbnail: true,
+            chapter: true,
+            creator: {
+              populate: {
+                avatar: true,
+              },
+            },
+          },
         },
         user: true,
       },
@@ -584,6 +601,27 @@ export async function getQuestSubmissionsByUser(
     { data: [], meta: {} },
     0, // no-cache: user-specific data must always be fresh
   );
+}
+
+export async function getQuestSubmissionCountByQuest(
+  questDocumentId: string,
+): Promise<number> {
+  const res = await strapiFetchSafe<StrapiResponse<QuestSubmission[]>>(
+    'quest-submissions',
+    {
+      filters: {
+        quest: { documentId: { $eq: questDocumentId } },
+      },
+      pagination: {
+        page: 1,
+        pageSize: 1,
+      },
+    },
+    { data: [], meta: {} },
+    0,
+  );
+
+  return res.meta?.pagination?.total ?? res.data?.length ?? 0;
 }
 
 // ─── Media URL helper ────────────────────────────────────────────────────────

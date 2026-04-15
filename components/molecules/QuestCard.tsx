@@ -5,6 +5,7 @@ import { Clock } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoCheckmarkCircle, IoInformationCircle } from 'react-icons/io5';
+import RenderIf from '../atoms/RenderIf';
 
 type QuestStatus = 'approved' | 'on-going' | 'rejected';
 
@@ -24,6 +25,27 @@ const statusConfig: Record<
   rejected: { label: '● Rejected', bg: 'bg-danger-bg', text: 'text-danger' },
 };
 
+function formatRemainingTime(deadline?: string | null): string {
+  if (!deadline) return '';
+
+  const now = new Date();
+  const end = new Date(deadline);
+  const diffMs = end.getTime() - now.getTime();
+
+  if (Number.isNaN(end.getTime()) || diffMs <= 0) return 'Ended';
+
+  const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const days = Math.floor(totalHours / 24);
+  const hours = totalHours % 24;
+
+  if (days > 0) {
+    return `${days}D : ${String(hours).padStart(2, '0')}H`;
+  }
+
+  const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+  return `${hours}H : ${String(minutes).padStart(2, '0')}M`;
+}
+
 export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
   // Use quest data if provided, otherwise fall back to hardcoded defaults
   const questId = quest?.documentId || id;
@@ -36,11 +58,13 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
     ? getStrapiMediaUrl(quest.thumbnail)
     : '/images/example_quest_character.svg';
   const creatorName = quest?.creator?.name || 'Ryuumei Nymphaea';
-  const creatorAvatar = quest?.creator
+  const creatorAvatar = quest?.creator?.avatar
     ? getStrapiMediaUrl(quest.creator.avatar)
     : '/images/example_quest_character.svg';
-  const questReward = quest?.reward || '50 Coin';
+  const questReward = quest?.reward;
   const chapterTitle = quest?.chapter?.title || 'Egghead Island';
+  const hasDeadline = !!quest?.deadline;
+  const remainingTime = formatRemainingTime(quest?.deadline);
 
   return (
     <ElementFrame
@@ -75,22 +99,24 @@ export const QuestCard = ({ id = '1', status, quest }: QuestCardProps) => {
                 {statusConfig[status].label}
               </p>
             </div>
-          ) : (
+          ) : hasDeadline ? (
             /* Timer badge — top-left on image */
             <div className="absolute left-6 top-6 flex items-center gap-x-1 rounded-md bg-white py-1 pr-2 pl-1 shadow-sm">
               <Clock size={14} className="fill-timer text-white" />
-              <p className="text-[12px] font-bold text-timer">6D : 23H</p>
+              <p className="text-[12px] font-bold text-timer">{remainingTime}</p>
             </div>
-          )}
+          ) : null}
 
           {/* Reward + Continue badges */}
           <div className="flex flex-col md:flex-row gap-1.5 items-start -bottom-2 absolute z-20 px-3 transition-all duration-300">
+            <RenderIf condition={!!questReward}>
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-success-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
               <IoCheckmarkCircle className="text-accent shrink-0" size={14} />
               <p className="text-[12px] lg:text-[14px] font-bold text-success-dark">
                 {questReward}
               </p>
             </div>
+            </RenderIf>
             <div className="flex w-fit items-center gap-x-1 rounded-md bg-info-bg py-0.5 pr-1.5 pl-1 whitespace-nowrap">
               <IoInformationCircle className="text-info shrink-0" size={14} />
               <p className="text-[12px] lg:text-[14px] font-bold text-info">

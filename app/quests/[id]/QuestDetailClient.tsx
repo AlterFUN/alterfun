@@ -9,12 +9,14 @@ import {
 } from '@/components/quests';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import type { Quest } from '@/types/strapi';
 
 interface QuestDetailClientProps {
   quest: Quest | null;
   relatedQuests: Quest[];
+  questSubmissionCount: number;
   userDocumentId: string | null;
   userEmail: string | null;
   initialBookmarked: boolean;
@@ -29,6 +31,7 @@ interface QuestDetailClientProps {
 export default function QuestDetailClient({
   quest,
   relatedQuests,
+  questSubmissionCount,
   userDocumentId,
   userEmail,
   initialBookmarked,
@@ -39,10 +42,12 @@ export default function QuestDetailClient({
   const [participateOpen, setParticipateOpen] = useState(false);
   const [submitted, setSubmitted] = useState(initialSubmitted);
   const [showToast, setShowToast] = useState(false);
+  const router = useRouter();
 
   const handleSubmitSuccess = () => {
     setSubmitted(true);
     setShowToast(true);
+    router.refresh();
   };
 
   useEffect(() => {
@@ -111,6 +116,7 @@ export default function QuestDetailClient({
         <div className="flex flex-col lg:flex-row gap-8 relative">
           <QuestDetailContent
             quest={quest}
+            questSubmissionCount={questSubmissionCount}
             bookmarked={bookmarked}
             onBookmarkToggle={handleBookmarkToggle}
           />

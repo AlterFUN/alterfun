@@ -10,6 +10,7 @@ interface MerchandiseCardProps {
   id?: string | number;
   widthMobile?: number;
   merchandise?: Merchandise;
+  selectedSize?: string | null;
   priority?: boolean;
 }
 
@@ -17,6 +18,7 @@ export const MerchandiseCard = ({
   id = '1',
   widthMobile = 44,
   merchandise,
+  selectedSize,
   priority = false,
 }: MerchandiseCardProps) => {
   // Use merchandise data if provided, otherwise fall back to hardcoded defaults
@@ -119,6 +121,14 @@ export const MerchandiseCard = ({
           <p className="text-black font-bold text-xs md:text-sm truncate lg:whitespace-normal">
             {merchandiseTitle}
           </p>
+
+          {selectedSize && (
+            <div className="mt-1">
+              <span className="inline-flex items-center rounded-md bg-gray-100 px-2 py-0.5 text-[10px] md:text-xs font-semibold text-black">
+                Size: {selectedSize}
+              </span>
+            </div>
+          )}
 
           {/* Creator info */}
           <div className="flex gap-x-2 items-center mt-1.5">

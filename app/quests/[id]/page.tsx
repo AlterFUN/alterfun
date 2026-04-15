@@ -3,6 +3,7 @@ import {
   getQuests,
   getRegisteredUserByEmail,
   getBookmarksByUser,
+  getQuestSubmissionCountByQuest,
   getQuestSubmissionsByUser,
 } from '@/lib/strapi';
 import { auth } from '@/server/auth';
@@ -21,13 +22,13 @@ export default async function QuestDetail({ params }: QuestDetailPageProps) {
   const { id } = await params;
 
   // Fetch quest + session in parallel
-  const [session, questResponse, relatedQuestsResponse] = await Promise.all([
+  const [session, questResponse, relatedQuestsResponse, questSubmissionCount] =
+    await Promise.all([
     auth(),
     getQuestById(id),
     getQuests(),
+    getQuestSubmissionCountByQuest(id),
   ]);
-
-  console.log(questResponse, '<<< fetched quest data'); // Debug log to check fetched quest data
 
   const quest = questResponse.data;
   const relatedQuests = (relatedQuestsResponse.data || [])
@@ -72,6 +73,7 @@ export default async function QuestDetail({ params }: QuestDetailPageProps) {
     <QuestDetailClient
       quest={quest}
       relatedQuests={relatedQuests}
+      questSubmissionCount={questSubmissionCount}
       userDocumentId={userDocumentId}
       userEmail={userEmail}
       initialBookmarked={initialBookmarked}
