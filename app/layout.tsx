@@ -3,6 +3,7 @@ import { Nunito_Sans, Dela_Gothic_One } from 'next/font/google';
 import './globals.css';
 import { MainLayout } from '@/components/templates/MainLayout';
 import { AccountProvider } from '@/providers/account-provider';
+import { Analytics } from '@vercel/analytics/next';
 
 const nunitoSans = Nunito_Sans({
   variable: '--font-nunito-sans',
@@ -40,6 +41,7 @@ export default function RootLayout({
         <AccountProvider>
           <MainLayout>{children}</MainLayout>
         </AccountProvider>
+        <Analytics />
       </body>
     </html>
   );
