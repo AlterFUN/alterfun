@@ -1,12 +1,11 @@
 import {
   EmpowerCreatorsSection,
-  FAQSection,
   HeroSection,
   JoinAsCreatorSection,
   LearnMoreSection,
   MerchandiseSection,
   QuestsSection,
-  TalentsSection,
+  TalentsSection
 } from '@/components/home';
 import { getCreators, getMerchandise, getQuests } from '@/lib/strapi';
 
@@ -38,7 +37,7 @@ export default async function Home() {
         title="Tukar Sebelum Kehabisan"
         merchandise={merchandise}
       />
-      <FAQSection />
+      {/* <FAQSection /> */}
       <JoinAsCreatorSection />
     </div>
   );

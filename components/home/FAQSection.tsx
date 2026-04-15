@@ -14,7 +14,7 @@ export function FAQSection() {
           Frequently Asked Questions
         </p>
         <p className="text-muted text-sm sm:text-base md:text-lg max-w-125">
-          Lorem Ipsum dummy text
+          Coming soon!
         </p>
         <Image
           src="/images/medium_divider.svg"
