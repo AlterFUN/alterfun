@@ -8,7 +8,7 @@ const HEADERS = {
   'Content-Type': 'application/json',
 };
 
-const WELCOME_COINS = 10_000;
+const WELCOME_COINS = 0;
 
 /**
  * POST /api/users/create
