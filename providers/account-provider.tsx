@@ -11,11 +11,22 @@ const solanaConnectors = toSolanaWalletConnectors({
 });
 
 export function AccountProvider({ children }: { children: React.ReactNode }) {
+  const privyAppId = process.env.NEXT_PUBLIC_PRIVY_APP_ID;
+  const privyClientId = process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID;
+
+  if (!privyAppId || !privyClientId) {
+    return (
+      <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
+        {children}
+      </SessionProvider>
+    );
+  }
+
   return (
     <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
       <PrivyBaseProvider
-        appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID || ''}
-        clientId={process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID || ''}
+        appId={privyAppId}
+        clientId={privyClientId}
         config={{
           appearance: {
             logo: '/images/logo_purple.svg',
